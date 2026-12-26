@@ -1,20 +1,5 @@
 # vepkhistqaosani
 
-A bilingual reader for Shota Rustaveli's *ვეფხისტყაოსანი* (The Knight in the Panther's Skin): https://dzirkva.ge/vefx/
+A bilingual reader for Shota Rustaveli's *ვეფხისტყაოსანი* (The Knight in the Panther's Skin), live at https://dzirkva.ge/vefx/. It has all 1,662 stanzas in Georgian with English beneath them (Marjory Wardrop, 1912; 79 stanzas she does not have were translated for this site), 3,314 word notes from Teimuraz Bagrationi's commentary (ed. G. Imedashvili, Tbilisi, 1960), a glossary, search, bookmarks, public-domain pictures, a chart of the people and a map of the journeys. The website is plain HTML, CSS and JavaScript in `site/`; the source data is in `work/` and the scripts that build one from the other are in `build/`. Full sources and font licences are on the site's About page.
 
-- `site/`: the finished website. Plain HTML, CSS and JavaScript; open `site/index.html` or put the folder on any static host.
-- `work/`: the source data (poem, translation, notes, paraphrase, analysis, people, places, pictures).
-- `build/`: scripts that turn `work/` into `site/data/`. Some paths in them point to the machine they were written on.
-
-## Sources
-
-- Georgian text: 1,662 stanzas, from the digital text at prep.ge, collated with three other copies.
-- English: Marjory Wardrop, *The Man in the Panther's Skin* (London, 1912), from Wikisource. 79 stanzas missing from it were translated for this site.
-- Notes: Teimuraz Bagrationi (1782–1846), *განმარტება პოემა ვეფხისტყაოსნისა*, ed. G. Imedashvili, Tbilisi, 1960, from the scan at the [National Parliamentary Library of Georgia](https://dspace.nplg.gov.ge/handle/1234/458578).
-- Pictures: public domain, Wikimedia Commons; each one links to its source.
-
-The modern Georgian paraphrase, summaries, analysis, English versions of the notes and the site's own translation were written by an AI (Claude) and have not been reviewed by a scholar. The paraphrase covers 865 stanzas so far; the analysis covers chapters 0–42.
-
-## Fonts
-
-BPG Serif Modern, BPG Algeti and BPG Gorda by Besarion Gugushvili (GPL; BPG Serif Modern is listed by Debian under the Bitstream Vera licence). Libre Caslon Text (SIL Open Font License). Sources: Debian package `fonts-bpg-georgian`, and google/fonts.
+**What's left:** the modern Georgian paraphrase covers 865 stanzas, and 797 are still to be written: 75–285, 597–795, 866–895, 936–975, 1154–1278 and 1279–1470. Chapter summaries and analysis are done for chapters 0–42, and chapters 43–64 remain; for 61–62 that includes finding scholarship on whether the Indian and Khataetian episode is Rustaveli's own. The paraphrase, analysis, English versions of the notes and the site's own translation were written by an AI (Claude) and still need review by someone who knows the poem well. A typeface closer to a manuscript hand would also suit the poem better; Begtabeg is the best candidate, but it needs its author's permission.
