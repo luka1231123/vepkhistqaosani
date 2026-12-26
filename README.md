@@ -4,10 +4,10 @@ A bilingual reader for Shota Rustaveli's *ვეფხისტყაოსა�
 
 ## Reading aids
 
-The reader includes 273 headwords from [Shanidze’s dictionary](https://lev.tsu.ge/liv/vepxvistxaosani.php), linked to 507 forms. All 65 chapters have Georgian and English comparative notes with page citations. See [sources and editing](WORD_NOTES.md).
+All 1,662 stanzas include modern Georgian prose from [paraphrases.md](paraphrases.md). The reader includes 273 headwords from [Shanidze’s dictionary](https://lev.tsu.ge/liv/vepxvistxaosani.php), linked to 507 forms. All 65 chapters have Georgian and English comparative notes with page citations. See [sources and editing](WORD_NOTES.md).
 
 ## What's left
 
-- Replace the 865 optional AI paraphrases when an approved text is available. The other 797 stanzas have no paraphrase.
+- Review the 1,662 AI-assisted paraphrases against the poem.
 - Review the word senses, comparative analysis, English notes and site translations with a specialist. Expand dictionary coverage beyond the selected forms.
 - The original chapter summaries cover chapters 0–42.

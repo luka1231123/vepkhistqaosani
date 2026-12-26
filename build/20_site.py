@@ -120,9 +120,14 @@ def deep(o,k=''):
     if isinstance(o,list): return [deep(b,k) for b in o]
     return curl(o) if isinstance(o,str) and k.endswith('en') else o
 PA={}
-for f in glob.glob('text/p_*.txt'):
-    for l in open(f):
-        if '|' in l: a,b=l.strip().split('|',1); PA[int(a)]=b.strip()
+with open('../paraphrases.md',encoding='utf-8') as source:
+    for line in source:
+        if not line.strip() or line.startswith('#'): continue
+        match=re.fullmatch(r'\*\*(\d+)\.\*\*\s+(.+)',line.strip())
+        if not match or int(match[1]) in PA:
+            raise ValueError('Invalid or duplicate paraphrase '+line[:20])
+        PA[int(match[1])]=match[2]
+if set(PA)!=set(S): raise ValueError('Paraphrase numbers do not match stanzas')
 AN={x['k']:x for f in glob.glob('text/an_*.json') for x in J(f,[])}
 # Printed pages 11 and 15 each follow a pair of unnumbered illustrations.
 def scan(page):

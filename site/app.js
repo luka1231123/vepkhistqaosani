@@ -15,7 +15,7 @@ var T = {
   skip: ['ტექსტზე გადასვლა', 'Skip to the text'], menu: ['მენიუ', 'Menu'], contents: ['სარჩევი', 'Contents'],
   words: ['ლექსიკონი', 'Glossary'], people: ['პირნი', 'People'], roads: ['გზები', 'Journeys'], pictures: ['სურათები', 'Pictures'],
   marks: ['სანიშნეები', 'Bookmarks'], search: ['ძებნა', 'Search'], view: ['ხედი', 'View'], about: ['გამოცემის შესახებ', 'About this edition'],
-  para: ['პერიფრაზი (AI)', 'Georgian paraphrase (AI)'], sum: ['თავის შინაარსი', 'Summary of the chapter'], an: ['ანალიზი', 'Analysis'], srcs: ['გამოყენებული ლიტერატურა', 'Works used'], face: ['პოემის შრიფტი', 'Typeface of the poem'],
+  para: ['პერიფრაზი', 'Georgian paraphrase'], an: ['ანალიზი', 'Analysis'], srcs: ['გამოყენებული ლიტერატურა', 'Works used'], face: ['პოემის შრიფტი', 'Typeface of the poem'],
   size: ['ასოს ზომა', 'Text size'], showen: ['ინგლისური თარგმანი', 'English translation'], allnotes: ['ყველა განმარტება ღიად', 'Show every note'],
   rh: ['რითმა ცალკე სვეტად', 'Rhyme in its own column'], night: ['ღამის ფერები', 'Night colours'], ui: ['მენიუს ენა', 'Menu language'],
   begin: ['კითხვის დაწყება', 'Begin reading'],
@@ -36,7 +36,7 @@ if (view.face === undefined) view.face = 3;
 if (view.size === undefined) view.size = 1;
 if (view.en === undefined) view.en = true;
 if (view.rh === undefined) view.rh = true;
-if (view.para === undefined) view.para = false;
+if (view.para === undefined) view.para = true;
 var L = view.ui === 'en' ? 1 : 0;
 function t(k) { return T[k][L]; }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -46,7 +46,7 @@ function two(a, sep) { return esc(a[0]) + (a[1] ? (sep || ' ') + '<span lang="en
 var pend = {};
 function load(src) {
   return pend[src] || (pend[src] = new Promise(function (ok, no) {
-    var s = document.createElement('script'); s.src = 'data/' + src + '.js?v=3';
+    var s = document.createElement('script'); s.src = 'data/' + src + '.js?v=4';
     s.onload = ok; s.onerror = function () { delete pend[src]; no(new Error(src)); }; document.head.appendChild(s);
   }));
 }
@@ -92,7 +92,7 @@ function stanzaHTML(s) {
     '<div class="num"><button type="button" class="n" aria-expanded="false" aria-label="' + esc(t('stanza')) + ' ' + s.n + '">' + s.n + '</button>' +
     (whole ? '<button type="button" class="whole" title="' + esc(t('whole')) + '" aria-label="' + esc(t('whole')) + '">*</button>' : '') + '</div>' +
     '<div class="v">' + s.l.map(function (_, i) { var f = s.t && s.t[i][view.face]; return '<p class="l"' + (f ? ' style="--ls:' + f[0] + 'em;--fs:' + f[1] + '"' : '') + '>' + lineHTML(s, i) + '</p>'; }).join('') + '</div>' +
-    '<div class="side"><aside class="sch" aria-live="polite"></aside>' + (s.p ? '<p class="para" lang="ka"><span class="caption">პერიფრაზი · AI</span>' + esc(s.p) + '</p>' : '') + '</div>' + enHTML(s) + '</section>';
+    '<div class="side"><aside class="sch" aria-live="polite"></aside>' + (s.p ? '<p class="para" lang="ka"><span class="caption">პერიფრაზი</span>' + esc(s.p) + '</p>' : '') + '</div>' + enHTML(s) + '</section>';
 }
 var dictionaryURL = 'https://lev.tsu.ge/liv/vepxvistxaosani.php';
 var commentaryURL = 'https://dspace.nplg.gov.ge/handle/1234/458578';
@@ -192,7 +192,6 @@ function figHTML(p, link, cover) {
     esc(L ? p.artist_en : p.artist_ka) + '. <a href="' + esc(p.source) + '">' + esc(t('source')) + '</a></small></figcaption></figure>';
 }
 function refs(x) { return esc(x).replace(/\[(\d+)(?:([–-])(\d+))?\]/g, function (m, a, d, b) { return '<a class="ref" href="#/' + a + '">' + a + (b ? '–' + b : '') + '</a>'; }); }
-function sumHTML(a) { return a && a.sum_ka ? '<details class="sum"><summary>' + esc(t('sum')) + ' (AI)</summary><p>' + refs(a.sum_ka) + '</p><p lang="en">' + refs(a.sum_en) + '</p></details>' : ''; }
 function sourcesHTML(list) {
   if (!list || !list.length) return '';
   return '<h3>' + esc(t('srcs')) + '</h3><ul>' + list.map(function (x) {
@@ -203,16 +202,16 @@ function anHTML(a) {
   var r = a.reading;
   var pageURL = 'https://dspace.nplg.gov.ge/bitstream/1234/406140/1/Vefxistyaosani_1996.pdf#page=' + parseInt(r.pdfPage, 10);
   var book = L ? 'Lado Asatiani and Nika Agiashvili, prose retelling (1996), p. ' : 'ლადო ასათიანი და ნიკა აგიაშვილი, მოკლე შინაარსი (1996), გვ. ';
-  var html = '<section class="ana" id="analysis" tabindex="-1"><h2>' + esc(t('an')) + '</h2>' +
-    '<p>' + refs(r.ka) + '</p><p class="aen" lang="en">' + refs(r.en) + '</p>' +
-    '<p class="edition"><a href="https://dspace.nplg.gov.ge/handle/1234/406140" target="_blank" rel="noopener">' + esc(book + r.printPage) +
-    '</a> · <a href="' + pageURL + '" target="_blank" rel="noopener">PDF ' + esc(r.pdfPage) + '</a></p>' + sourcesHTML(r.src);
-  if (a.an_ka) {
-    var P = function (l) { return function (x) { return '<p' + l + '>' + refs(x) + '</p>'; }; };
-    html += '<details class="earlier"><summary>' + (L ? 'Earlier analysis (Claude)' : 'წინა ანალიზი (Claude)') + '</summary>' +
-      a.an_ka.map(P('')).join('') + '<div class="aen">' + (a.an_en || []).map(P(' lang="en"')).join('') +
-      '</div>' + sourcesHTML(a.src) + '</details>';
+  function paragraphs(lines) {
+    return lines.map(function (x) { return '<p>' + refs(x) + '</p>'; }).join('');
   }
+  var original = a.an_ka && a.an_ka.length;
+  var html = '<section class="ana" id="analysis" tabindex="-1"><h2>' + esc(t('an')) + '</h2>' +
+    paragraphs(original ? a.an_ka : [r.ka]) + '<div class="aen" lang="en">' +
+    paragraphs(original ? (a.an_en || []) : [r.en]) + '</div>' +
+    '<p class="edition"><a href="https://dspace.nplg.gov.ge/handle/1234/406140" target="_blank" rel="noopener">' + esc(book + r.printPage) +
+    '</a> · <a href="' + pageURL + '" target="_blank" rel="noopener">PDF ' + esc(r.pdfPage) + '</a></p>' +
+    sourcesHTML(original ? a.src : r.src);
   return html + '</section>';
 }
 var pages = {};
@@ -232,7 +231,7 @@ pages.read = function (n) {
       cur = st;
       var P = VT.chapters[c.k - 1], N = VT.chapters[c.k + 1], pic = {};
       VT.pics.forEach(function (p) { (pic[p.n] = pic[p.n] || []).push(p); });
-      setPage(headHTML(c.ka, c.en, c.at[0] ? '<p>' + esc(c.at[0]) + '</p>' : '') + '<div class="reading-tools">' + sumHTML(VT.an[c.k]) +
+      setPage(headHTML(c.ka, c.en, c.at[0] ? '<p>' + esc(c.at[0]) + '</p>' : '') + '<div class="reading-tools">' +
         '<button type="button" class="jump-analysis">' + esc(t('an')) + ' ↓</button></div>' +
         st.map(function (s) { return stanzaHTML(s) + (pic[s.n] || []).map(function (p) { return figHTML(p); }).join(''); }).join('') +
         anHTML(VT.an[c.k]) + '<div class="clouds"></div><div class="turn">' + (P ? '<a href="#/' + P.a + '"><span>' + esc(t('prev')) + '</span><b>' + esc(P.ka) + '</b></a>' : '') +
@@ -409,12 +408,9 @@ function changeSetting(k, value) {
   }
   if (k === 'ui') {
     if (cur.length) {
-      var summary = $('.sum');
-      var open = summary && summary.open;
       var n = cur[0].n, scroll = window.scrollY;
       cur = [];
       pages.read(n).then(function () {
-        if (open) $('.sum').open = true;
         window.scrollTo(0, st ? $('#' + st.id).getBoundingClientRect().top - y : scroll);
       });
     } else route();
