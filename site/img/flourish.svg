@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-130 -20 260 40">
+  <defs>
+    <g id="sprig" stroke="#ae813d" stroke-linecap="round">
+      <path fill="none" stroke-width="1.5" d="M14 0C31-14 44 15 66 3S96-2 121 0M40 4C22-6 21 14 32 12Q38 11 34 7M56 6C78-1 65-16 59-10Q54-5 61-5"/>
+      <path fill="#c39a51" d="M45 5Q30-3 21-14Q38-15 45 5M75 0Q87 0 94 10Q81 11 75 0M46 1Q38-8 46-14Q52-7 46 1"/>
+      <path fill="#a63929" d="M103 0Q115-7 127 0Q115 7 103 0Z"/>
+      <circle cx="13" r="2" fill="#b23b28"/>
+    </g>
+    <path id="petal" fill="#365477" stroke="#c6984d" stroke-width="1.1" d="M0 0 Q-7-9 0-18 Q7-9 0 0"/>
+  </defs>
+  <use xlink:href="#sprig"/><use xlink:href="#sprig" transform="scale(-1 1)"/>
+  <use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(45)"/>
+  <use xlink:href="#petal" transform="rotate(90)"/><use xlink:href="#petal" transform="rotate(135)"/>
+  <use xlink:href="#petal" transform="rotate(180)"/><use xlink:href="#petal" transform="rotate(225)"/>
+  <use xlink:href="#petal" transform="rotate(270)"/><use xlink:href="#petal" transform="rotate(315)"/>
+  <circle r="6" stroke="#d5ae63" stroke-width="2" fill="#9f3228"/>
+  <circle r="1.8" fill="#f0ce87"/>
+</svg>

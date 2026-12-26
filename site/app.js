@@ -11,13 +11,14 @@ var store = {
 
 /* ---------- words of the interface ---------- */
 var T = {
+  close: ['დახურვა', 'Close'], fit: ['ტაეპი ერთ ხაზზე', 'Fit each verse on one line'],
   skip: ['ტექსტზე გადასვლა', 'Skip to the text'], menu: ['მენიუ', 'Menu'], contents: ['სარჩევი', 'Contents'],
   words: ['ლექსიკონი', 'Glossary'], people: ['პირნი', 'People'], roads: ['გზები', 'Journeys'], pictures: ['სურათები', 'Pictures'],
   marks: ['სანიშნეები', 'Bookmarks'], search: ['ძებნა', 'Search'], view: ['ხედი', 'View'], about: ['გამოცემის შესახებ', 'About this edition'],
   para: ['თანამედროვე პერიფრაზი', 'Modern Georgian paraphrase'], sum: ['თავის შინაარსი', 'Summary of the chapter'], an: ['ანალიზი', 'Analysis'], srcs: ['გამოყენებული ლიტერატურა', 'Works used'], face: ['პოემის შრიფტი', 'Typeface of the poem'],
   size: ['ასოს ზომა', 'Text size'], showen: ['ინგლისური თარგმანი', 'English translation'], allnotes: ['ყველა განმარტება ღიად', 'Show every note'],
   rh: ['რითმა ცალკე სვეტად', 'Rhyme in its own column'], night: ['ღამის ფერები', 'Night colours'], ui: ['მენიუს ენა', 'Menu language'],
-  on: ['ჩართულია', 'On'], off: ['გამორთულია', 'Off'], begin: ['კითხვის დაწყება', 'Begin reading'],
+  begin: ['კითხვის დაწყება', 'Begin reading'],
   resume: ['გაგრძელება, სტროფი ', 'Continue at stanza '], mark: ['ჩანიშვნა', 'Bookmark'], unmark: ['სანიშნის მოხსნა', 'Remove bookmark'],
   link: ['ბმულის კოპირება', 'Copy link'], copied: ['დაკოპირდა', 'Copied'], prev: ['წინა თავი', 'Previous chapter'], next: ['შემდეგი თავი', 'Next chapter'],
   stanza: ['სტროფი', 'Stanza'], src: ['თეიმურაზ ბაგრატიონი, გვ. ', 'Teimuraz Bagrationi, p. '], seen: ['განმარტება სტროფიდან ', 'Note from stanza '],
@@ -31,6 +32,7 @@ var T = {
   fail: ['ტექსტი ვერ ჩაიტვირთა. განაახლეთ გვერდი.', 'The text did not load. Refresh the page.']
 };
 var view = store.get('view', {});
+if (view.face === undefined) view.face = 3;
 if (view.size === undefined) view.size = 1;
 if (view.en === undefined) view.en = true;
 if (view.rh === undefined) view.rh = true;
@@ -70,7 +72,7 @@ function lineHTML(s, li) {
     (s.g || []).forEach(function (g, i) { if (g.p && g.p[0] === li && wi >= g.p[1] && wi <= g.p[2]) ids.push(i); });
     if (ids.length) { cls += ' g'; at = ' data-g="' + ids.join() + '"'; }
     else (s.x || []).forEach(function (x) { if (x[0] === li && x[1] === wi) { cls += ' x'; at = ' data-x="' + x[2] + '.' + x[3] + '"'; } });
-    if (at) at += ' role="button" tabindex="0"';
+    if (at) at += ' role="button" tabindex="0" aria-haspopup="dialog"';
     var txt = esc(w);
     if (s.r && wi === last) { var p = splitRhyme(w, s.r); if (p[1]) txt = esc(p[0]) + '<span class="r">' + esc(p[1]) + '</span>'; }
     return '<span class="' + cls + '"' + at + '>' + txt + '</span>';
@@ -80,7 +82,7 @@ function lineHTML(s, li) {
 function enHTML(s) {
   if (!s.e) return '';
   var h = esc(s.e).replace(/_([^_]+)_/g, '<i>$1</i>').replace(/⟦(\d+)⟧/g, '<sup><button type="button" data-f="$1" aria-label="' + esc(t('wn')) + '$1">$1</button></sup>');
-  return '<p class="en" lang="en">' + h + (s.w === 0 ? ' <span class="own">(' + esc(T.own[1]) + ')</span>' : '') + '</p>';
+  return '<p class="en" lang="en"><span class="caption">English translation</span>' + h + (s.w === 0 ? ' <span class="own">(' + esc(T.own[1]) + ')</span>' : '') + '</p>';
 }
 function footHTML(f) {
   return esc(f).replace(/_([^_]+)_/g, '<i>$1</i>').replace(/\{(\d+):(\d*)\}/g, function (m, w, n) { return n ? '<a href="#/' + n + '">' + n + '</a>' : w; });
@@ -88,10 +90,10 @@ function footHTML(f) {
 function stanzaHTML(s) {
   var marks = store.get('marks', {}), whole = (s.g || []).some(function (g) { return !g.p; });
   return '<section class="st' + (marks[s.n] ? ' marked' : '') + '" id="s' + s.n + '" data-n="' + s.n + '">' +
-    '<div class="num"><button type="button" class="n" aria-label="' + esc(t('stanza')) + ' ' + s.n + '">' + s.n + '</button>' +
+    '<div class="num"><button type="button" class="n" aria-expanded="false" aria-label="' + esc(t('stanza')) + ' ' + s.n + '">' + s.n + '</button>' +
     (whole ? '<button type="button" class="whole" title="' + esc(t('whole')) + '" aria-label="' + esc(t('whole')) + '">*</button>' : '') + '</div>' +
-    '<div class="v">' + s.l.map(function (_, i) { var f = s.t && s.t[i][view.face || 0]; return '<p class="l"' + (f ? ' style="--ls:' + f[0] + 'em;--fs:' + f[1] + '"' : '') + '>' + lineHTML(s, i) + '</p>'; }).join('') + '</div>' +
-    '<div class="side"><aside class="sch" aria-live="polite"></aside>' + (s.p ? '<p class="para" lang="ka">' + esc(s.p) + '</p>' : '') + '</div>' + enHTML(s) + '</section>';
+    '<div class="v">' + s.l.map(function (_, i) { var f = s.t && s.t[i][view.face]; return '<p class="l"' + (f ? ' style="--ls:' + f[0] + 'em;--fs:' + f[1] + '"' : '') + '>' + lineHTML(s, i) + '</p>'; }).join('') + '</div>' +
+    '<div class="side"><aside class="sch" aria-live="polite"></aside>' + (s.p ? '<p class="para" lang="ka"><span class="caption">პერიფრაზი</span>' + esc(s.p) + '</p>' : '') + '</div>' + enHTML(s) + '</section>';
 }
 function noteHTML(w, ka, en, cite) {
   return '<div class="note"><b>' + esc(w) + '</b>' + (ka ? '<p>' + esc(ka) + '</p>' : '') + (en ? '<p lang="en">' + esc(en) + '</p>' : '') + '<cite>' + cite + '</cite></div>';
@@ -99,37 +101,46 @@ function noteHTML(w, ka, en, cite) {
 function gNote(s, i) { var g = s.g[i]; return noteHTML(g.w || t('whole'), g.ka, g.en, esc(t('src')) + g.pg); }
 var cur = [];                         // stanzas of the open chapter
 function data(el) { var n = +el.closest('.st').dataset.n; return cur.filter(function (s) { return s.n === n; })[0]; }
-var narrow = window.matchMedia('(max-width:1060px)');
-
-function closeNote(st) { $('.sch', st).innerHTML = ''; $$('.on', st).forEach(function (e) { e.classList.remove('on'); e.removeAttribute('aria-expanded'); }); }
-function placeNote(st, el, html) {
-  var a = $('.sch', st), line = el && el.closest('.l');
-  if (narrow.matches) { if (line) line.after(a); else (el.closest('.en') || $('.v', st)).after(a); }
-  else $('.side', st).prepend(a);
-  a.innerHTML = html;
+var explanation = $('#explanation'), selected;
+function clearSelection() {
+  if (selected) selected.classList.remove('on');
+  selected = null;
+}
+explanation.addEventListener('close', clearSelection);
+explanation.addEventListener('click', function (e) {
+  if (e.target === explanation || e.target.closest('a')) explanation.close();
+});
+function placeNote(el, title, html) {
+  clearSelection();
+  selected = el;
+  el.classList.add('on');
+  $('#note-heading').textContent = title;
+  $('button', explanation).setAttribute('aria-label', t('close'));
+  var box = $('.definition', explanation);
+  box.innerHTML = html;
+  explanation.showModal();
+  box.scrollTop = 0;
 }
 function openWord(el) {
-  var st = el.closest('.st'), was = el.classList.contains('on'), s = data(el);
-  if (view.all) return;
-  $$('.st').forEach(function (x) { if ($('.note', x)) closeNote(x); });
-  if (was) return;
+  var s = data(el);
   if (el.dataset.g) {
     var ids = el.dataset.g.split(',').map(Number);
-    $$('[data-g]', st).forEach(function (w) { if (w.dataset.g.split(',').some(function (i) { return ids.indexOf(+i) >= 0; })) w.classList.add('on'); });
-    placeNote(st, el, ids.map(function (i) { return gNote(s, i); }).join(''));
+    placeNote(el, s.g[ids[0]].w || el.textContent, ids.map(function (i) { return gNote(s, i); }).join(''));
   } else {
-    var k = el.dataset.x; el.classList.add('on');
+    var k = el.dataset.x;
+    placeNote(el, el.textContent, esc(t('loading')));
     load('words').then(function () {
+      if (selected !== el || !explanation.open) return;
       var r = VT.ref[k], n = k.split('.')[0];
-      placeNote(st, el, noteHTML(r[3], r[0], r[1], esc(t('seen')) + '<a href="#/' + n + '">' + n + '</a>. ' + esc(t('src')) + r[2]));
-    });
+      $('#note-heading').textContent = r[3];
+      $('.definition', explanation).innerHTML = noteHTML(r[3], r[0], r[1], esc(t('seen')) + '<a href="#/' + n + '">' + n + '</a>. ' + esc(t('src')) + r[2]);
+    }, function () { if (selected === el) $('.definition', explanation).textContent = t('fail'); });
   }
-  el.setAttribute('aria-expanded', 'true');
 }
 function showAll() {
   $$('.st').forEach(function (st) {
-    closeNote(st); var s = data(st);
-    if (view.all && s.g) { $('.side', st).prepend($('.sch', st)); $('.sch', st).innerHTML = s.g.map(function (g, i) { return gNote(s, i); }).join(''); }
+    var s = data(st);
+    $('.sch', st).innerHTML = view.all && s.g ? s.g.map(function (g, i) { return gNote(s, i); }).join('') : '';
   });
 }
 main.addEventListener('click', function (e) {
@@ -137,22 +148,24 @@ main.addEventListener('click', function (e) {
   var st = el.closest('.st');
   if (el.dataset.g || el.dataset.x) openWord(el);
   else if (el.dataset.f) {
-    var s = data(el), i = +el.dataset.f, open = el.classList.contains('on'); closeNote(st);
-    if (!open) { placeNote(st, el, '<div class="note"><p lang="en">' + footHTML(s.f[i - 1]) + '</p><cite>' + esc(t('wn')) + i + '</cite></div>'); el.classList.add('on'); }
+    var s = data(el), i = +el.dataset.f;
+    placeNote(el, t('wn') + i, '<div class="note"><p lang="en">' + footHTML(s.f[i - 1]) + '</p></div>');
   } else if (el.classList.contains('whole')) {
-    var d = data(el), has = $('.note', st); closeNote(st);
-    if (!has) placeNote(st, $('.v', st), d.g.map(function (g, i) { return g.p ? '' : gNote(d, i); }).join(''));
+    var d = data(el);
+    placeNote(el, t('whole'), d.g.map(function (g, i) { return g.p ? '' : gNote(d, i); }).join(''));
   } else if (el.classList.contains('n')) {
     var a = $('.act', st);
-    if (a) a.remove(); else {
-      $$('.act').forEach(function (x) { x.remove(); });
+    $$('.act').forEach(function (x) { x.remove(); });
+    $$('.n[aria-expanded=true]').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+    if (!a) {
+      el.setAttribute('aria-expanded', 'true');
       var div = document.createElement('div'), mk = store.get('marks', {}); div.className = 'act';
       div.innerHTML = '<button type="button" data-act="mark">' + esc(t(mk[st.dataset.n] ? 'unmark' : 'mark')) + '</button><button type="button" data-act="link">' + esc(t('link')) + '</button>';
-      ($('.en', st) || $('.v', st)).after(div);
+      $('.num', st).after(div);
     }
   } else if (el.dataset.act === 'mark') {
     var m = store.get('marks', {}), n = st.dataset.n; if (m[n]) delete m[n]; else m[n] = Date.now();
-    store.set('marks', m); st.classList.toggle('marked', !!m[n]); $('.act', st).remove();
+    store.set('marks', m); st.classList.toggle('marked', !!m[n]); $('.act', st).remove(); $('.n', st).setAttribute('aria-expanded', 'false');
   } else if (el.dataset.act === 'link') {
     var u = location.href.split('#')[0] + '#/' + st.dataset.n, done = function () { el.textContent = t('copied'); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(u).then(done);
@@ -164,10 +177,8 @@ main.addEventListener('keydown', function (e) {
 });
 
 /* ---------- pages ---------- */
-var keep = false;
 function setPage(html, title) {
   main.innerHTML = html; document.title = (title ? title + ' · ' : '') + 'ვეფხისტყაოსანი';
-  header.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); if (!keep) { $('#view').hidden = true; viewb.setAttribute('aria-expanded', 'false'); }
 }
 function headHTML(ka, en, extra) {
   return '<div class="head"><div class="band"></div><h1>' + esc(ka) + '</h1>' + (en ? '<p lang="en">' + esc(en) + '</p>' : '') + (extra || '') + '</div>';
@@ -177,9 +188,9 @@ function tocHTML() {
     return '<li><span>' + c.a + '</span><a href="#/' + c.a + '">' + esc(c.ka) + (c.en ? '<em lang="en">' + esc(c.en) + '</em>' : '') + '</a></li>';
   }).join('') + '</ol>';
 }
-function figHTML(p, link) {
-  var img = '<img loading="lazy" src="img/pic/' + p.file + '" width="' + p.w + '" height="' + p.h + '" alt="' + esc(p.ka) + '">';
-  return '<figure>' + (link ? '<a href="#/' + p.n + '">' + img + '</a>' : img) + '<figcaption>' + esc(p.ka) + '<br><span lang="en">' + esc(p.en) + '</span><small>' +
+function figHTML(p, link, cover) {
+  var img = '<img loading="' + (cover ? 'eager' : 'lazy') + '" src="img/pic/' + p.file + '" width="' + p.w + '" height="' + p.h + '" alt="' + esc(p.ka) + '">';
+  return '<figure>' + (link ? '<a class="plate" href="#/' + p.n + '">' + img + '</a>' : '<div class="plate">' + img + '</div>') + '<figcaption>' + esc(p.ka) + '<br><span lang="en">' + esc(p.en) + '</span><small>' +
     esc(L ? p.artist_en : p.artist_ka) + '. <a href="' + esc(p.source) + '">' + esc(t('source')) + '</a></small></figcaption></figure>';
 }
 function refs(x) { return esc(x).replace(/\[(\d+)(?:([–-])(\d+))?\]/g, function (m, a, d, b) { return '<a class="ref" href="#/' + a + '">' + a + (b ? '–' + b : '') + '</a>'; }); }
@@ -193,10 +204,10 @@ function anHTML(a) {
 var pages = {};
 pages.title = function () {
   var at = store.get('at', 0), pic = VT.cover;
-  setPage('<div class="title"><i class="t"></i><i class="b"></i><i class="lt"></i><i class="rt"></i><h1>ვეფხის ტყაოსანი</h1><p class="by">შოთა რუსთაველი</p>' +
+  setPage('<div class="front"><div class="title"><h1>ვეფხისტყაოსანი</h1><p class="by">შოთა რუსთაველი</p>' +
     '<p>ქართული ტექსტი თეიმურაზ ბაგრატიონის განმარტებებითა და ინგლისური თარგმანით</p><p lang="en">The Knight in the Panther’s Skin, in Georgian and English, with the notes of Teimuraz Bagrationi</p>' +
     '<div class="go"><a href="#/1">' + esc(t('begin')) + '</a>' + (at > 1 ? '<a href="#/' + at + '">' + esc(t('resume')) + at + '</a>' : '') + '</div></div>' +
-    (pic ? figHTML(pic) : '') + '<div class="head"><h2>' + esc(t('contents')) + '</h2></div>' + tocHTML());
+    (pic ? figHTML(pic, true, true) : '') + '</div><div class="head"><div class="band"></div><h2>' + esc(t('contents')) + '</h2></div>' + tocHTML());
 };
 pages.contents = function () { setPage(headHTML('სარჩევი', 'Contents') + tocHTML(), t('contents')); };
 pages.read = function (n) {
@@ -251,7 +262,7 @@ pages.search = function (q) {
   }
   inp.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 180); });
   $('.find').addEventListener('submit', function (e) { e.preventDefault(); run(); });
-  if (q) run(); else inp.focus();
+  if (q) run(); else if (panel.hidden) inp.focus();
 };
 pages.marks = function () {
   var ns = Object.keys(store.get('marks', {})).map(Number).filter(chOf).sort(function (a, b) { return a - b; });
@@ -289,7 +300,7 @@ function route() {
   if (!/^\d+$/.test(p[0]) && !p[1]) window.scrollTo(0, 0);
   if (r && r.catch) r.catch(function (e) { if (window.console) console.error(e); fail(); });
 }
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', function () { explanation.close(); closePanels(); route(); });
 
 /* remember the place */
 var tick;
@@ -298,36 +309,107 @@ window.addEventListener('scroll', function () {
   tick = setTimeout(function () { tick = 0; var a = $$('.st').filter(function (x) { return x.getBoundingClientRect().bottom > 90; })[0]; if (a) store.set('at', +a.dataset.n); }, 400);
 }, { passive: true });
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') { $$('.st').forEach(function (s) { if (!view.all && $('.note', s)) closeNote(s); }); $('#view').hidden = true; viewb.setAttribute('aria-expanded', 'false'); }
+  if (explanation.open) return;
+  if (!panel.hidden || header.classList.contains('open')) {
+    if (e.key === 'Escape') {
+      var toggle = panel.hidden ? menu : viewb;
+      closePanels(); toggle.focus();
+    }
+    return;
+  }
+  if (e.key === 'Escape' && $('.act')) {
+    var number = $('.n[aria-expanded=true]');
+    number.click(); number.focus();
+  }
   if (e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA/.test(e.target.tagName) || !cur.length) return;
   var k = chOf(cur[0].n).k, c = e.key === 'ArrowRight' ? VT.chapters[k + 1] : e.key === 'ArrowLeft' ? VT.chapters[k - 1] : null;
   if (c) location.hash = '#/' + c.a;
 });
 
 /* ---------- header and view settings ---------- */
-var header = $('header'), menu = $('.menu'), viewb = $('#viewb');
-menu.addEventListener('click', function () { menu.setAttribute('aria-expanded', header.classList.toggle('open')); });
-viewb.addEventListener('click', function () { var v = $('#view'); v.hidden = !v.hidden; viewb.setAttribute('aria-expanded', !v.hidden); });
+var header = $('header'), menu = $('.menu'), viewb = $('#viewb'), panel = $('#view');
+function closePanels() {
+  header.classList.remove('open');
+  panel.hidden = true;
+  menu.setAttribute('aria-expanded', 'false');
+  viewb.setAttribute('aria-expanded', 'false');
+}
+function togglePanel(button) {
+  var open = button.getAttribute('aria-expanded') === 'false';
+  closePanels();
+  if (!open) return;
+  button.setAttribute('aria-expanded', 'true');
+  if (button === menu) header.classList.add('open');
+  else { panel.hidden = false; panel.scrollTop = 0; }
+}
+menu.addEventListener('click', function () { togglePanel(menu); });
+viewb.addEventListener('click', function () { togglePanel(viewb); });
+document.addEventListener('click', function (e) {
+  if (!header.contains(e.target) || e.target.closest('header a')) closePanels();
+}, true);
+document.addEventListener('focusin', function (e) {
+  if (!header.contains(e.target)) closePanels();
+});
+window.matchMedia('(max-width: 980px)').addEventListener('change', closePanels);
+
 function apply() {
-  root.style.setProperty('--size', view.size); root.classList.toggle('night', !!view.night); root.classList.toggle('noen', !view.en); root.classList.toggle('rh', !!view.rh); root.classList.toggle('nopara', !view.para); root.dataset.face = view.face || 0;
-  L = view.ui === 'en' ? 1 : 0; root.lang = L ? 'en' : 'ka'; $$('[data-t]').forEach(function (e) { e.textContent = t(e.dataset.t); });
-  var tog = function (k, l) { return '<div class="row"><span>' + esc(t(l)) + '</span><button type="button" data-v="' + k + '" aria-pressed="' + !!view[k] + '" aria-label="' + esc(t(l)) + '">' + esc(t(view[k] ? 'on' : 'off')) + '</button></div>'; };
-  $('#view').innerHTML = '<div class="row step"><span>' + esc(t('size')) + '</span><span><button type="button" data-v="-" aria-label="−">−</button><button type="button" data-v="+" aria-label="+">+</button></span></div>' +
-    tog('para', 'para') + tog('en', 'showen') + tog('all', 'allnotes') + tog('rh', 'rh') + tog('night', 'night') + '<div class="row"><span>' + esc(t('face')) + '</span><button type="button" data-v="face">' + ['წიგნური', 'ხელნაწერი', 'სადა'][view.face || 0] + '</button></div>' +
-    '<div class="row"><span>' + esc(t('ui')) + '</span><button type="button" data-v="ui">' + (L ? 'ქართული' : '<span lang="en">English</span>') + '</button></div>';
+  root.classList.toggle('fit', !!view.fit);
+  root.style.setProperty('--size', view.size); root.classList.toggle('night', !!view.night); root.classList.toggle('noen', !view.en); root.classList.toggle('rh', !!view.rh); root.classList.toggle('nopara', !view.para); root.dataset.face = view.face;
+  L = view.ui === 'en' ? 1 : 0; header.lang = L ? 'en' : 'ka'; $$('[data-t]').forEach(function (e) { e.textContent = t(e.dataset.t); });
+  var tog = function (k, l) { return '<button type="button" class="row" data-v="' + k + '" aria-pressed="' + !!view[k] + '"><span>' + esc(t(l)) + '</span><span class="switch" aria-hidden="true"></span></button>'; };
+  var faces = ['BPG Serif Modern', 'BPG Gorda', 'BPG Algeti', 'DM Archium', 'DM Ilia'];
+  var options = [3, 4, 0, 1, 2].map(function (i) {
+    return '<option value="' + i + '"' + (i === view.face ? ' selected' : '') + '>' + faces[i] + '</option>';
+  }).join('');
+  panel.innerHTML = '<label class="row">' + esc(t('face')) + '<select data-v="face">' + options + '</select></label>' +
+    '<div class="row step"><span>' + esc(t('size')) + '</span><span><button type="button" data-v="-" aria-label="' + esc(t('size')) + ' −">−</button>' + Math.round(view.size * 100) + '%<button type="button" data-v="+" aria-label="' + esc(t('size')) + ' +">+</button></span></div>' +
+    tog('fit', 'fit') + tog('para', 'para') + tog('en', 'showen') + tog('all', 'allnotes') + tog('rh', 'rh') + tog('night', 'night') +
+    '<button type="button" class="row" data-v="ui"><span>' + esc(t('ui')) + '</span><span>' + (L ? 'ქართული' : '<span lang="en">English</span>') + '</span></button>';
   store.set('view', view);
 }
-$('#view').addEventListener('click', function (e) {
-  var b = e.target.closest('[data-v]'); if (!b) return; var k = b.dataset.v;
-  if (k === '+' || k === '-') view.size = Math.min(1.6, Math.max(.8, Math.round((view.size + (k === '+' ? .1 : -.1)) * 10) / 10));
-  else if (k === 'face') view.face = ((view.face || 0) + 1) % 3;
-  else if (k === 'ui') { view.ui = L ? 'ka' : 'en'; }
+function changeSetting(k, value) {
+  // Anchor the stanza even when the new setting changes line breaks throughout the chapter.
+  var top = header.getBoundingClientRect().bottom;
+  var st = $$('.st').find(function (x) { return x.getBoundingClientRect().bottom > top; });
+  var y = st && st.getBoundingClientRect().top;
+  if (k === '+' || k === '-') {
+    // Enlarging the verse should also work after it has been fitted to a narrow screen.
+    if (k === '+') view.fit = false;
+    view.size = Math.min(1.6, Math.max(.8, Math.round((view.size + (k === '+' ? .1 : -.1)) * 10) / 10));
+  } else if (k === 'face') view.face = +value;
+  else if (k === 'ui') view.ui = L ? 'ka' : 'en';
   else view[k] = !view[k];
   apply();
   if (k === 'all') showAll();
-  if (k === 'ui' || k === 'face') { keep = true; setTimeout(function () { keep = false; }, 800); var y = window.scrollY, was = cur.length && store.get('at', 1); cur = []; main.innerHTML = ''; if (was) { pages.read(was); } else route(); window.scrollTo(0, y); }
-  var f = $('#view [data-v="' + k + '"]'); $('#view').hidden = false; viewb.setAttribute('aria-expanded', 'true'); if (f) f.focus();
+  if (k === 'face') {
+    $$('.st').forEach(function (section, index) {
+      var s = cur[index];
+      $$('.l', section).forEach(function (line, i) {
+        var fit = s.t && s.t[i][view.face];
+        line.style.setProperty('--ls', fit ? fit[0] + 'em' : '');
+        line.style.setProperty('--fs', fit ? fit[1] : '');
+      });
+    });
+  }
+  if (k === 'ui') {
+    if (cur.length) {
+      var summary = $('.sum');
+      var open = summary && summary.open;
+      var n = cur[0].n, scroll = window.scrollY;
+      cur = [];
+      pages.read(n).then(function () {
+        if (open) $('.sum').open = true;
+        window.scrollTo(0, st ? $('#' + st.id).getBoundingClientRect().top - y : scroll);
+      });
+    } else route();
+  } else if (st && y < top) window.scrollBy(0, st.getBoundingClientRect().top - y);
+  $('[data-v="' + k + '"]', panel).focus({preventScroll:true});
+}
+panel.addEventListener('click', function (e) {
+  var b = e.target.closest('button[data-v]');
+  if (b) changeSetting(b.dataset.v);
 });
+panel.addEventListener('change', function (e) { changeSetting('face', e.target.value); });
 apply();
 window.VTstart = route;
 })();

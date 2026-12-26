@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="144" height="144" viewBox="0 0 144 144">
+  <defs>
+    <path id="petal" d="M0 0 Q-4-3 0-6 Q4-3 0 0" fill="#f2deaa"/>
+    <g id="flower">
+      <use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(60)"/>
+      <use xlink:href="#petal" transform="rotate(120)"/><use xlink:href="#petal" transform="rotate(180)"/>
+      <use xlink:href="#petal" transform="rotate(240)"/><use xlink:href="#petal" transform="rotate(300)"/>
+      <circle r="2.2" fill="#a73829" stroke="#d7a755" stroke-width=".7"/>
+    </g>
+    <g id="vine">
+      <path d="M0 9 Q12-2 27 9 T54 9 M0 9 Q12 20 27 9 T54 9" stroke="#dbb774" stroke-width="1.1" fill="none"/>
+      <path d="M4 9Q12 2 18 9Q12 16 4 9M50 9Q42 2 36 9Q42 16 50 9" fill="#c89d57"/>
+      <path d="M5 9H15M39 9H49" stroke="#674a29" stroke-width=".7"/>
+      <use xlink:href="#flower" x="27" y="9"/>
+    </g>
+    <g id="edge">
+      <path fill="#213d5a" d="M0 0H126V18H0Z"/>
+      <path stroke="#ceaa64" stroke-width="1.8" d="M0 1H126 M18 17H126"/>
+      <path d="M9 1L17 9L9 17L1 9Z" fill="#92382e" stroke="#deb96e"/>
+      <use xlink:href="#flower" x="9" y="9"/>
+      <use xlink:href="#vine" x="18"/><use xlink:href="#vine" x="72"/>
+      <path d="M68 9L72 5L76 9L72 13Z" fill="#eee0b5"/>
+    </g>
+  </defs>
+  <use xlink:href="#edge"/><use xlink:href="#edge" transform="rotate(90 72 72)"/>
+  <use xlink:href="#edge" transform="rotate(180 72 72)"/><use xlink:href="#edge" transform="rotate(270 72 72)"/>
+</svg>

@@ -77,8 +77,10 @@ def rhyme(ls):
 # ---------- line widths: long lines are set a little tighter, short ones looser, as a scribe would
 from fontTools.ttLib import TTFont
 def _load(f):
-    f=TTFont('/tmp/vt/fonts/'+f); return f.getBestCmap(),f['hmtx'],f['head'].unitsPerEm
-FACES=[('BPG_Serif_Modern_GPL_GNU.ttf',.875),('BPG_Gorda_GNU-GPL.ttf',1.02),('BPG_Algeti_GPL_GNU.ttf',1)]   # font, size-adjust used in style.css
+    f=TTFont('../site/fonts/'+f); return f.getBestCmap(),f['hmtx'],f['head'].unitsPerEm
+# Face indices are saved in vt.view. Match the size-adjust values in style.css.
+FACES=[('serifm.woff2',.875),('gorda.woff2',1.02),('algeti.woff2',1),
+       ('DM-Archium.ttf',.86),('DM-Ilia-UNI.ttf',1.40)]
 _F=[(_load(f),k) for f,k in FACES]
 def fit1(l,r,F):
     (c,h,u),k=F; w=k*sum(h[c.get(ord(ch),c[32])][0] for ch in l)/u+(.36 if r else 0); M=24.2; n=len(l)
