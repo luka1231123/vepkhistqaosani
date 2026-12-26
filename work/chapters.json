@@ -1,0 +1,818 @@
+[
+ {
+  "k": 0,
+  "title_ka": "დასაწყისი",
+  "title_en": "Beginning",
+  "places": [
+   "georgia"
+  ],
+  "at_ka": "პოეტის წინასიტყვა",
+  "at_en": "The poet's opening",
+  "gist_en": "The poet prays, praises King Tamar, and explains what poetry is and what a true lover should be.",
+  "gist_ka": "პოეტი ღმერთს ევედრება, თამარ მეფეს აქებს და ხსნის, რა არის შაირობა და როგორი უნდა იყოს მიჯნური."
+ },
+ {
+  "k": 1,
+  "title_ka": "ამბავი როსტევან არაბთა მეფისა",
+  "title_en": "The story of Rostevan, King of the Arabs",
+  "places": [
+   "arabia"
+  ],
+  "at_ka": "როსტევანის სასახლე",
+  "at_en": "Rostevan's palace",
+  "gist_en": "Rostevan makes his only daughter Tinatin king and lays a wager with Avtandil on archery.",
+  "gist_ka": "როსტევანი თავის ერთადერთ ქალიშვილს, თინათინს, ამეფებს და ავთანდილთან მშვილდოსნობაში ნაძლევს დებს."
+ },
+ {
+  "k": 2,
+  "title_ka": "როსტევან მეფისაგან და ავთანდილისაგან ნადირობა",
+  "title_en": "King Rostevan and Avtandil go hunting",
+  "places": [
+   "arabia"
+  ],
+  "at_ka": "სანადირო ველი არაბეთში",
+  "at_en": "Hunting plain in Arabia",
+  "gist_en": "Rostevan and Avtandil compete at hunting; Avtandil kills twenty more beasts, and the king is glad of it.",
+  "gist_ka": "როსტევანი და ავთანდილი ნადირობაში ეჯიბრებიან ერთმანეთს; ავთანდილი ოცით მეტ ნადირს კლავს და მეფეს ეს უხარია."
+ },
+ {
+  "k": 3,
+  "title_ka": "ნახვა არაბთა მეფისაგან მის ყმისა ვეფხისტყაოსნისა",
+  "title_en": "The King of the Arabs sees the knight in the panther's skin",
+  "places": [
+   "arabia"
+  ],
+  "at_ka": "წყლისპირი, მერე სასახლე",
+  "at_en": "A stream, then the palace",
+  "gist_en": "A stranger weeping by a stream beats the king's men and vanishes; a year's search finds nothing.",
+  "gist_ka": "წყალთან მტირალი უცხო მოყმე მეფის მონებს ამარცხებს და უჩინარდება; ერთწლიანი ძებნა უშედეგოა."
+ },
+ {
+  "k": 4,
+  "title_ka": "თინათინისაგან ავთანდილის გაგზავნა მის ყმის საძებრად",
+  "title_en": "Tinatin sends Avtandil to look for that knight",
+  "places": [
+   "arabia",
+   "border"
+  ],
+  "at_ka": "თინათინის ოთახი, სასაზღვრო ქალაქი",
+  "at_en": "Tinatin's room, the border city",
+  "gist_en": "Tinatin promises to marry Avtandil and sends him to look for the stranger for three years.",
+  "gist_ka": "თინათინი ავთანდილს ცოლობას ჰპირდება და უცხო მოყმის საძებნელად სამი წლით გზავნის."
+ },
+ {
+  "k": 5,
+  "title_ka": "წიგნი ავთანდილისა თავის ყმათა თანა",
+  "title_en": "Avtandil's letter to his vassals",
+  "places": [
+   "border"
+  ],
+  "at_ka": "ავთანდილის სასაზღვრო ქალაქი",
+  "at_en": "Avtandil's border city",
+  "gist_en": "By letter Avtandil leaves Shermadin in his place and slips away alone; his men search in vain.",
+  "gist_ka": "ავთანდილი წერილით შერმადინს ტოვებს თავის ნაცვლად და მარტო იპარება; ლაშქარი მას ამაოდ ეძებს."
+ },
+ {
+  "k": 6,
+  "title_ka": "ავთანდილისაგან მის ყმისა ძებნად წასლვა",
+  "title_en": "Avtandil sets out to look for that knight",
+  "places": [
+   "cave"
+  ],
+  "at_ka": "უცხო მხარეები, ტარიელის ქვაბი",
+  "at_en": "Foreign lands, Tariel's cave",
+  "gist_en": "After almost three years of searching Avtandil comes upon the stranger's trail and follows him to a cave.",
+  "gist_ka": "თითქმის სამწლიანი ძებნის შემდეგ ავთანდილი უცხო მოყმის კვალს პოულობს და ქვაბამდე მიჰყვება."
+ },
+ {
+  "k": 7,
+  "title_ka": "ამბავი ავთანდილისა, ასმათს რომ ეუბნების ქვაბშიგან",
+  "title_en": "The story of Avtandil, as he talks with Asmat in the cave",
+  "places": [
+   "cave"
+  ],
+  "at_ka": "ტარიელის ქვაბი",
+  "at_en": "Tariel's cave",
+  "gist_en": "Avtandil first threatens Asmat, then wins her over with tears; she hides him and speaks to Tariel.",
+  "gist_ka": "ავთანდილი ასმათს ჯერ ემუქრება, მერე ცრემლით მოიგებს; ასმათი მას მალავს და ტარიელს ესაუბრება."
+ },
+ {
+  "k": 8,
+  "title_ka": "შეყრა ტარიელისა და ავთანდილისა",
+  "title_en": "Tariel and Avtandil meet",
+  "places": [
+   "cave"
+  ],
+  "at_ka": "ტარიელის ქვაბი",
+  "at_en": "Tariel's cave",
+  "gist_en": "Tariel and Avtandil meet and become friends, and Tariel agrees to tell his story.",
+  "gist_ka": "ტარიელი და ავთანდილი ერთმანეთს ხვდებიან და მეგობრდებიან; ტარიელი თანხმდება, თავისი ამბავი მოუყვეს."
+ },
+ {
+  "k": 9,
+  "title_ka": "ტარიელისაგან თავის ამბის მბობა, ოდეს ავთანდილს უამბო",
+  "title_en": "Tariel's own story, as he told it to Avtandil",
+  "places": [
+   "india",
+   "cave"
+  ],
+  "at_ka": "ინდოეთი, ქვაბში მოთხრობილი",
+  "at_en": "India, told in the cave",
+  "gist_en": "Tariel tells of his father, his childhood at Parsadan's court, and the birth of Nestan-Darejan.",
+  "gist_ka": "ტარიელი ჰყვება თავის მამაზე, ფარსადანის კარზე გატარებულ ბავშვობაზე და ნესტან-დარეჯანის დაბადებაზე."
+ },
+ {
+  "k": 10,
+  "title_ka": "ამბავი ტარიელის გამიჯნურებისა, პირველ რომ გამიჯნურდა",
+  "title_en": "The story of how Tariel first fell in love",
+  "places": [
+   "india",
+   "cave"
+  ],
+  "at_ka": "ინდოეთი, ნესტანის ბაღი",
+  "at_en": "India, Nestan's garden",
+  "gist_en": "Tariel sees Nestan and faints; he is ill for a long time, until Asmat brings him Nestan's letter.",
+  "gist_ka": "ტარიელი ნესტანს დაინახავს და გული წაუვა; დიდხანს ავადმყოფობს, სანამ ასმათი ნესტანის წერილს მოუტანს."
+ },
+ {
+  "k": 11,
+  "title_ka": "წიგნი ნესტან-დარეჯანისა საყვარელსა თანა მიწერილი პირველი",
+  "title_en": "Nestan-Darejan's first letter to her beloved",
+  "places": [
+   "india"
+  ],
+  "at_ka": "ინდოეთი, ტარიელის სახლი",
+  "at_en": "India, Tariel's house",
+  "gist_en": "Nestan tells Tariel she loves him and asks him to prove himself in war with Khataeti, not by weeping.",
+  "gist_ka": "ნესტანი ტარიელს სიყვარულს უმხელს და სთხოვს, ტირილის ნაცვლად ხატაეთთან ომში გამოიჩინოს თავი."
+ },
+ {
+  "k": 12,
+  "title_ka": "წიგნი ტარიელისა საყვარელსა თანა მიწერილი პირველი",
+  "title_en": "Tariel's first letter to his beloved",
+  "places": [
+   "india"
+  ],
+  "at_ka": "ინდოეთი, ტარიელის სახლი",
+  "at_en": "India, Tariel's house",
+  "gist_en": "Tariel answers with joy; Asmat brings word that before others he should seem to be courting her.",
+  "gist_ka": "ტარიელი სიხარულით პასუხობს; ასმათი აფრთხილებს, რომ სხვების თვალში თითქოს მას უნდა ეარშიყებოდეს."
+ },
+ {
+  "k": 13,
+  "title_ka": "წიგნი ტარიელისა ხატაელთა თანა და კაცის გაგზავნა",
+  "title_en": "Tariel's letter to the Khataetians, and the sending of a man",
+  "places": [
+   "india",
+   "khataeti"
+  ],
+  "at_ka": "ინდოეთი, ტარიელის სახლი",
+  "at_en": "India, Tariel's house",
+  "gist_en": "Tariel writes to the Khataetians to come to India and obey, or he will come to them.",
+  "gist_ka": "ტარიელი ხატაელებს სწერს, რომ ინდოეთში გამოცხადდნენ და დაემორჩილონ, თორემ თვითონ მივა მათთან."
+ },
+ {
+  "k": 14,
+  "title_ka": "ნესტანისაგან ტარიელის ხმობა",
+  "title_en": "Nestan calls Tariel to her",
+  "places": [
+   "india"
+  ],
+  "at_ka": "ინდოეთი, ნესტანის ბაღი",
+  "at_en": "India, Nestan's garden",
+  "gist_en": "Nestan sends for Tariel but is too shy to speak to him, and he goes home in grief.",
+  "gist_ka": "ნესტანი ტარიელს იბარებს, მაგრამ მორიდების გამო ხმას ვერ სცემს და ტარიელი დამწუხრებული ბრუნდება შინ."
+ },
+ {
+  "k": 15,
+  "title_ka": "წიგნი ხატაელთა მეფისა, ტარიელის წინაშე მოწერილი",
+  "title_en": "The letter of the King of the Khataetians to Tariel",
+  "places": [
+   "india",
+   "khataeti"
+  ],
+  "at_ka": "ინდოეთი, ლაშქრის შეკრება",
+  "at_en": "India, the army gathers",
+  "gist_en": "Ramaz rejects Tariel's demand in a proud letter, and Tariel gathers the army of India.",
+  "gist_ka": "რამაზი ტარიელის მოთხოვნას ქედმაღლური წერილით უარყოფს და ტარიელი ინდოეთის ლაშქარს კრებს."
+ },
+ {
+  "k": 16,
+  "title_ka": "ტარიელისა და ნესტანის პირის-პირ შეყრა",
+  "title_en": "Tariel and Nestan meet face to face",
+  "places": [
+   "india"
+  ],
+  "at_ka": "ინდოეთი, ნესტანის სახლი",
+  "at_en": "India, Nestan's house",
+  "gist_en": "On the evening before he leaves for war, Tariel and Nestan swear to be true to each other.",
+  "gist_ka": "ომში წასვლის წინა საღამოს ტარიელი და ნესტანი ერთმანეთს ერთგულებას ეფიცებიან."
+ },
+ {
+  "k": 17,
+  "title_ka": "ტარიელისაგან ხატაეთს წასლვა და დიდი ომი",
+  "title_en": "Tariel goes to Khataeti, and the great war",
+  "places": [
+   "khataeti",
+   "india"
+  ],
+  "at_ka": "ხატაეთი",
+  "at_en": "Khataeti",
+  "gist_en": "Tariel learns in time of a Khataetian ambush, wins the battle and takes King Ramaz prisoner.",
+  "gist_ka": "ტარიელი ხატაელების ჩასაფრებას დროულად იგებს, ბრძოლაში იმარჯვებს და მეფე რამაზს ატყვევებს."
+ },
+ {
+  "k": 18,
+  "title_ka": "წიგნი ტარიელისა ინდოთ მეფის წინაშე და გამარჯვებით შემოქცევა",
+  "title_en": "Tariel's letter to the King of India, and his return in victory",
+  "places": [
+   "india",
+   "khataeti"
+  ],
+  "at_ka": "ინდოეთი, მოედანი და სასახლე",
+  "at_en": "India, square and palace",
+  "gist_en": "Tariel brings the captive Ramaz to India; Parsadan pardons Ramaz and holds a feast for Tariel.",
+  "gist_ka": "ტარიელს ტყვე რამაზი ინდოეთში მიჰყავს; ფარსადანი რამაზს აპატიებს და ტარიელს ნადიმს უმართავს."
+ },
+ {
+  "k": 19,
+  "title_ka": "წიგნი ნესტან-დარეჯანისა საყვარელსა თანა მოწერილი",
+  "title_en": "Nestan-Darejan's letter to her beloved",
+  "places": [
+   "india"
+  ],
+  "at_ka": "ინდოეთი, ტარიელის ოთახი",
+  "at_en": "India, Tariel's room",
+  "gist_en": "Through Asmat, Nestan sends Tariel a letter, asks for his veil and gives him her armlet.",
+  "gist_ka": "ნესტანი ასმათის ხელით ტარიელს წერილს უგზავნის, რიდეს სთხოვს და თავის სამხრეს აძლევს."
+ },
+ {
+  "k": 20,
+  "title_ka": "ტარიელის ტირილი და დაბნედა",
+  "title_en": "Tariel weeps and faints",
+  "places": [
+   "cave"
+  ],
+  "at_ka": "ტარიელის ქვაბი",
+  "at_en": "Tariel's cave",
+  "gist_en": "In the cave Tariel kisses Nestan's armlet and faints; Asmat revives him and he goes on with his story.",
+  "gist_ka": "ქვაბში ტარიელი ნესტანის სამხრეს კოცნის და გული მისდის; ასმათს ის გონზე მოჰყავს და ტარიელი თხრობას აგრძელებს."
+ },
+ {
+  "k": 21,
+  "title_ka": "წიგნი ტარიელისა საყვარელსა თანა მოწერილი",
+  "title_en": "Tariel's letter to his beloved",
+  "places": [
+   "india"
+  ],
+  "at_ka": "ინდოეთი, ტარიელის ოთახი",
+  "at_en": "India, Tariel's room",
+  "gist_en": "Tariel writes his thanks to Nestan, sends her the veil and a cloak, and sees her in a dream.",
+  "gist_ka": "ტარიელი ნესტანს მადლობას სწერს, რიდესა და მოსასხამს უგზავნის და ღამით სიზმარში ხედავს."
+ },
+ {
+  "k": 22,
+  "title_ka": "რჩევა ნესტან-დარეჯანის გათხოვებისა",
+  "title_en": "The council on marrying off Nestan-Darejan",
+  "places": [
+   "india",
+   "khvarazm"
+  ],
+  "at_ka": "ინდოეთი, ფარსადანის სასახლე",
+  "at_en": "India, Parsadan's palace",
+  "gist_en": "Parsadan and the queen choose Khvarazmsha's son for Nestan, and Tariel does not dare to object.",
+  "gist_ka": "ფარსადანი და დედოფალი ნესტანის საქმროდ ხვარაზმშას შვილს ირჩევენ; ტარიელი შეწინააღმდეგებას ვერ ბედავს."
+ },
+ {
+  "k": 23,
+  "title_ka": "ტარიელისა და ნესტან-დარეჯანის თათბირი და გამორჩევა",
+  "title_en": "Tariel and Nestan-Darejan take counsel and decide",
+  "places": [
+   "india"
+  ],
+  "at_ka": "ინდოეთი, ნესტანის კოშკი",
+  "at_en": "India, Nestan's tower",
+  "gist_en": "Nestan accuses Tariel of betrayal, then believes him and tells him to kill the bridegroom secretly.",
+  "gist_ka": "ნესტანი ტარიელს ღალატს აბრალებს, მერე უჯერებს და ურჩევს, საქმრო მალულად მოკლას."
+ },
+ {
+  "k": 24,
+  "title_ka": "ხვარაზმშას შვილის ინდოეთს მოსლვა საქორწილოდ და ტარიელისაგან მისი მოკლვა",
+  "title_en": "Khvarazmsha's son comes to India to marry, and Tariel kills him",
+  "places": [
+   "india",
+   "khvarazm"
+  ],
+  "at_ka": "ინდოეთი, საქმროს კარავი",
+  "at_en": "India, the bridegroom's tent",
+  "gist_en": "Tariel kills the bridegroom in his tent, goes to his own strong city and claims the throne of India.",
+  "gist_ka": "ტარიელი საქმროს კარავში კლავს, თავის ციხე-ქალაქში მიდის და ინდოეთის ტახტს თავისად აცხადებს."
+ },
+ {
+  "k": 25,
+  "title_ka": "ამბის ცნობა ტარიელისაგან ნესტან-დარეჯანის დაკარგვისა",
+  "title_en": "Tariel learns that Nestan-Darejan is lost",
+  "places": [
+   "india",
+   "sea"
+  ],
+  "at_ka": "ინდოეთი, მერე ზღვა",
+  "at_en": "India, then the sea",
+  "gist_en": "Asmat says Davar sent Nestan out to sea and killed herself; Tariel searches the sea for a year.",
+  "gist_ka": "ასმათი ამბობს, რომ დავარმა ნესტანი ზღვაში გაგზავნა და თავი მოიკლა; ტარიელი ნესტანს ერთ წელს ზღვაზე ეძებს."
+ },
+ {
+  "k": 26,
+  "title_ka": "ამბავი ნურადინ-ფრიდონისა, ოდეს ტარიელ შეეყარა",
+  "title_en": "The story of Nuradin-Pridon, when Tariel met him",
+  "places": [
+   "mulghazanzar",
+   "sea"
+  ],
+  "at_ka": "ზღვისპირი მულღაზანზართან",
+  "at_en": "Shore near Mulghazanzar",
+  "gist_en": "Tariel comes ashore and meets King Pridon, who has been wounded by his cousins.",
+  "gist_ka": "ტარიელი ნაპირზე გადმოდის და ხვდება მეფე ფრიდონს, რომელიც ბიძაშვილებს დაუჭრიათ."
+ },
+ {
+  "k": 27,
+  "title_ka": "შველა ტარიელისაგან ფრიდონისა",
+  "title_en": "Tariel helps Pridon",
+  "places": [
+   "cousins",
+   "mulghazanzar",
+   "sea"
+  ],
+  "at_ka": "ზღვა, ბიძაშვილების ქალაქი",
+  "at_en": "The sea, the cousins' city",
+  "gist_en": "Tariel and Pridon cross the water, defeat the cousins and take their city.",
+  "gist_ka": "ტარიელი და ფრიდონი ზღვას გადადიან, ბიძაშვილებს ამარცხებენ და მათ ქალაქს იღებენ."
+ },
+ {
+  "k": 28,
+  "title_ka": "ფრიდონისაგან ნესტან-დარეჯანის ამბის მბობა",
+  "title_en": "Pridon tells the story of Nestan-Darejan",
+  "places": [
+   "mulghazanzar",
+   "sea",
+   "cave"
+  ],
+  "at_ka": "მულღაზანზარი, მერე ქვაბი",
+  "at_en": "Mulghazanzar, then the cave",
+  "gist_en": "Pridon once saw Nestan in a boat, but she cannot be found; Tariel takes a cave from devis and stays.",
+  "gist_ka": "ფრიდონს ნესტანი ნავში უნახავს, მაგრამ მას ვერ პოულობენ; ტარიელი დევებს ქვაბს ართმევს და იქ რჩება."
+ },
+ {
+  "k": 29,
+  "title_ka": "ამბავი ავთანდილისა არაბეთს შექცევისა",
+  "title_en": "The story of Avtandil's return to Arabia",
+  "places": [
+   "arabia",
+   "border"
+  ],
+  "at_ka": "სასაზღვრო ქალაქი, როსტევანის სასახლე",
+  "at_en": "The border city, Rostevan's palace",
+  "gist_en": "Avtandil tells Rostevan and Tinatin what he has learned; Tinatin agrees that he must return to Tariel.",
+  "gist_ka": "ავთანდილი როსტევანსა და თინათინს შეტყობილ ამბავს უყვება; თინათინი თანახმაა, რომ ის ტარიელს დაუბრუნდეს."
+ },
+ {
+  "k": 30,
+  "title_ka": "დათხოვა ავთანდილისა როსტევან მეფესთანა და ვაზირის საუბარი",
+  "title_en": "Avtandil asks King Rostevan for leave, and talks with the vizier",
+  "places": [
+   "arabia"
+  ],
+  "at_ka": "ვაზირის სახლი, სასახლე",
+  "at_en": "The vizier's house, the palace",
+  "gist_en": "Avtandil asks for leave through the vizier; Rostevan is furious and drives the vizier out.",
+  "gist_ka": "ავთანდილი ვაზირის პირით წასვლის ნებართვას ითხოვს; როსტევანი ბრაზდება და ვაზირს აგდებს."
+ },
+ {
+  "k": 31,
+  "title_ka": "ავთანდილისაგან შერმადინის საუბარი",
+  "title_en": "Avtandil talks with Shermadin",
+  "places": [
+   "arabia"
+  ],
+  "at_ka": "ავთანდილის სახლი",
+  "at_en": "Avtandil's house",
+  "gist_en": "Avtandil tells Shermadin he will leave in secret and entrusts his house and troops to him.",
+  "gist_ka": "ავთანდილი შერმადინს ეუბნება, რომ მალულად მიდის, და სახლსა და ლაშქარს მას აბარებს."
+ },
+ {
+  "k": 32,
+  "title_ka": "ანდერძი ავთანდილისა როსტევან მეფის წინაშე, ოდეს გაიპარა",
+  "title_en": "Avtandil's testament to King Rostevan, when he slipped away",
+  "places": [
+   "arabia"
+  ],
+  "at_ka": "ავთანდილის სახლი",
+  "at_en": "Avtandil's house",
+  "gist_en": "Avtandil writes to Rostevan that he cannot abandon his friend, and leaves his wealth to the poor.",
+  "gist_ka": "ავთანდილი როსტევანს სწერს, რომ მეგობარს ვერ მიატოვებს, და თავის ქონებას გლახაკებს უტოვებს."
+ },
+ {
+  "k": 33,
+  "title_ka": "ლოცვა ავთანდილისა",
+  "title_en": "Avtandil's prayer",
+  "places": [
+   "arabia"
+  ],
+  "at_ka": "ქალაქის კართან",
+  "at_en": "At the city gates",
+  "gist_en": "Avtandil prays, sends Shermadin back and rides out of the gates in secret.",
+  "gist_ka": "ავთანდილი ლოცულობს, შერმადინს უკან აბრუნებს და კარიბჭიდან მალულად გადის."
+ },
+ {
+  "k": 34,
+  "title_ka": "ცნობა როსტევან მეფისაგან ავთანდილის გაპარვისა",
+  "title_en": "King Rostevan learns that Avtandil has slipped away",
+  "places": [
+   "arabia"
+  ],
+  "at_ka": "როსტევანის სასახლე",
+  "at_en": "Rostevan's palace",
+  "gist_en": "Rostevan learns that Avtandil has gone, reads his testament and weeps with the whole court.",
+  "gist_ka": "როსტევანი ავთანდილის წასვლას იგებს, მის ანდერძს კითხულობს და მთელ კართან ერთად ტირის."
+ },
+ {
+  "k": 35,
+  "title_ka": "წასლვა ავთანდილისაგან ტარიელის შეყრად მეორედ",
+  "title_en": "Avtandil goes to meet Tariel a second time",
+  "places": [
+   "cave",
+   "arabia"
+  ],
+  "at_ka": "გზა, ტარიელის ქვაბი",
+  "at_en": "The road, Tariel's cave",
+  "gist_en": "Avtandil reaches the cave, but Tariel is no longer there; he searches the land around for three days.",
+  "gist_ka": "ავთანდილი ქვაბთან მიდის, მაგრამ ტარიელი იქ აღარ არის; სამ დღეს მიდამოში ეძებს."
+ },
+ {
+  "k": 36,
+  "title_ka": "პოვნა ავთანდილისაგან დაბნედილის ტარიელისა",
+  "title_en": "Avtandil finds Tariel unconscious",
+  "places": [
+   "cave"
+  ],
+  "at_ka": "შამბნარის პირი ქვაბის მახლობლად",
+  "at_en": "Reeds near the cave",
+  "gist_en": "Avtandil finds Tariel senseless between a dead lion and a dead panther and persuades him to ride.",
+  "gist_ka": "ავთანდილი მკვდარ ლომსა და ვეფხს შორის გონდაკარგულ ტარიელს პოულობს და ცხენზე შეჯდომაზე ითანხმებს."
+ },
+ {
+  "k": 37,
+  "title_ka": "მბობა ტარიელისაგან ლომ-ვეფხის დახოცვისა",
+  "title_en": "Tariel tells how he killed the lion and the panther",
+  "places": [
+   "cave"
+  ],
+  "at_ka": "გზა ქვაბისკენ",
+  "at_en": "The way to the cave",
+  "gist_en": "Tariel killed the lion for attacking the panther, then the panther, which clawed him when he tried to kiss it.",
+  "gist_ka": "ტარიელმა ჯერ ვეფხზე დარეული ლომი მოკლა, მერე კი ვეფხიც, რომელმაც კოცნის მცდელობისას დაკაწრა."
+ },
+ {
+  "k": 38,
+  "title_ka": "ტარიელისაგან და ავთანდილისაგან ქვაბს მისლვა და ასმათის ნახვა",
+  "title_en": "Tariel and Avtandil go to the cave and see Asmat",
+  "places": [
+   "cave",
+   "sea"
+  ],
+  "at_ka": "ტარიელის ქვაბი, ზღვისპირი",
+  "at_en": "Tariel's cave, the seashore",
+  "gist_en": "In the cave Avtandil promises to return within a year and a week; Tariel rides with him to the sea.",
+  "gist_ka": "ქვაბში ავთანდილი ჰპირდება, რომ ერთ წელსა და ერთ კვირაში დაბრუნდება; ტარიელი მას ზღვამდე მიაცილებს."
+ },
+ {
+  "k": 39,
+  "title_ka": "წასლვა ავთანდილისაგან ფრიდონისასა",
+  "title_en": "Avtandil sets out for Pridon's",
+  "places": [
+   "sea"
+  ],
+  "at_ka": "ფრიდონისკენ მიმავალი გზა",
+  "at_en": "The road to Pridon",
+  "gist_en": "Alone again, Avtandil calls on the sun and the planets, and animals come to hear his song.",
+  "gist_ka": "მარტო დარჩენილი ავთანდილი მზესა და ცთომილებს მიმართავს და მის სიმღერას ცხოველები უსმენენ."
+ },
+ {
+  "k": 40,
+  "title_ka": "ავთანდილისაგან ფრიდონისას მისლვა, ტარიელს რომ გაეყარა",
+  "title_en": "Avtandil arrives at Pridon's after parting from Tariel",
+  "places": [
+   "mulghazanzar",
+   "sea"
+  ],
+  "at_ka": "მულღაზანზარი",
+  "at_en": "Mulghazanzar",
+  "gist_en": "After a long ride Avtandil reaches Pridon, gives him news of Tariel and receives four slaves for the journey.",
+  "gist_ka": "გრძელი გზის შემდეგ ავთანდილი ფრიდონთან მიდის, ტარიელის ამბავს უყვება და გზისთვის მისგან ოთხ მონას იღებს."
+ },
+ {
+  "k": 41,
+  "title_ka": "წასლვა ავთანდილისაგან ნესტან-დარეჯანის საძებრად და ქარავანთა შეყრა",
+  "title_en": "Avtandil goes to look for Nestan-Darejan and meets a caravan",
+  "places": [
+   "sea",
+   "baghdad",
+   "egypt"
+  ],
+  "at_ka": "ზღვისპირი, მერე ზღვა",
+  "at_en": "The seashore, then the sea",
+  "gist_en": "Avtandil joins merchants from Baghdad, defeats pirates at sea and from then on poses as their chief.",
+  "gist_ka": "ავთანდილი ბაღდადელ ვაჭრებს უერთდება, ზღვაზე მეკობრეებს ამარცხებს და ამის შემდეგ თავს ქარავნის უფროსად ასაღებს."
+ },
+ {
+  "k": 42,
+  "title_ka": "ამბავი ავთანდილისაგან გულანშაროს მისლვისა",
+  "title_en": "The story of Avtandil's arrival in Gulansharo",
+  "places": [
+   "gulansharo",
+   "sea"
+  ],
+  "at_ka": "გულანშარო",
+  "at_en": "Gulansharo",
+  "gist_en": "Dressed as a merchant, Avtandil lands in Gulansharo and stays with Patman, wife of the merchants' chief.",
+  "gist_ka": "ვაჭრად გადაცმული ავთანდილი გულანშაროში ჩადის და ვაჭართა უხუცესის ცოლთან, ფატმანთან, ბინავდება."
+ },
+ {
+  "k": 43,
+  "title_ka": "ფატმანისაგან ავთანდილის გამიჯნურება",
+  "title_en": "Patman falls in love with Avtandil",
+  "places": [
+   "gulansharo"
+  ],
+  "at_ka": "გულანშარო, ფატმანის სახლი",
+  "at_en": "Gulansharo, Patman's house",
+  "gist_en": "Patman falls in love with Avtandil and decides to tell him so.",
+  "gist_ka": "ფატმანს ავთანდილი შეუყვარდება და გადაწყვეტს, ეს გაუმხილოს."
+ },
+ {
+  "k": 44,
+  "title_ka": "წიგნი ფატმანისა ავთანდილისა სამიჯნურო",
+  "title_en": "Patman's love letter to Avtandil",
+  "places": [
+   "gulansharo"
+  ],
+  "at_ka": "გულანშარო, ფატმანის სახლი",
+  "at_en": "Gulansharo, Patman's house",
+  "gist_en": "Patman writes Avtandil a love letter; he consents, hoping to learn news of Nestan from her.",
+  "gist_ka": "ფატმანი ავთანდილს სასიყვარულო წერილს სწერს; ის თანხმდება, რადგან მისგან ნესტანის ამბის გაგების იმედი აქვს."
+ },
+ {
+  "k": 45,
+  "title_ka": "წიგნი ავთანდილისა ფატმანის პასუხად მიწერილი",
+  "title_en": "Avtandil's letter in answer to Patman",
+  "places": [
+   "gulansharo"
+  ],
+  "at_ka": "გულანშარო, ფატმანის სახლი",
+  "at_en": "Gulansharo, Patman's house",
+  "gist_en": "A court official finds Avtandil with Patman and threatens her; Avtandil kills him the same night.",
+  "gist_ka": "ფატმანთან მყოფ ავთანდილს სასახლის მოხელე წაასწრებს და ქალს დაემუქრება; ავთანდილი მას იმავე ღამეს კლავს."
+ },
+ {
+  "k": 46,
+  "title_ka": "ფატმანისაგან ნესტან-დარეჯანის ამბის მბობა",
+  "title_en": "Patman tells the story of Nestan-Darejan",
+  "places": [
+   "gulansharo",
+   "sea"
+  ],
+  "at_ka": "გულანშარო, ფატმანის მონაყოლი",
+  "at_en": "Gulansharo, as Patman tells it",
+  "gist_en": "Patman tells how she rescued Nestan, how Usen gave the secret away, and how she helped Nestan flee.",
+  "gist_ka": "ფატმანი ჰყვება, როგორ იხსნა ნესტანი, როგორ გასცა საიდუმლო უსენმა და როგორ დაეხმარა თვითონ ნესტანს გაქცევაში."
+ },
+ {
+  "k": 47,
+  "title_ka": "ამბავი ნესტან-დარეჯანისა ქაჯთაგან შეპყრობისა",
+  "title_en": "The story of Nestan-Darejan's capture by the Kajis",
+  "places": [
+   "gulansharo",
+   "kajeti"
+  ],
+  "at_ka": "გულანშარო და ქაჯეთი",
+  "at_en": "Gulansharo and Kajeti",
+  "gist_en": "Roshak's band seizes Nestan and takes her to Kajeti, to marry young Rosan; Avtandil tells Patman who he is.",
+  "gist_ka": "როშაქის რაზმს შეპყრობილი ნესტანი ქაჯეთში მიჰყავს, სადაც მას პატარა როსანზე ნიშნავენ; ავთანდილი ფატმანს ვინაობას უმხელს."
+ },
+ {
+  "k": 48,
+  "title_ka": "წიგნი ფატმანისა ნესტან-დარეჯანის წინაშე მიწერილი",
+  "title_en": "Patman's letter to Nestan-Darejan",
+  "places": [
+   "kajeti",
+   "gulansharo"
+  ],
+  "at_ka": "ქაჯეთის ციხე",
+  "at_en": "Kajeti fortress",
+  "gist_en": "Patman's sorcerer slave flies to Kajeti and gives Nestan a letter saying that she is being sought.",
+  "gist_ka": "ფატმანის გრძნეული მონა ქაჯეთში მიფრინავს და ნესტანს აძლევს წერილს, რომ მას ეძებენ."
+ },
+ {
+  "k": 49,
+  "title_ka": "წიგნი ნესტან-დარეჯანისა ფატმანთანა",
+  "title_en": "Nestan-Darejan's letter to Patman",
+  "places": [
+   "kajeti"
+  ],
+  "at_ka": "ქაჯეთის ციხე",
+  "at_en": "Kajeti fortress",
+  "gist_en": "Nestan writes to Patman that a huge force guards her and asks that Tariel not come for her.",
+  "gist_ka": "ნესტანი ფატმანს სწერს, რომ მას დიდი ჯარი იცავს, და სთხოვს, ტარიელმა მის საძებნელად არ წამოვიდეს."
+ },
+ {
+  "k": 50,
+  "title_ka": "წიგნი ნესტან-დარეჯანისა საყვარელთან მიწერილი",
+  "title_en": "Nestan-Darejan's letter to her beloved",
+  "places": [
+   "kajeti",
+   "gulansharo"
+  ],
+  "at_ka": "ქაჯეთის ციხე, მერე გულანშარო",
+  "at_en": "Kajeti fortress, then Gulansharo",
+  "gist_en": "Nestan writes to Tariel to go to India and help her father, and sends a piece of her veil.",
+  "gist_ka": "ნესტანი ტარიელს სწერს, ინდოეთში წავიდეს და მამამისს დაეხმაროს, და რიდის ნაჭერს უგზავნის."
+ },
+ {
+  "k": 51,
+  "title_ka": "წიგნი ავთანდილისა ფრიდონთან მიწერილი",
+  "title_en": "Avtandil's letter to Pridon",
+  "places": [
+   "gulansharo"
+  ],
+  "at_ka": "გულანშარო",
+  "at_en": "Gulansharo",
+  "gist_en": "Avtandil writes to tell Pridon where Nestan is held, and says goodbye to Patman and Usen.",
+  "gist_ka": "ავთანდილი ფრიდონს წერილით ატყობინებს, სად ჰყავთ ნესტანი, და ფატმანსა და უსენს ემშვიდობება."
+ },
+ {
+  "k": 52,
+  "title_ka": "წასლვა ავთანდილისა გულანშაროთ და ტარიელის შეყრა",
+  "title_en": "Avtandil leaves Gulansharo and meets Tariel",
+  "places": [
+   "cave",
+   "sea",
+   "gulansharo"
+  ],
+  "at_ka": "ტარიელის ქვაბი",
+  "at_en": "Tariel's cave",
+  "gist_en": "Avtandil gives Tariel Nestan's letter; in the cave they find the devis' treasure and three suits of armour.",
+  "gist_ka": "ავთანდილი ტარიელს ნესტანის წერილს აძლევს; ქვაბში ისინი დევების საგანძურსა და სამ აბჯარს პოულობენ."
+ },
+ {
+  "k": 53,
+  "title_ka": "ტარიელისა და ავთანდილისაგან წასლვა ფრიდონისასა",
+  "title_en": "Tariel and Avtandil go to Pridon's",
+  "places": [
+   "mulghazanzar",
+   "sea",
+   "kajeti"
+  ],
+  "at_ka": "მულღაზანზარი, მერე ქაჯეთი",
+  "at_en": "Mulghazanzar, then Kajeti",
+  "gist_en": "Tariel and Avtandil go to Pridon, and the three set out for Kajeti with three hundred horsemen.",
+  "gist_ka": "ტარიელი და ავთანდილი ფრიდონთან მიდიან და სამივე სამასი მხედრით ქაჯეთისკენ მიემართება."
+ },
+ {
+  "k": 54,
+  "title_ka": "თათბირი ნურადინ-ფრიდონისა",
+  "title_en": "The counsel of Nuradin-Pridon",
+  "places": [
+   "kajeti"
+  ],
+  "at_ka": "ქაჯეთის კედლებთან",
+  "at_en": "Outside Kajeti",
+  "gist_en": "Pridon offers to cross to the tower on a rope and open the gate from inside.",
+  "gist_ka": "ფრიდონი სთავაზობს, რომ თოკით კოშკზე გადავიდეს და კარი შიგნიდან გააღოს."
+ },
+ {
+  "k": 55,
+  "title_ka": "თათბირი ავთანდილისა",
+  "title_en": "The counsel of Avtandil",
+  "places": [
+   "kajeti"
+  ],
+  "at_ka": "ქაჯეთის კედლებთან",
+  "at_en": "Outside Kajeti",
+  "gist_en": "Avtandil rejects this plan and offers to enter the city alone, dressed as a merchant.",
+  "gist_ka": "ავთანდილი ამ გეგმას უარყოფს და სთავაზობს, რომ ქალაქში მარტო შევიდეს, ვაჭრად გადაცმული."
+ },
+ {
+  "k": 56,
+  "title_ka": "თათბირი ტარიელისა",
+  "title_en": "The counsel of Tariel",
+  "places": [
+   "kajeti"
+  ],
+  "at_ka": "ქაჯეთის ციხე",
+  "at_en": "Kajeti fortress",
+  "gist_en": "On Tariel's advice each attacks a different gate; they take the fortress and Tariel finds Nestan.",
+  "gist_ka": "ტარიელის რჩევით თითოეული სხვადასხვა კარს უტევს; ციხეს იღებენ და ტარიელი ნესტანს პოულობს."
+ },
+ {
+  "k": 57,
+  "title_ka": "ტარიელისაგან ზღვათა მეფისასა მისლვა",
+  "title_en": "Tariel comes to the King of the Seas",
+  "places": [
+   "gulansharo",
+   "mulghazanzar",
+   "sea",
+   "kajeti"
+  ],
+  "at_ka": "ზღვათა სამეფო, მერე მულღაზანზარი",
+  "at_en": "Sea kingdom, then Mulghazanzar",
+  "gist_en": "The King of the Seas gives Tariel and Nestan a wedding; then the friends sail to Pridon's city.",
+  "gist_ka": "ზღვათა მეფე ტარიელსა და ნესტანს ქორწილს უმართავს; მერე მეგობრები ზღვით ფრიდონის ქალაქში მიდიან."
+ },
+ {
+  "k": 58,
+  "title_ka": "ქორწილი ტარიელისა და ნესტან-დარეჯანისა ფრიდონისაგან",
+  "title_en": "The wedding of Tariel and Nestan-Darejan, held by Pridon",
+  "places": [
+   "mulghazanzar"
+  ],
+  "at_ka": "ფრიდონის სასახლე, მულღაზანზარი",
+  "at_en": "Pridon's palace, Mulghazanzar",
+  "gist_en": "Pridon holds an eight-day wedding; Tariel insists on going to Arabia to ask for Tinatin on Avtandil's behalf.",
+  "gist_ka": "ფრიდონი რვადღიან ქორწილს მართავს; ტარიელი არ იშლის, რომ არაბეთში წავიდეს და ავთანდილისთვის თინათინის ხელი ითხოვოს."
+ },
+ {
+  "k": 59,
+  "title_ka": "სამთაგანვე ქვაბს მისლვა და მუნით არაბეთს წასლვა",
+  "title_en": "The three go to the cave, and from there to Arabia",
+  "places": [
+   "arabia",
+   "cave"
+  ],
+  "at_ka": "ტარიელის ქვაბი, მერე არაბეთი",
+  "at_en": "Tariel's cave, then Arabia",
+  "gist_en": "After a stop at the cave Tariel asks Rostevan to marry Tinatin to Avtandil, and the king agrees.",
+  "gist_ka": "ქვაბის მონახულების შემდეგ ტარიელი როსტევანს სთხოვს, თინათინი ავთანდილს მიათხოვოს, და მეფე თანხმდება."
+ },
+ {
+  "k": 60,
+  "title_ka": "ქორწილი ავთანდილისა და თინათინისა არაბთა მეფისაგან",
+  "title_en": "The wedding of Avtandil and Tinatin, held by the King of the Arabs",
+  "places": [
+   "arabia"
+  ],
+  "at_ka": "როსტევანის სასახლე",
+  "at_en": "Rostevan's palace",
+  "gist_en": "The feast for Avtandil and Tinatin lasts a month; then the friends set out for India with an army.",
+  "gist_ka": "ავთანდილისა და თინათინის ქორწილის ლხინი ერთ თვეს გრძელდება; მერე მეგობრები ლაშქრით ინდოეთისკენ მიდიან."
+ },
+ {
+  "k": 61,
+  "title_ka": "ტარიელისაგან ინდოთ მეფის სიკვდილის ცნობა",
+  "title_en": "Tariel learns of the death of the King of India",
+  "places": [
+   "india",
+   "egypt"
+  ],
+  "at_ka": "ინდოეთისკენ მიმავალი გზა",
+  "at_en": "The road to India",
+  "gist_en": "Merchants from Egypt report that Parsadan is dead and that Ramaz is besieging India's city.",
+  "gist_ka": "ეგვიპტიდან მოსული ვაჭრები ამბობენ, რომ ფარსადანი მოკვდა და რამაზს ინდოეთის ქალაქი ალყაში აქვს მოქცეული."
+ },
+ {
+  "k": 62,
+  "title_ka": "ტარიელისაგან ინდოეთს მისლვა და ხატაელთა დამორჩილება",
+  "title_en": "Tariel arrives in India and subdues the Khataetians",
+  "places": [
+   "india"
+  ],
+  "at_ka": "ინდოეთი, ქალაქის კედლებთან",
+  "at_en": "India, outside the city",
+  "gist_en": "Ramaz surrenders without a battle and Tariel spares him; the queen meets her daughter and Tariel.",
+  "gist_ka": "რამაზი უბრძოლველად ნებდება და ტარიელი მას იწყალებს; დედოფალი ქალიშვილსა და ტარიელს ხვდება."
+ },
+ {
+  "k": 63,
+  "title_ka": "ქორწილი ტარიელისა და ნესტან-დარეჯანისა",
+  "title_en": "The wedding of Tariel and Nestan-Darejan",
+  "places": [
+   "india",
+   "arabia"
+  ],
+  "at_ka": "ინდოეთის სასახლე",
+  "at_en": "The palace of India",
+  "gist_en": "Tariel and Nestan become rulers of India, Asmat receives a seventh of it, and the friends go home.",
+  "gist_ka": "ტარიელი და ნესტანი ინდოეთში მეფდებიან, ასმათი სამეფოს მეშვიდედს იღებს და მეგობრები შინ ბრუნდებიან."
+ },
+ {
+  "k": 64,
+  "title_ka": "დასასრული",
+  "title_en": "End",
+  "places": [
+   "georgia"
+  ],
+  "at_ka": "პოეტის ბოლოსიტყვა",
+  "at_en": "The poet's closing",
+  "gist_en": "The poet says the tale is over and recalls other poets and the heroes they praised.",
+  "gist_ka": "პოეტი ამბობს, რომ ამბავი დასრულდა, და იხსენებს სხვა პოეტებს და მათ მიერ შექებულ გმირებს."
+ }
+]

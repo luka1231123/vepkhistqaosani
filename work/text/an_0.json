@@ -1,0 +1,357 @@
+[
+ {
+  "k": 0,
+  "sum_ka": "პოეტი ადიდებს ღმერთს, სამყაროს შემოქმედს, და სთხოვს დაცვას, სიკვდილამდე გამყოლ სიყვარულს და ცოდვების შემსუბუქებას. შემდეგ თამარ მეფის ქებას იწყებს და ამბობს, რომ ტარიელის ამბავი ლექსად გადმოთქვა. თავის თავს რუსთველს უწოდებს, ამბავს კი სპარსულს, რომელიც ქართულად ნათარგმნი იპოვა. განმარტავს, რა არის ნამდვილი პოეზია და ვის ეთქმის მოშაირე. ბოლოს მიჯნურობაზე მსჯელობს: ასხვავებს საღვთო და ადამიანურ სიყვარულს, ორივეს კი სიძვისგან მიჯნავს და მიჯნურს ერთგულებას, თმენასა და საიდუმლოს შენახვას ავალებს.",
+  "sum_en": "The poet praises God, maker of the world, and asks for protection, for a love that lasts until death and for a lighter burden of sin. He turns to the praise of King Tamar and says he has put Tariel's story into verse. He names himself Rustveli and calls the tale Persian, found by him in a Georgian translation. He explains what true poetry is and who deserves the name of poet. Finally he discusses love. He distinguishes divine from human love, sets both apart from lust, and requires of the lover constancy, endurance and secrecy.",
+  "an_ka": [
+   "პროლოგი პოემის წესდებას ჰგავს: მკითხველმა ჯერ უნდა გაიგოს, ვის ეძღვნება თხზულება, როგორ იწერება ლექსი და რას ნიშნავს მიჯნურობა. პოეზია სიბრძნის დარგია და მისი ღირსება სიმოკლეა: „გრძელი სიტყვა მოკლედ ითქმის, შაირია ამად კარგი“ [12]. ამავე დროს პოეტის ძალა ვრცელ თხზულებაში იცდება, როგორც ცხენისა გრძელ გზაზე [13–14]. აქედან მოდის სამი საფეხური. ერთი-ორი ლექსის მთქმელი ჯერ მოშაირე არ არის [15]; მეორე ყმაწვილ მონადირეს ჰგავს, რომელიც მხოლოდ წვრილ ნადირს კლავს [16]; მესამე ნადიმსა და გართობას ამშვენებს [17].",
+   "მიჯნურობაც სამგვარია. პირველი საზეოა და ენა ვერ გადმოსცემს [20–21]. მეორე ადამიანურია, „ხელობანი ქვენანი“, და პირველს ბაძავს, თუ სიძვას ერიდება [21]. მესამე სიძვაა, რომელსაც სიყვარულისგან „დიდი ზღვარი“ ჰყოფს [24]. ვახტანგ VI პოემის სიყვარულს საღვთო სიყვარულის ალეგორიად კითხულობდა. ელგუჯა ხინთიბიძე ამას არ იზიარებს: მისი აზრით, რუსთველი სწორედ ადამიანურ სიყვარულს აღწერს და მას ღვთაებრივის რანგში აყენებს. მიჯნურს წესებიც აქვს: ერთი უნდა უყვარდეს [25–27] და გრძნობა არ უნდა გაამჟღავნოს [28–31]. პოემის გმირების საქციელი ამ საზომით შეიძლება შემოწმდეს.",
+   "თამარზე სტროფები ბევრ კითხვას ტოვებს. მესამე სტროფის „ლომი“ ხშირად დავით სოსლანად ესმით, თუმცა წინადადება ისეა აგებული, რომ სიტყვა თამარსაც შეიძლება მიემართოს [3]. პოეტი ამბობს, რომ თავისი სალოცავი ქალის სახელი „შეფარვით ქვემორე“ თქვა [19]; პირდაპირ არ განმარტავს, ვის გულისხმობს და სად. ჯარების მბრძანებლის სიყვარულით დასნეულება [8] პირად აღსარებადაც იკითხება და კარის პოეტის მიღებულ თავდახრადაც.",
+   "„ესე ამბავი სპარსული“ [9] დიდხანს სიტყვასიტყვით ესმოდათ. ვახტანგ VI უკვე ამბობდა, რომ ასეთი ამბავი სპარსულში არ არის; ნიკო მარი სპარსულ წყაროს ვარაუდობდა, მაგრამ დედანი არ აღმოჩნდა. დღეს მკვლევართა დიდი ნაწილი სიუჟეტს ორიგინალურად თვლის, სპარსულობას კი შენიღბვის ხერხად. ხინთიბიძე შუალედურ პასუხს იძლევა: ამბავი აღმოსავლური ტიპისაა, რუსთველმა კი ის საქართველოს სამეფო კარის ისტორიას მიუსადაგა. თვით სტროფში ხაზგასმულია პოეტის წილი: მან „ობოლი“ მარგალიტი ლექსად აქცია."
+  ],
+  "an_en": [
+   "The prologue works like a charter. Before the story starts the reader learns to whom the work is offered, how verse is made and what love means. Poetry is a branch of wisdom, and its merit is brevity: a long matter is said in short [12]. Yet a poet's strength is tested in a long work, as a horse is tested on a long road [13–14]. Three grades follow. Someone with one or two poems is not yet a poet [15]; a second kind is like a boy hunter who can kill only small game [16]; a third suits feasts and amusements [17].",
+   "Love also has three kinds. The first is heavenly and beyond words [20–21]. The second is human, and imitates the first so long as it avoids lust [21]. The third is lust itself, divided from love by a \"great boundary\" [24]. King Vakhtang VI read the poem's love as an allegory of divine love. Elguja Khintibidze disagrees: in his view Rustveli describes human love and raises it to the rank of the divine. The lover has rules as well. He must love one person [25–27] and keep the feeling hidden [28–31]. The conduct of the poem's heroes can be tested against this standard.",
+   "The stanzas on Tamar leave open questions. The \"lion\" of stanza 3 is often taken to be her husband Davit Soslan, though the sentence is built so that the word may also apply to Tamar [3]. The poet says he has spoken the name of the woman he praises \"covertly, below\" [19], without explaining whom he means or where. His sickness for one whom armies obey [8] can be read as a personal confession or as the accepted homage of a court poet.",
+   "\"This Persian story\" [9] was long taken literally. Vakhtang VI already said that no such tale exists in Persian. Niko Marr argued for a Persian source, but no original came to light. Many scholars now think the plot original and the Persian label a disguise. Khintibidze takes a middle position: the tale is of an Eastern type, and Rustveli fitted it to the history of the Georgian court. The stanza itself stresses the poet's own share: he found an \"orphan\" pearl and turned it into verse."
+  ],
+  "src": [
+   {
+    "t": "ელგუჯა ხინთიბიძე, „ვეფხისტყაოსნის სიყვარული - ახალი ფილოსოფიური კონცეფცია“, ჟურნ. „ქართველოლოგი“ (თსუ)",
+    "u": "http://kartvelologi.tsu.ge/public/ge/arqive/13/3"
+   },
+   {
+    "t": "ელგუჯა ხინთიბიძე, „რუსთველის ვეფხისტყაოსანი – კულტურული ხიდი აღმოსავლეთიდან დასავლეთისკენ და სეფიანთა ირანის ქართველები“, ჟურნ. „ქართველოლოგი“ (თსუ)",
+    "u": "http://kartvelologi.tsu.ge/public/ge/arqive/12/1"
+   },
+   {
+    "t": "„ვეფხისტყაოსანი“, ქართული ვიკიპედია",
+    "u": "https://ka.wikipedia.org/wiki/ვეფხისტყაოსანი"
+   }
+  ]
+ },
+ {
+  "k": 1,
+  "sum_ka": "არაბეთის მოხუც მეფეს, როსტევანს, ერთადერთი შვილი ჰყავს, თინათინი. მეფე ვაზირებს ეთათბირება და სიცოცხლეშივე ქალიშვილს ამეფებს. სპასპეტ ავთანდილს, რომელსაც თინათინი ფარულად უყვარს, ეს ახარებს. მამა ახალ მეფეს სიუხვეს ასწავლის და თინათინიც იმავე დღეს გასცემს თავის საგანძურს. ნადიმზე როსტევანი დაღონდება: წუხს, რომ ვაჟი არ ჰყავს და მისი ბადალი მოისარი არავინაა. ავთანდილი ღიმილით შეეცილება. ისინი ნადირობაში შეჯიბრებაზე თანხმდებიან; დამარცხებულმა სამი დღე თავშიშველმა უნდა იაროს.",
+  "sum_en": "The ageing Rostevan, king of Arabia, has one child, Tinatin. He consults his viziers and makes her king while he is still alive. The commander Avtandil, who loves Tinatin in secret, is glad. The father teaches the new ruler to be generous, and that same day she gives away her treasure. At the feast Rostevan grows gloomy: he has no son, and no one, he thinks, equals him as an archer. Avtandil smilingly disputes this. They agree to a hunting contest, and the loser must go bareheaded for three days.",
+  "an_ka": [
+   "ამბავი ტახტის მემკვიდრეობით იწყება. ვაზირები ქალის გამეფებას ორი საბუთით ამართლებენ: ის ღვთისგან არის ხელმწიფედ დაბადებული და მამის ღირსებასაც ატარებს, რადგან „ლეკვი ლომისა სწორია, ძუ იყოს თუნდა ხვადია“ [40]. აქ ქართველი მკითხველი თამარის გამეფებას იხსენებს. ელგუჯა ხინთიბიძის აზრით, რუსთველმა აღმოსავლური ტიპის ამბავს XII საუკუნის ქართული სამეფო კარის ისტორია ალეგორიულად დაუკავშირა.",
+   "მამის დარიგებაში მეფობა უპირველესად გაცემაა: „რასაცა გასცემ, შენია; რას არა, დაკარგულია!“ [51]. მზე ვარდსაც ანათებს და ნეხვსაც, ამიტომ მეფის წყალობაც ყველას უნდა მისწვდეს [50]. თინათინი დარიგებას მაშინვე საქმედ აქცევს [53–56].",
+   "სიტყვათამაში „მზე თინათინებდა“ [52] სახელის მნიშვნელობას ეყრდნობა: ვახტანგ VI-ის განმარტებით, თინათინი სარკიდან ან წყლიდან არეკლილი მზის შუქია. გურამ ჩიქოვანი სხვა ახსნას გვთავაზობს და სახელს სპარსულ სიტყვას უკავშირებს, რომელიც ვარდს ნიშნავს. როსტევანის წყენა კი ამბის შემდეგ საფეხურს ამზადებს: მეფემ ტახტი დათმო, მოისრის სახელის დათმობა უფრო უჭირს [64]."
+  ],
+  "an_en": [
+   "The story opens with the succession to a throne. The viziers defend the crowning of a woman on two grounds: God made her a ruler, and she carries her father's worth, for a lion's cubs are equal, male or female [40]. A Georgian reader thinks here of Tamar's accession. In Elguja Khintibidze's view, Rustveli gave a tale of an Eastern type an allegorical link to the history of the twelfth-century Georgian court.",
+   "In the father's lesson, kingship is above all giving: what you give is yours, what you keep is lost [51]. The sun shines on roses and on dung alike, so a king's favour should reach everyone [50]. Tinatin puts the lesson into practice at once [53–56].",
+   "The wordplay in \"the sun tinatin-ed\" [52] rests on the meaning of the name. Vakhtang VI explained tinatin as sunlight thrown back by a mirror or water. Guram Chikovani proposes another origin, a Persian word meaning \"rose\". Rostevan's gloom prepares the next step: he has given up the throne, but finds it harder to give up his name as an archer [64]."
+  ],
+  "src": [
+   {
+    "t": "ელგუჯა ხინთიბიძე, „რუსთველის ვეფხისტყაოსანი – კულტურული ხიდი აღმოსავლეთიდან დასავლეთისკენ და სეფიანთა ირანის ქართველები“, ჟურნ. „ქართველოლოგი“ (თსუ)",
+    "u": "http://kartvelologi.tsu.ge/public/ge/arqive/12/1"
+   },
+   {
+    "t": "გურამ ჩიქოვანი, „თინათინი „ვეფხისტყაოსანში““, „ახლო აღმოსავლეთი და საქართველო“, №17, 2025",
+    "u": "https://neg.iliauni.edu.ge/index.php/journal/article/view/205"
+   }
+  ]
+ },
+ {
+  "k": 2,
+  "sum_ka": "დილით ავთანდილი თეთრ ცხენზე ამხედრებული მოდის და მეფეს სანადიროდ იწვევს. ლაშქარი მინდორს ალყას არტყამს. თორმეტი მონა ორივეს ისრებს აწვდის და მოკლულ ნადირს ითვლის. როსტევანი და ავთანდილი ველს ტყისა და წყლის პირამდე გადაივლიან და ხუმრობით კამათობენ, ვინ სჯობს. მონები მართალს ამბობენ: ერთად ორი ათასი ნადირი მოუკლავთ, ავთანდილს კი ოცით მეტი და არც ერთი ისარი არ აცდენია. მეფე დამარცხებას სიხარულით იღებს. ორივე ხის ჩრდილში ისვენებს და წყალს გაჰყურებს.",
+  "sum_en": "In the morning Avtandil arrives on a white horse and calls the king to the hunt. The army rings the plain. Twelve slaves hand both men arrows and count the kill. Rostevan and Avtandil cross the plain to the edge of a wood and a stream, joking about who is better. The slaves tell the truth: together they have killed two thousand beasts, Avtandil twenty more than the king, and none of his arrows missed. The king takes his defeat with delight. Both rest in the shade and look at the water.",
+  "an_ka": [
+   "შეჯიბრება მეფისა და ყმის ურთიერთობის გამოცდაა. მონებმა მეფეს პირში უნდა უთხრან, რომ დამარცხდა, და ამას შიშის გარეშე ამბობენ [82–83]. როსტევანს ამბავი ნარდის თამაშივით ეამება და გაზრდილის გამარჯვება საკუთარ სიხარულად მიაჩნია: მისი სიყვარული ბულბულისა და ვარდის სიყვარულს არის შედარებული [84]. ასე ჩანს, რომ წინა დღის დარდი შურისგან კი არა, მემკვიდრის უქონლობის განცდისგან მოდიოდა.",
+   "ლხინს ჩრდილიც ახლავს. მინდორი სისხლით იღებება და პოეტი ამბობს, რომ მონადირეებმა „ცათა ღმერთი შეარისხეს“ [79]. ეს შეიძლება გაზვიადებული გამოთქმა იყოს, მაგრამ მომდევნო თავში თვით მეფე იტყვის, რომ მისი შვება ღმერთს მოსწყინდა [102]. ნადირობა ტყისა და წყლის პირას წყდება, სადაც ცხენი ვეღარ გაივლის [80]; სწორედ ამ საზღვართან შეიცვლება ამბის კილო."
+  ],
+  "an_en": [
+   "The contest tests the bond between king and vassal. The slaves must tell the king to his face that he has lost, and they do so without fear [82–83]. Rostevan enjoys it like a game of backgammon and treats his pupil's victory as his own joy; his love is compared to the nightingale's for the rose [84]. The previous day's gloom, then, came from having no heir of his own, and envy had no part in it.",
+   "There is a shadow on the pleasure. The plain is dyed with blood, and the poet says the hunters \"angered the God of heaven\" [79]. This may be mere exaggeration, but in the next chapter the king himself will say that God grew weary of his happiness [102]. The hunt stops at the wood and the stream, where a horse can go no further [80]. At this border the tone of the story will change."
+  ],
+  "src": []
+ },
+ {
+  "k": 3,
+  "sum_ka": "წყლის პირას მეფე და ავთანდილი ხედავენ ვეფხის ტყავით მოსილ უცხო მოყმეს, რომელიც ტირის. მეფის მოციქულს ის ვერც კი ამჩნევს. როცა თორმეტი მონა შესაპყრობად მიდის, მოყმე მათ და მდევრებს ხოცავს, როსტევანის დანახვაზე კი უკვალოდ ქრება. მეფე ღრმად დამწუხრდება. თინათინი ურჩევს, ღმერთს ნუ დაემდურება და მოყმის საძებრად კაცები გაგზავნოს. მაძებრები ერთი წლის შემდეგ ხელცარიელი ბრუნდებიან. როსტევანი ნანახს ეშმაკის მოჩვენებად ჩათვლის და ნადიმებს უბრუნდება.",
+  "sum_en": "By the water the king and Avtandil see a strange young man in a panther-skin, weeping. He does not even notice the king's messenger. When twelve slaves come to seize him he kills them and those who pursue him, and at the sight of Rostevan he vanishes without trace. The king falls into deep sorrow. Tinatin advises him not to blame God but to send men in search. After a year they return with nothing. Rostevan decides he saw a trick of the devil and goes back to his feasts.",
+  "an_ka": [
+   "უცხო მოყმე ჯერ სურათად ჩნდება, სახელისა და ამბის გარეშე: შავი ცხენი, მარგალიტიანი აღკაზმულობა, ვეფხის ტყავი და ცრემლი [86–87]. მდიდრული აღჭურვილობა მის წარმოშობაზე მიანიშნებს, ტყავი და მარტოობა კი ადამიანთა წრიდან გასვლაზე. მეფის ბრძანება მას არ ესმის, რადგან „სხვაგან ქრის მისი გონება“ [92]. როსტევანი დუმილს ურჩობად იგებს [94]. ორივე მხარე თავისი ლოგიკით მოქმედებს და სისხლი ამ გაუგებრობას მოჰყვება.",
+   "მეფე ნანახს ჯერ ღვთის რისხვად ხსნის [102], ბოლოს ეშმაკის საქმედ [122]. თინათინი ორივე ახსნას არიდებს: „ბოროტიმცა რად შეექმნა კეთილისა შემოქმედსა!“ [116]. ეს პოემის ერთ-ერთი მთავარი აზრია, რომ ღმერთი ბოროტებას არ ქმნის. აზრს მაშინვე პრაქტიკული რჩევა მოსდევს: გაგზავნე კაცები და გაიგე, ხორციელია თუ არა მოყმე [117].",
+   "ახალი მეფე აქ მამაზე გონივრულად მსჯელობს. როსტევანი ერთწლიანი უშედეგო ძებნის შემდეგ მშვიდდება, საიდუმლო კი აუხსნელი რჩება. სწორედ ეს ნაპრალი ხდის საჭიროს მომდევნო თავს."
+  ],
+  "an_en": [
+   "The stranger first appears as an image, without name or history: a black horse, a harness set with pearls, a panther-skin, tears [86–87]. The rich gear hints at his birth; the skin and the solitude show that he has left human company. He does not hear the king's order because his mind is elsewhere [92]. Rostevan takes silence for defiance [94]. Each side acts by its own logic, and the bloodshed follows from the misunderstanding.",
+   "The king first explains the sight as God's anger [102], and in the end as the devil's work [122]. Tinatin avoids both: why should the maker of good create evil [116]. That God does not create evil is one of the poem's main ideas. Practical advice follows at once: send men and find out whether the stranger is flesh and blood [117].",
+   "Here the new ruler reasons better than her father. After a year of fruitless search Rostevan is content to stop, and the mystery stays unexplained. The next chapter grows out of that gap."
+  ],
+  "src": []
+ },
+ {
+  "k": 4,
+  "sum_ka": "თინათინი ავთანდილს იბარებს. ეუბნება, რომ მისი ფარული სიყვარული შეატყო, და სთხოვს, სამი წლის განმავლობაში უცხო მოყმე ეძებოს. ფიცს აძლევს, რომ მის გარდა ქმრად არავის შეირთავს. შეყვარებულები ერთმანეთს ერთგულებას ეფიცებიან და შორდებიან. ავთანდილი მეფეს საზღვრების შემოვლის ნებართვას სთხოვს, ნამდვილ მიზეზს კი არ უმხელს. ოცდღიანი გზის შემდეგ თავის ციხე-ქალაქში მიდის. ერთგულ შერმადინს საიდუმლოს ანდობს, თავის ადგილზე ტოვებს და ავალებს, სამ წელში თუ არ დაბრუნდა, მისი სიკვდილი გამოაცხადოს.",
+  "sum_en": "Tinatin sends for Avtandil. She tells him she has noticed his hidden love and asks him to search three years for the stranger. She swears to marry no one but him. The lovers pledge faith to each other and part. Avtandil asks the king's leave to tour the borders and conceals the true reason. After twenty days on the road he reaches his own fortress town. He confides in his loyal man Shermadin, leaves him in his place, and orders him to announce his death if he is not back in three years.",
+  "an_ka": [
+   "თინათინი დავალებას ორ საბუთზე აფუძნებს: ავთანდილი მისი ყმაა და ამავე დროს მისი მიჯნურია [134]. ავთანდილი შერმადინთან ამავე ორ მიზეზს იმავე რიგით იმეორებს [159]. ერთი საქმით ორი ვალი სრულდება, ამიტომ მოგზაურობა სამსახურიცაა და სიყვარულის გამოცდაც. ინიციატივა ქალს ეკუთვნის: ის იწყებს საუბარს გრძნობაზე, ადგენს ვადას და პირველი დებს მძიმე ფიცს [136–137].",
+   "პროლოგის წესი საიდუმლოს შენახვას მოითხოვდა [29]. ავთანდილი მას ზუსტად იცავს: მეფეს საზღვრების დაცვას უსახელებს მიზეზად [148], სიმართლეს მხოლოდ შერმადინს ეუბნება. პოეტი ამ სიცრუეს არ კიცხავს; მეფის ნაქებ სიტყვებს მკითხველი მსუბუქი ირონიით კითხულობს [149].",
+   "142-ე სტროფი მაჯამაა, ანუ რითმა ერთნაირად ჟღერადი, მაგრამ სხვადასხვა მნიშვნელობის სიტყვებით. „ასად აგეს“, „ასადაგეს“ და „ა, სად აგეს“ თითქმის ერთ ბგერას იმეორებს [142]. შეხვედრის ბედნიერება ენის თამაშით არის გადმოცემული. მომდევნო სტროფებში სიტყვა მძიმდება და ავთანდილს საწოლში ტირილი ელის [143–145]."
+  ],
+  "an_en": [
+   "Tinatin rests her request on two grounds: Avtandil is her vassal, and he is also her lover [134]. Talking to Shermadin, he repeats the same two reasons in the same order [159]. One task discharges two debts, so the journey is at once service and a trial of love. The initiative is the woman's. She opens the talk of feeling, sets the term, and is the first to take a heavy oath [136–137].",
+   "The prologue demanded that love be kept secret [29]. Avtandil follows the rule closely: he gives the king the defence of the borders as his reason [148] and tells the truth to Shermadin alone. The poet does not blame the deceit, and the reader hears the king's praise with slight irony [149].",
+   "Stanza 142 is a majama, a stanza that rhymes words of the same sound and different sense: asad ages, asadages, a, sad ages [142]. The happiness of the meeting is carried by this play of language. In the stanzas that follow the words grow heavier, and Avtandil lies weeping in his bed [143–145]."
+  ],
+  "src": []
+ },
+ {
+  "k": 5,
+  "sum_ka": "ავთანდილი თავის ყმებს საკუთარი ხელით სწერს წერილს. აუწყებს, რომ ერთი წელი მარტო უნდა იხეტიალოს, და სთხოვს, სამეფო მტრისგან დაიცვან, შერმადინს კი ისე დაემორჩილონ, როგორც თვითონ მას. შემდეგ ჯარს სანადიროდ გაჰყვება, მხლებლებს მოიშორებს და უჩინარდება. მხედრები ეძებენ, ვერ პოულობენ და ტირიან. შერმადინი დიდებულებს წერილს აჩვენებს. ისინი პატრონის ნებას ემორჩილებიან და შერმადინს უფროსად იღებენ.",
+  "sum_en": "Avtandil writes to his vassals with his own hand. He tells them he must wander alone for a year and asks them to guard the realm from enemies and to obey Shermadin as they would himself. Then he rides out to hunt with his troops, sends his attendants away and disappears. The men search, fail to find him and weep. Shermadin shows the letter to the nobles. They submit to their lord's wish and accept Shermadin as their chief.",
+  "an_ka": [
+   "წერილი პოლიტიკური საბუთია: პატრონი მიდის, ძალაუფლება კი უწყვეტი უნდა დარჩეს. ავთანდილი ხაზს უსვამს, რომ თვითონ წერს [171], ანუ საბუთს ნამდვილობას უმოწმებს. შერმადინის უფლებას აღზრდითა და ძმობით ასაბუთებს [174]; უფლებამოსილების ნიშანი ბუკის დაკვრაა.",
+   "ტექსტში მნიშვნელოვანი შეუსაბამობაა. შერმადინს ავთანდილმა სამი წელი უთხრა [162], ყმებს კი „ესე წლეული მე წელი“ დაუსახელა [172] და მიზეზიც დაუმალა. ალბათ ვადას ამცირებს, რომ ჯარი არ შეშფოთდეს და ხმა მეფემდე არ მივიდეს. პატრონი პირადად არავის ემშვიდობება. ამიტომ ლაშქრის სიხარული მოულოდნელად მწუხარებად იქცევა [178]. ყმების თანხმობაც ღირსეულია: ისინი ჯერ დანაკარგს აღიარებენ, მერე შერმადინს ემორჩილებიან [181]."
+  ],
+  "an_en": [
+   "The letter is a political document. The lord leaves, but authority must continue unbroken. Avtandil stresses that he is writing himself [171], which vouches for the letter. He bases Shermadin's right on shared upbringing, calling him a brother and a son [174]; the sounding of the trumpet is the sign of his authority.",
+   "The text holds a telling discrepancy. Avtandil told Shermadin three years [162], but to the vassals he names this one year [172], and he hides the reason too. He probably shortens the term so that the troops stay calm and no word reaches the king. He says goodbye to no one, and so the soldiers' pleasure turns suddenly into grief [178]. Their consent has dignity: they first admit the loss, then obey Shermadin [181]."
+  ],
+  "src": []
+ },
+ {
+  "k": 6,
+  "sum_ka": "ავთანდილი თითქმის სამი წელი ეძებს უცხო მოყმეს და მის კვალს ვერ პოულობს. ვადის გასვლამდე ორი თვეღა რჩება. სასოწარკვეთილი თავის მოკვლაზე ფიქრობს, მაგრამ თმენას ირჩევს. უდაბურ მინდორზე ხატაელ ძმებს ხვდება; უმცროსს ვეფხისტყაოსანმა მათრახით თავი გაუხეთქა. ავთანდილი შორს შავცხენიან მოყმეს დაინახავს და ორ დღე-ღამეს ჩუმად მისდევს. მოყმე გამოქვაბულთან მიდის, სადაც შავებით მოსილი ასმათი ხვდება და ორივე ტირის. დილით მოყმე მიდის. ავთანდილი გადაწყვეტს, ქალს მისი ამბავი ათქმევინოს.",
+  "sum_en": "For almost three years Avtandil searches and finds no trace of the stranger. Two months of his term remain. In despair he thinks of killing himself but chooses to endure. On an empty plain he meets brothers from Khataeti; the man in the panther-skin has split the youngest's head with his whip. Avtandil sees the rider on the black horse in the distance and follows him unseen for two days and nights. The stranger comes to a cave, where Asmat, a woman in black, meets him and both weep. In the morning he rides off. Avtandil decides to make the woman tell his story.",
+  "an_ka": [
+   "სამი წელი რამდენიმე სტროფში ეტევა, ბოლო დღეები კი დაწვრილებით არის მოთხრობილი. ასე გადმოიცემა ძებნის ერთფეროვნება და შემდეგ უეცარი გარდატეხა. ყველაზე მძიმე წუთი პოვნის წინ დგას: ავთანდილი თავს სიკვდილს ურჩევს [195], მერე თავის თავს ეპასუხება, რომ „დათმობა სჯობს“ და განგებას ვერავინ შეცვლის [196]. მისი სიმტკიცე დაეჭვების გარეშე არ მოდის; ის საკუთარ თავთან კამათში იბადება. სევდის ზომად პოეტს რამინი და ვისი მოჰყავს [188], ე.ი. მკითხველს „ვისრამიანის“ ცოდნას სთხოვს.",
+   "თავს დიონოსი ბრძენის მოწმობა ხსნის და „ეზროს“ სხვადასხვა მნიშვნელობით რითმავს [182]. თეიმურაზ ბაგრატიონი ამ ბრძენში დიონისე ჰალიკარნასელს ხედავდა და საგანგებოდ უარყოფდა არეოპაგელს.",
+   "ხატაელ ძმებთან ამბავი როსტევანის შეცდომას იმეორებს: მათაც უცხო მოყმის ძალით შეჩერება სცადეს [211–214]. ავთანდილი დასკვნას აკეთებს. შმაგს პირდაპირ შეხვედრა უფრო გააშმაგებს, ამიტომ შორიდან უნდა გაჰყვეს და გონებით იმოქმედოს [220–222]. გადაწყვეტილება ქალის შეპყრობისა [234] უკვე გვიჩვენებს, რომ სიფრთხილეს მოუთმენლობა სძლევს."
+  ],
+  "an_en": [
+   "Three years fit into a few stanzas, while the last days are told in detail. This conveys the sameness of the search and then the sudden turn. The darkest moment stands just before the discovery. Avtandil counsels himself to die [195], then answers that patience is better and that no one can alter providence [196]. His firmness is not free of doubt; it comes out of an argument with himself. As a measure of grief the poet cites Ramin and Vis [188], and so expects readers to know the Georgian Visramiani.",
+   "The chapter opens with the witness of the sage Dionosi and rhymes ezros in different senses [182]. Teimuraz Bagrationi took this sage to be Dionysius of Halicarnassus and expressly rejected the Areopagite.",
+   "The brothers' tale repeats Rostevan's mistake: they too tried to stop the stranger by force [211–214]. Avtandil draws the lesson. A direct meeting would only madden a madman further, so he must follow at a distance and use his reason [220–222]. His decision to seize the woman [234] already shows impatience getting the better of caution."
+  ],
+  "src": []
+ },
+ {
+  "k": 7,
+  "sum_ka": "ავთანდილი გამოქვაბულთან ასმათს დაიჭერს და მოყმის ამბავს სთხოვს. ქალი უარს ამბობს. ავთანდილი დანით ემუქრება, მაგრამ ასმათი სიკვდილს არ უშინდება. მაშინ ავთანდილი ტირის, პატიებას სთხოვს და უმხელს, რომ მიჯნურია. ასმათი დარბილდება, მოყმის სახელს, ტარიელს, ეუბნება და დახმარებას ჰპირდება. ტარიელი ბრუნდება; ავთანდილი დამალულია და უყურებს. მოყმე ლუკმასაც ვერ ყლაპავს და მოუსვენრად იღვიძებს. ასმათი არწმუნებს, რომ თანამგრძნობი კაცი სჭირდება, და ფიცს ართმევს, რომ სტუმარს არაფერს ავნებს.",
+  "sum_en": "At the cave Avtandil catches Asmat and asks for the stranger's story. She refuses. He threatens her with a knife, but she does not fear death. Then he weeps, begs forgiveness and admits that he is a lover. Asmat softens, tells him the stranger's name, Tariel, and promises help. Tariel returns while Avtandil watches from hiding. He cannot swallow a mouthful and wakes in torment from a short sleep. Asmat persuades him that he needs a sympathetic companion and makes him swear not to harm the guest.",
+  "an_ka": [
+   "ავთანდილი ჯერ ძალას მიმართავს და მარცხდება. ასმათისთვის სიკვდილი ტირილის დასასრულია [247], ამიტომ დანას აზრი ეკარგება; მკვდარი ვეღარც ამბავს იტყვის [245]. ძალის ადგილს მონანიება იკავებს. სიტყვები „შეცოდება შვიდ-გზის თქმულა შესანდობლად“ [251] სახარების დარიგებას მოგვაგონებს (ლუკა 17,4).",
+   "საქმეს ერთი სიტყვა წყვეტს, მიჯნურობა [252–253]. ასმათი უცხოში საკუთარი უბედურების მსგავს ტკივილს ცნობს და მას უკვე „დისაგანცა უფრო დესი“ ხდება [257]. სიყვარული აქ უცნობ ადამიანთა ნდობის საფუძველია.",
+   "ავთანდილი თავის მდგომარეობას ჭაში ჩავარდნილი კაცის ამბით ხსნის: ვისაც თოკს ჰპირდებიან, ლოდინის მეტი არაფერი დარჩენია [260–261]. ჟურნალ „სპეკალში“ გამოქვეყნებული სტატიის მიხედვით, იგავი ტარიელსაც მოიცავს, რადგან მასაც გარედან მოსული მშველელი სჭირდება; გამოქვაბული და ჭა ერთმანეთს ეხმიანება. ამავე აზრს ეყრდნობა ასმათის რჩევა ტარიელს: ადამიანთა გარეშე ცხოვრება მას ღუპავს [277–278]. ტარიელის ტანჯვა უბრალო დეტალით ჩანს: შემწვარ ხორცს კბეჩს და უკან აგდებს [273]."
+  ],
+  "an_en": [
+   "Avtandil first tries force and fails. For Asmat death would be an end to weeping [247], so the knife loses its meaning, and a dead woman could tell him nothing [245]. Repentance takes the place of force. His words that sin is to be forgiven seven times [251] recall a Gospel teaching (Luke 17:4).",
+   "One word settles the matter: love [252–253]. Asmat recognises in the stranger a pain like the one she lives beside, and now calls herself more than a sister to him [257]. Love is here the ground of trust between people who do not know each other.",
+   "Avtandil explains his position with the tale of a man in a well: someone who is promised a rope can do nothing but wait [260–261]. An article in the journal Spekali argues that the parable covers Tariel as well, since he too needs a rescuer from outside; cave and well answer each other. Asmat's advice to Tariel rests on the same thought: life away from people is destroying him [277–278]. His suffering is shown by a plain detail, when he bites off roast meat and spits it out unchewed [273]."
+  ],
+  "src": [
+   {
+    "t": "„ჭაში ჩავარდნილი კაცის იგავი „ვეფხისტყაოსანში“ და მისი მხატვრული ფუნქცია“, ჟურნ. „სპეკალი“ (თსუ)",
+    "u": "http://www.spekali.tsu.ge/index.php/ge/article/viewArticle/11/112"
+   }
+  ]
+ },
+ {
+  "k": 8,
+  "sum_ka": "ასმათს ავთანდილი ტარიელთან მიჰყავს. მოყმეები ერთმანეთს ძმურად ეხვევიან და ტირიან. ავთანდილი უამბობს, ვინ არის, როგორ ნახა ტარიელი ნადირობისას და როგორ გამოგზავნა სატრფომ მის საძებრად. ტარიელს ის დღე ახსოვს და ხსნის, რატომ გაექცა მეფეს. ავთანდილი აღიარებს, რომ მის ნახვას დავალება გადაავიწყდა და მასთან დარჩენა სურს. ტარიელი თანახმაა, ამბავი მოუყვეს, თუმცა იცის, რომ მოგონება დაწვავს. ასმათს გვერდით ისვამს, რომ წყლით მოაბრუნოს, და თხრობამდე დაკარგულ სატრფოს დასტირის.",
+  "sum_en": "Asmat leads Avtandil to Tariel. The two young men embrace like brothers and weep. Avtandil tells who he is, how he saw Tariel at the hunt and how his beloved sent him to search. Tariel remembers that day and explains why he fled from the king. Avtandil admits that the sight of him has driven his errand from his mind and that he wishes to stay. Tariel agrees to tell his story, though he knows the memory will burn him. He seats Asmat beside him to revive him with water and, before beginning, laments his lost beloved.",
+  "an_ka": [
+   "მესამე თავის ამბავს ახლა მეორე მხრიდან ვისმენთ. არაბები ტარიელს ქაჯს ადარებდნენ [294], მისი ახსნა კი სრულიად ადამიანურია: ლხინში მყოფი ხალხი დაინახა და საკუთარი დაკარგული გაახსენდა [298–299]. როსტევანს განზე გაერიდა, რადგან მეფე შეებრალა და ხელმწიფობას პატივი სცა [300]. ასე საიდუმლო მოვლენა ხასიათად იქცევა.",
+   "მეგობრობა სწრაფად იბადება, მაგრამ უსაფუძვლო არ არის. მას წესი აქვს: „მიჯნური მიჯნურსა შეებრალების“ [305]. ავთანდილი თინათინის სამსახურსაც კი გვერდზე დებს [304], ტარიელი კი ამ მსხვერპლს არ იღებს და მის სატრფოსთან დაბრუნებაზე ფიქრობს [305]. ორივე სხვის სიკეთეს აყენებს წინ. შემდეგ ტარიელი წესს სიტყვებად აქცევს: ძმისთვის და დისთვის კაცმა სიკვდილსა და ჭირს თავი არ უნდა დაარიდოს [311].",
+   "თხრობა აქ სიცოცხლისთვის სახიფათო საქმეა. ასმათი წყლით ემზადება და ტარიელი საფლავზეც ლაპარაკობს [312]. დუმილით და ამოოხვრით გადადებული დასაწყისი [313–314] მსმენელს წინასწარ აჩვენებს, რა ფასი აქვს მომავალ ამბავს."
+  ],
+  "an_en": [
+   "We now hear the events of chapter 3 from the other side. The Arabs likened Tariel to a kaji, a demonic being [294], but his explanation is wholly human: he saw people at their pleasure and was reminded of his own loss [298–299]. He turned aside from Rostevan because he pitied him and respected his kingship [300]. A mysterious apparition becomes a character.",
+   "The friendship is quick but has a basis. There is a rule that one lover pities another [305]. Avtandil sets aside even his service to Tinatin [304], while Tariel refuses the sacrifice and thinks of returning him to his beloved [305]. Each puts the other's good first. Tariel then states the rule: for a brother or a sister one should not shrink from death or trouble [311].",
+   "Telling a story is here a danger to life. Asmat stands ready with water, and Tariel even speaks of his grave [312]. The delayed beginning, with its silence and sighs [313–314], shows the listener in advance what the tale costs."
+  ],
+  "src": []
+ },
+ {
+  "k": 9,
+  "sum_ka": "ტარიელი ჰყვება: ინდოეთი შვიდ სამეფოდ იყოფოდა, ექვსი ფარსადანს ეკუთვნოდა, მეშვიდე მის მამას, სარიდანს. სარიდანი ნებით შეუერთდა ფარსადანს და ამირბარი გახდა. უშვილო მეფემ ტარიელი შვილად გაზარდა, მაგრამ ხუთი წლის შემდეგ დედოფალს ნესტან-დარეჯანი შეეძინა. ბავშვები ჯერ ერთად იზრდებოდნენ, შემდეგ კი ტარიელი მამას დაუბრუნეს, ნესტანი ცალკე კოშკში დაასახლეს და აღსაზრდელად მამიდას, დავარს, მიანდეს. როცა ტარიელი თხუთმეტი წლის იყო, მამა გარდაეცვალა. ერთწლიანი გლოვის შემდეგ მეფემ მას მამის თანამდებობა უბოძა.",
+  "sum_en": "Tariel tells his story. India was divided into seven kingdoms, six under Parsadan and the seventh under his own father, Saridan. Saridan joined Parsadan of his own will and became amirbar, the chief commander. The childless king brought Tariel up as a son, but five years later the queen bore Nestan-Darejan. The children were first raised together. Then Tariel was returned to his father, and Nestan was lodged in a tower of her own and entrusted to her aunt Davar. When Tariel was fifteen his father died. After a year of mourning the king gave him his father's office.",
+  "an_ka": [
+   "ოჯახური მოგონება სახელმწიფო საკითხსაც შეიცავს. ტარიელი „საპატრონოდ“ იზრდებოდა, მთელი ლაშქრისა და ქვეყნისთვის [324], ნესტანის დაბადებამ კი მისი ადგილი გაურკვეველი გახადა. მეფე ახლა ქალიშვილს ამზადებს მეფობისთვის [332]. ტარიელი უფლებაზე პირდაპირ არ დავობს, მაგრამ იმ დღეს წყევლის, როცა ამირბარს მიეცა [323]. არაბეთში ერთადერთი მემკვიდრე იყო, ინდოეთში კი ორი აღმოჩნდა. ელგუჯა ხინთიბიძე ამ მდგომარეობას, შვილად აყვანასა და ხუთი წლის შემდეგ ქალის დაბადებას, ბომონტისა და ფლეტჩერის პიესა „მეფე და არა მეფესაც“ ადარებს და ქართულ პოემას მის წყაროდ მიიჩნევს.",
+   "თხრობა ტარიელის სხეულზეც მოქმედებს. ის ნესტანის დაბადების ხსენებისას სუსტდება [326], სახელის წარმოთქმამდე კი გონს კარგავს [330]; სახელი მხოლოდ მომდევნო სტროფში ისმის [331]. ბავშვობის ნათელ სურათს მუდმივად აწყდება აწმყო: მაშინდელი მშვენიერებისგან, მისი თქმით, ჩრდილიღა დარჩა [333]."
+  ],
+  "an_en": [
+   "A family memory here carries a question of state. Tariel was being raised to rule, for the whole army and country [324], and Nestan's birth left his position unclear. The king now prepares his daughter for the throne [332]. Tariel does not openly dispute the right, but he curses the day he was given to the amirbar [323]. Arabia had one heir; India turns out to have two. Elguja Khintibidze compares this situation, an adopted boy and a daughter born five years later, with Beaumont and Fletcher's play A King and No King, and considers the Georgian poem its source.",
+   "The telling also acts on Tariel's body. He weakens at the mention of Nestan's birth [326] and faints before he can say her name [330]; the name is heard only in the next stanza [331]. The present keeps breaking into the bright picture of childhood: of his former beauty, he says, only a shadow is left [333]."
+  ],
+  "src": [
+   {
+    "t": "ელგუჯა ხინთიბიძე, „რუსთველის ვეფხისტყაოსანი – კულტურული ხიდი აღმოსავლეთიდან დასავლეთისკენ და სეფიანთა ირანის ქართველები“, ჟურნ. „ქართველოლოგი“ (თსუ)",
+    "u": "http://kartvelologi.tsu.ge/public/ge/arqive/12/1"
+   }
+  ]
+ },
+ {
+  "k": 10,
+  "sum_ka": "ფარსადანს ნესტანისთვის ნანადირევი დურაჯები მიაქვს და ტარიელი თან მიჰყავს. ფარდის აწევისას ტარიელი ქალს დაინახავს და გონს კარგავს. სამი დღე უგონოდ წევს; მოლები და მკურნალები სენს ვერ ხვდებიან. შინ დაბრუნებული სიყვარულს მალავს და თავს ავადმყოფობით იმართლებს. ასმათისგან სააშიკო წერილს იღებს და ჰგონია, რომ თვითონ ასმათს უყვარს. მოჩვენებით თანხმდება, რომ საიდუმლო არ გამჟღავნდეს. ასმათი მოდის, გაუგებრობას აუხსნის და პატრონის წერილს აძლევს.",
+  "sum_en": "Parsadan takes the francolins from the hunt to Nestan, and Tariel goes with him. When the curtain is raised he sees her and faints. For three days he lies senseless, and neither mullahs nor physicians can name the illness. Back home he hides his love and pleads sickness. He receives a love letter from Asmat and supposes that she herself loves him. He pretends to agree, so that his secret will stay safe. Asmat comes, clears up the mistake and hands him a letter from her mistress.",
+  "an_ka": [
+   "სიყვარული ერთი შეხედვით იწყება და სნეულებას ჰგავს: მხედარი, რომელიც ლომებს ხოცავდა, ფარდის აწევას ვერ უძლებს [350, 354]. ელგუჯა ხინთიბიძე ამის პირდაპირ პარალელად „ვისრამიანს“ ასახელებს, სადაც რამინი ვისის დანახვაზე ეცემა. აქ რუსთველი გარშემო მყოფთა უმწეობასაც აჩვენებს. მოლები ყურანს კითხულობენ და ეშმაკეულად თვლიან [357], მკურნალები სევდას ამჩნევენ [358], შემდეგ სისხლს უშვებენ [368]. სწორ მიზეზს ვერავინ ამბობს.",
+   "მეორე ნაწილი გაუგებრობაზე დგას და ღიმილსაც იწვევს. ტარიელი წერილს ასმათის სიყვარულად იგებს [365] და თავაზიანად პასუხობს, ოღონდ უარით ხმაური არ გამოიწვიოს [366]. საძინებელში ასმათი თაყვანს სცემს და შორს დგება; ტარიელი ფიქრობს, რომ ქალმა აშიკობა არ იცის [378–379]. ორივე ფრთხილობს და სწორედ სიფრთხილე აყოვნებს სიმართლეს. პროლოგის წესი საიდუმლოს შესახებ აქ საქმეში ჩანს: ტარიელი ტკივილს ნადიმითაც ფარავს [375]."
+  ],
+  "an_en": [
+   "Love begins with one glance and looks like an illness: the horseman who killed lions cannot withstand the lifting of a curtain [350, 354]. Elguja Khintibidze names a direct parallel in the Visramiani, where Ramin collapses at the sight of Vis. Rustveli also shows how helpless the bystanders are. The mullahs read the Koran and think him possessed [357]; the physicians notice melancholy [358] and later let his blood [368]. No one names the true cause.",
+   "The second half rests on a misunderstanding and has some comedy. Tariel takes the letter for Asmat's own love [365] and answers politely, so that a refusal will not cause talk [366]. In his chamber Asmat bows and stands apart, and he concludes that she does not know how lovers behave [378–379]. Both are careful, and their care delays the truth. The prologue's rule of secrecy is seen in practice when Tariel hides his pain even behind a feast [375]."
+  ],
+  "src": [
+   {
+    "t": "ელგუჯა ხინთიბიძე, „ვეფხისტყაოსნის სიყვარული - ახალი ფილოსოფიური კონცეფცია“, ჟურნ. „ქართველოლოგი“ (თსუ)",
+    "u": "http://kartvelologi.tsu.ge/public/ge/arqive/13/3"
+   },
+   {
+    "t": "ელგუჯა ხინთიბიძე, „რუსთველის ვეფხისტყაოსანი – კულტურული ხიდი აღმოსავლეთიდან დასავლეთისკენ და სეფიანთა ირანის ქართველები“, ჟურნ. „ქართველოლოგი“ (თსუ)",
+    "u": "http://kartvelologi.tsu.ge/public/ge/arqive/12/1"
+   }
+  ]
+ },
+ {
+  "k": 11,
+  "sum_ka": "ნესტანი ტარიელს პირველად სწერს. სიყვარულს უმხელს, მაგრამ ტირილისა და დაბნედის ნაცვლად საგმირო საქმეს სთხოვს: ხატაელებს შეებრძოლოს, რომლებიც ინდოეთის მოხარკეები არიან. წერილის დანარჩენ სათქმელს ასმათი ამბობს. ტარიელი სიხარულისგან ფერს იცვლის.",
+  "sum_en": "Nestan writes to Tariel for the first time. She declares her love, but asks for heroic deeds in place of tears and swoons: he should fight the Khatavians, who are tributaries of India. Asmat is to tell him the rest. Tariel changes colour with joy.",
+  "an_ka": [
+   "ნესტანის წერილი ტარიელის წინა საქციელის შეფასებაა. „ბედითი ბნედა“ მას მიჯნურობად არ მიაჩნია [383]; გრძნობა საქმით უნდა დამტკიცდეს. შორით ბნედა პროლოგში მიჯნურის ნიშანი იყო [28], ამიტომ ქალი აქ იდეალს ავსებს და ტარიელის სისუსტეს საზღვარს უდებს. პირადი თხოვნა სახელმწიფო ინტერესსაც ემთხვევა: ხატაეთი ინდოეთის მოხარკეა. წერილი მოკლეა, სიტყვა მტკიცე. ქალი პირდაპირ აცხადებს, რომ ტარიელი ქმრად დიდი ხანია უნდა [384]."
+  ],
+  "an_en": [
+   "Nestan's letter passes judgement on Tariel's behaviour so far. She does not count useless swooning as love [383]; feeling must be proved by action. In the prologue fainting from afar was a sign of the lover [28], so she completes the ideal and sets a limit to his weakness. The private request also serves the state, since Khataeti pays tribute to India. The letter is short and firm. She says openly that she has long wished him for her husband [384]."
+  ],
+  "src": []
+ },
+ {
+  "k": 12,
+  "sum_ka": "ტარიელი ნესტანს მოკლე პასუხს სწერს და სამსახურს ჰპირდება. ასმათი საიდუმლო პირობას აცნობს: ხალხის თვალში ტარიელი ვითომ ასმათს ეტრფის. ქალი ძვირფას საჩუქარზე უარს ამბობს და მხოლოდ ერთ ბეჭედს იღებს. ტარიელი მხიარული ბრუნდება ნადიმზე.",
+  "sum_en": "Tariel writes Nestan a short reply and promises his service. Asmat tells him the secret arrangement: in public he is to seem in love with Asmat. She declines a rich gift and takes only one ring. Tariel returns to the feast in high spirits.",
+  "an_ka": [
+   "ასმათი აქ მოციქულიც არის და საფარიც. წინა გაუგებრობა, ვითომ ტარიელი მას ეტრფოდა, ახლა შეგნებულ ხერხად იქცევა [389], რომ ნესტანის სახელი დაცული იყოს. ტარიელი ამ მოფიქრებაში ქალის სიბრძნეს ხედავს [390]. ბეჭდის ეპიზოდი ასმათის ხასიათს ხსნის: თვლებით სავსე ოქროს ჯამს აბრუნებს და უბრალო ბეჭედს ნიშნად იტოვებს [391]. მისი ერთგულება სასყიდელზე არ დგას. ტარიელის პასუხიც მოკლეა, რადგან სიხარულისგან მეტის დაწერა ვერ შეძლო [388]."
+  ],
+  "an_en": [
+   "Asmat is here both messenger and cover. The earlier mistake, that Tariel was courting her, now becomes a deliberate device [389] to protect Nestan's name. Tariel sees her good sense in the plan [390]. The ring shows what Asmat is like: she returns the golden cup of gems and keeps a plain ring as a token [391]. Her loyalty is not for sale. Tariel's reply is short too, because joy left him unable to write more [388]."
+  ],
+  "src": []
+ },
+ {
+  "k": 13,
+  "sum_ka": "ტარიელი ხატაეთში კაცს გზავნის და მეფეს წერილით სთხოვს, ინდოეთს გამოეცხადოს, თორემ თვითონ მივა ჯარით. პასუხის მოლოდინში სასახლესა და ნადიმებში ატარებს დროს, მაგრამ სურვილი და სევდა მოსვენებას არ აძლევს.",
+  "sum_en": "Tariel sends a man to Khataeti with a letter: its people must appear before India, or he will come to them. While he waits for an answer he spends his days at court and at feasts, but longing and sadness give him no rest.",
+  "an_ka": [
+   "წერილი თავაზიანად იწყება, „ჩვენნო ძმანო და პატრონნო“, და პირდაპირი მუქარით მთავრდება [394]. ტარიელი თავის განზრახვას წინასწარ აცხადებს: „ზედა არ მოგეპარებით“ [394]. ეს რაინდული ომის წესია და ხატაელთა მომავალი საქციელის საზომადაც გამოდგება. ამავე თავში სატრფოს დავალება პოლიტიკურ ნაბიჯად იქცევა, თუმცა მეომრის გარეგნული სიმშვიდის უკან ლხინისგან დაღლილი, სატრფოზე მოფიქრალი კაცი დგას [396]."
+  ],
+  "an_en": [
+   "The letter opens politely, calling the Khatavians brothers and lords, and ends in a plain threat [394]. Tariel announces his purpose in advance: he will not steal upon them [394]. This is the rule of knightly war, and it gives a measure for the conduct of the Khatavians later. In the same chapter the beloved's request becomes a political step, while behind the warrior's outward calm stands a man tired of feasting whose mind is on her [396]."
+  ],
+  "src": []
+ },
+ {
+  "k": 14,
+  "sum_ka": "ასმათის მონა ტარიელს ნესტანთან იხმობს. ბაღში ასმათი მხიარულად ხვდება და ძვირფასი ფარდის უკან შეჰყავს. ნესტანი დიდხანს უყურებს, მაგრამ არაფერს ეუბნება და ბოლოს წასვლას სთხოვს. ასმათი ანუგეშებს: ქალს სირცხვილმა შეუშალა ხელი. ტარიელი შინ ტირილით ბრუნდება და ვერ იძინებს.",
+  "sum_en": "Asmat's slave summons Tariel to Nestan. Asmat meets him gaily in the garden and leads him behind a heavy curtain. Nestan looks at him for a long time but says nothing, and at last has him sent away. Asmat consoles him: shyness held her back. Tariel goes home in tears and cannot sleep.",
+  "an_ka": [
+   "წერილში გაბედული ნესტანი პირისპირ დუმს. კონტრასტი მის ხასიათს ართულებს: სიტყვა ქაღალდზე შეუძლია, პირველ შეხვედრაზე კი სირცხვილი აჩერებს [401, 403]. ტარიელი დუმილს იმედის დაკარგვად იგებს [402], თუმცა პოეტი სხვა ნიშანსაც გვაძლევს: ქალი მას „ტკბილად“ და შინაურივით უყურებს [401]. ამიტომ ასმათის ახსნა საჭირო ხდება; ის დუმილს თარგმნის. ბოლოს ტარიელს გათენება აღარ უნდა [405], რადგან ღამეში მისი მწუხარება დაფარულია."
+  ],
+  "an_en": [
+   "Bold in her letter, Nestan is silent face to face. The contrast makes her more complex: she can speak on paper, but at the first meeting shyness stops her [401, 403]. Tariel takes the silence as the loss of hope [402], though the poet gives another sign, for she looks at him sweetly, as at one of her own [401]. Asmat's explanation is therefore needed; she translates the silence. At the end Tariel does not want the day to break [405], since night keeps his grief covered."
+  ],
+  "src": []
+ },
+ {
+  "k": 15,
+  "sum_ka": "ხატაელთა მეფე რამაზი ტარიელს ამაყად პასუხობს და ინდოეთის უზენაესობას არ ცნობს. ტარიელი ლაშქარს კრებს, აღლუმს ათვალიერებს და მეფის დროშას მართავს. შინ დაბრუნებული ტირის, რადგან ნესტანის უნახავად წასვლა უმძიმს.",
+  "sum_en": "Ramaz, king of the Khatavians, sends a proud reply and denies India's overlordship. Tariel gathers the army, reviews it and raises the king's banner. Back home he weeps, because it is hard to leave without seeing Nestan.",
+  "an_ka": [
+   "რამაზი კითხვით პასუხობს: „ვინ არის თქვენი ხელმწიფე? ჩვენზედა რა პატრონია?“ [406]. დავა მხოლოდ ხარკს არ ეხება; ის პატრონობის უფლებას უარყოფს. ტარიელის ლაშქარი სისწრაფითა და წესრიგით არის ნაჩვენები [408–409]. ამ ძალის მხედართმთავარი კი თავს ბედის წინაშე უძლურად გრძნობს და ვარდს ახსენებს, რომელსაც ხელი სწვდება, მაგრამ ვერ წყვეტს [411]. საჯარო ძლიერება და პირადი უმწეობა გვერდიგვერდ დგას."
+  ],
+  "an_en": [
+   "Ramaz answers with a question: who is your king, and what lord is he over us [406]. More than tribute is at stake, since he denies the very right of lordship. Tariel's army is shown through its speed and good order [408–409]. Yet the commander of this force feels powerless before fate, and speaks of a rose that the hand reaches but cannot pluck [411]. Public strength and private helplessness stand side by side."
+  ],
+  "src": []
+ },
+ {
+  "k": 16,
+  "sum_ka": "ასმათის წერილი ტარიელს ნესტანთან ხელახლა იხმობს. ამჯერად ქალი თვითონ ესაუბრება: წინა დუმილს სირცხვილით ხსნის, ერთგულებას ეფიცება და ხატაელებთან საბრძოლველად ისტუმრებს. ტარიელიც პირობას აძლევს, რომ მის სამსახურში თავს არ დაზოგავს. შემდეგ ისინი საფიცარ წიგნზე ფიცს დებენ, ხილს მიირთმევენ და ტკბილად საუბრობენ. ტარიელი ტირილით მიდის და განშორება უმძიმს, მაგრამ მისი სამყარო უკვე განახლებულია.",
+  "sum_en": "A letter from Asmat calls Tariel to Nestan again. This time she speaks to him herself. She explains her earlier silence by modesty, swears to be faithful and sends him to fight the Khatavians. Tariel gives his word too. They swear on a holy book, eat fruit and talk tenderly. Tariel leaves in tears, but his world has been made new.",
+  "an_ka": [
+   "სახელად „პირის-პირ შეყრა“ აქ სიტყვის დაბრუნებასაც ნიშნავს. ნესტანი დუმილს ხსნის და წესს აყალიბებს: ქალს კრძალვა ჰმართებს, მაგრამ ჭირის დამალვა უარესია [418]. პროლოგში მალვა მიჯნურის ვალი იყო [28–29]; ქალი განმარტავს, რომ ეს წესი თვით სატრფოს მიმართ არ მოქმედებს.",
+   "შეხვედრის გული ფიცია. ნესტანი თავს იწყევლის, თუ გაცრუვდეს [419], შემდეგ ორივე საფიცარ წიგნზე იფიცებს [423]. სიტყვას სამართლებრივი ძალა ეძლევა, თუმცა ამის შესახებ მეფემ არაფერი იცის. აქედან ჩნდება მომავალი დაძაბულობის შესაძლებლობა. ასმათი ოთახშია და პირველი სიტყვა მისი შუამავლობით ითქმის [416].",
+   "სინათლის სახეებიც იცვლება. აქამდე ნესტანის შუქი ტარიელს წვავდა, ახლა ცეცხლს აქრობს და გულს ლხინს „სვეტად“ უდგამს [415]."
+  ],
+  "an_en": [
+   "The meeting \"face to face\" is also a return of speech. Nestan explains her silence and states a rule: a woman should be reserved, but to hide one's pain is worse [418]. In the prologue concealment was the lover's duty [28–29]. She makes clear that the duty does not hold towards the beloved.",
+   "The heart of the meeting is the oath. Nestan calls a curse on herself if she proves false [419], and then both swear on a holy book [423]. Their word gains the force of law, though the king knows nothing of it, and this leaves room for later strain. Asmat is in the room, and the first words pass through her [416].",
+   "The images of light change as well. Until now Nestan's radiance burned Tariel; here it puts out the fire and joy rises over his heart like a pillar [415]."
+  ],
+  "src": []
+ },
+ {
+  "k": 17,
+  "sum_ka": "ტარიელი ხატაეთისკენ მიდის. რამაზი მორჩილებას თავს აჩვენებს და ცოტა მხლებლით იწვევს. ტარიელი სამასი მეომრით მიდის, ჯარს კი უკან მოსვლას უბრძანებს. მამამისის გაზრდილი კაცი ფარულად ატყობინებს, რომ ჩასაფრებული ლაშქარი ელოდება. ტარიელი მაინც მიდის, რამაზს ღალატში ამხელს და ბრძოლას იწყებს. საღამოს მისი ჯარიც მოასწრებს და მტერი გარბის. რამაზი ტყვედ ვარდება, ციხეები ბარდებიან. ტარიელი მოსახლეობას დაინდობს, საგანძურიდან კი ნესტანისთვის საოცარ ყაბაჩასა და რიდეს არჩევს.",
+  "sum_en": "Tariel marches on Khataeti. Ramaz pretends to submit and invites him with a small escort. Tariel goes with three hundred men and orders the army to follow. A man once raised by his father secretly warns him that hidden troops are waiting. Tariel goes on, accuses Ramaz of treachery and starts the battle. In the evening his own army arrives and the enemy flees. Ramaz is captured and the fortresses surrender. Tariel spares the people, and from the treasure he sets aside for Nestan a marvellous tunic and veil.",
+  "an_ka": [
+   "ომი სიტყვების ომით იწყება. რამაზი რამდენჯერმე გზავნის ძღვენსა და მოსაწვევს; ყოველი წერილი წინაზე ალერსიანია [428–436]. ვაზირები ურჩევენ, წავიდეს, მაგრამ ჯარი ახლოს იყოლიოს და ნდობა ფიცს დაუკავშიროს [430–431]. ტარიელი სწორედ ასე იქცევა, ამიტომ მისი სიმამაცე წინდახედულობას არ გამორიცხავს. გადამწყვეტი ცნობა მამის გაზრდილისგან მოდის: ძველი სიკეთე შვილს იცავს [438–439].",
+   "ღალატის გაგების შემდეგ ტარიელი მტერს მოულოდნელად არ ესხმის; ბრძოლას წესისა და რიგის დაცვით სთავაზობს [449]. პოეტი ერთი კაცის სისწრაფეს გვაჩვენებს: ტარიელი ჯარს ისე ერევა, როგორც ქორი გნოლის გუნდს [453]. ამავე დროს ჭრილობაც აქვს და ამას მოგვიანებით, თითქოს გაკვრით, ახსენებს [459].",
+   "გამარჯვებულის ქცევა ბრძოლასავით მნიშვნელოვანია. ტყვეებს არ ხოცავს [457], ხალხს უსაფრთხოებას ჰპირდება [465]. უცხო ქსოვილი, რომლის მასალას ვერავინ ცნობს [466–467], ამბავს ისევ ნესტანთან აბრუნებს. ტარიელს სიმდიდრეში პირველად მისი საჩუქარი უნდა."
+  ],
+  "an_en": [
+   "The war begins as a war of words. Ramaz sends gifts and invitations several times, each message warmer than the last [428–436]. The viziers advise Tariel to go but to keep the army near, and to make trust depend on an oath [430–431]. He does just that, so his courage does not exclude foresight. The decisive news comes from a man his father once raised: an old kindness protects the son [438–439].",
+   "Once he knows of the treachery, Tariel still does not attack by surprise. He offers battle according to rule and order [449]. The poet shows the speed of one man, who breaks into the ranks like a hawk into a flock of partridges [453]. He is also wounded, and mentions it later almost in passing [459].",
+   "The victor's conduct matters as much as the fighting. He does not kill the captives [457] and promises the people safety [465]. The strange cloth, whose material no one can identify [466–467], brings the story back to Nestan. Among all the riches Tariel looks first for a gift for her."
+  ],
+  "src": []
+ },
+ {
+  "k": 18,
+  "sum_ka": "ტარიელი ფარსადანს გამარჯვებას სწერს და ტყვე რამაზითა და ნადავლით ბრუნდება. მეფე მამასავით ეგებება და ჭრილობას უხვევს. ტარიელის რჩევით რამაზს შეუნდობენ, ხარკს დაუდებენ და გაუშვებენ. ნადირობის შემდეგ სასახლეში დიდი ნადიმი იმართება. იქ ნესტანიც ზის და შეყვარებულები ერთმანეთს ჩუმად უყურებენ. მეფე-დედოფალი ტარიელს ას საგანძურს ჩუქნის. ღამით ის შინ მთვრალი და სიყვარულით გონებაარეული ბრუნდება.",
+  "sum_en": "Tariel reports the victory to Parsadan and returns with the captive Ramaz and the spoils. The king greets him like a father and binds his wound. On Tariel's advice Ramaz is pardoned, put under tribute and released. After a hunt a great feast is held at the palace. Nestan sits there too, and the lovers watch each other in silence. The king and queen give Tariel a hundred treasuries. At night he goes home drunk and dazed with love.",
+  "an_ka": [
+   "ეს ტარიელის საჯარო დიდების მწვერვალია. მეფე მისი ჭრილობის სახვევს თვითონ ცვლის [471], დედოფალი შვილივით კოცნის [487]. სწორედ ეს სიახლოვე მალავს გაუგებრობას. ფარსადანი ცოლს უმხელს, რომ ნესტანი სამეფოდ არის დასახელებული და ახლა მისი ჩვენების დროა [482], მაგრამ ამას ტარიელს არ ეუბნება. თვით მთხრობელი აღნიშნავს, რომ მაშინ არ იცოდა [481]. ყველა ხედავს, როგორ უყვართ ის, მისი სიყვარული კი არავის შეუმჩნევია.",
+   "რამაზის შეწყალება მეფობის გაკვეთილია. ტარიელი ამბობს, რომ ღმერთი ცოდვილს შეუნდობს და მეფემაც ასე უნდა ქნას [476]. წყალობას ანგარიშიც ახლავს: ხარკი და გაფრთხილება [476–477].",
+   "ნადიმზე მთავარი უსიტყვოდ ხდება. „მალვით ვუჭვრეტდი, მიჭვრეტდა“ [488]: მოკლე ზმნები ორ მზერას ერთმანეთს ახვედრებს. ტარიელს ხატაური რიდე ახვევია [485]; ნესტანი მას შენიშნავს და მომდევნო წერილში თხოვს."
+  ],
+  "an_en": [
+   "This is the height of Tariel's public glory. The king changes the bandage on his wound with his own hand [471], and the queen kisses him like a son [487]. The very closeness conceals a misunderstanding. Parsadan tells his wife that Nestan has been named to rule and that it is time she was seen [482], but he does not say so to Tariel, and the narrator remarks that he knew nothing of it then [481]. Everyone shows how they love him, and no one notices whom he loves.",
+   "The pardon of Ramaz is a lesson in kingship. Tariel says that God forgives the sinner and the king should do the same [476]. Mercy has its terms too, namely tribute and a warning [476–477].",
+   "At the feast the main event happens without words. \"In secret I gazed, she gazed at me\" [488]: the short verbs bring two glances together. Tariel is wearing the veil from Khataeti [485]. Nestan notices it and will ask for it in her next letter."
+  ],
+  "src": []
+ },
+ {
+  "k": 19,
+  "sum_ka": "ღამით ტარიელთან ასმათი მოდის და ნესტანის წერილს გადასცემს. ქალი მის სილამაზეს აქებს, სიყვარულს უდასტურებს და სთხოვს, ტირილი შეწყვიტოს. იმ რიდეს ითხოვს, რომელიც ტარიელს ნადიმზე ეხვია, და სამკლავეს უგზავნის, რომ მის ნიშნად ატაროს.",
+  "sum_en": "At night Asmat comes to Tariel with a letter from Nestan. She praises his beauty, confirms her love and asks him to stop weeping. She wants the veil he wore at the feast, and sends him an armlet to wear as her token.",
+  "an_ka": [
+   "მეორე წერილი პირველზე რბილია. პირველში ნესტანი საქმეს ითხოვდა [383], ახლა შესრულებულ საქმეს აფასებს და ნიშნებს ცვლის: რიდე მას, სამკლავე ტარიელს [502]. სხეულზე სატარებელი ნივთი დაშორებულებს ერთმანეთის სიახლოვეს უნახავს. ორი სტროფი მაჯამურია: ერთში „უშენოსა“ სხვადასხვა აზრით მეორდება [500], მეორეში „იდენო“ და „არიდენო“ ცრემლის დენას, მორიდებასა და თვით რიდეს აახლოებს [501]. სიტყვის თამაში თხოვნას იუმორს მატებს და წერილის ავტორის გონებამახვილობასაც აჩვენებს."
+  ],
+  "an_en": [
+   "The second letter is gentler than the first. There Nestan asked for deeds [383]; now she honours the deed done and exchanges tokens, the veil for her and the armlet for Tariel [502]. Something worn on the body keeps each near the other while they are apart. Two stanzas are built on homonyms. In one ushenosa returns in different senses [500]; in the other the rhymes draw together the flow of tears, avoidance and the veil itself [501]. The wordplay lightens the request and shows the wit of its writer."
+  ],
+  "src": []
+ },
+ {
+  "k": 20,
+  "sum_ka": "თხრობა წყდება: ტარიელი ნესტანის სამკლავეს იხსნის, სახეზე იდებს და გონს კარგავს. ასმათი წყლით აბრუნებს, ავთანდილიც ტირის. ფერმკრთალი ტარიელი დიდხანს დუმს, მერე კი ამბავს აგრძელებს და იხსენებს, როგორ შეიბა სამკლავე და მოიხსნა რიდე.",
+  "sum_en": "The story breaks off. Tariel takes off Nestan's armlet, lays it on his face and faints. Asmat revives him with water, and Avtandil weeps too. Pale, Tariel is silent for a long while; then he goes on, recalling how he put on the armlet and took off his veil.",
+  "an_ka": [
+   "წინა თავში სამკლავე წერილის საჩუქარი იყო, აქ კი გამოქვაბულში მჯდომი კაცის მკლავზე ჩნდება [503]. ერთი ნივთი წარსულსა და აწმყოს აერთებს და ავთანდილს მონათხრობის საბუთს აძლევს. დაბნედა ამბის რიტმსაც ქმნის: ბედნიერების გახსენების შემდეგ მსმენელი მის ფასს ხედავს. ტარიელს გონს მოსვლა უმძიმს და სიკვდილი ერჩივნა [506], მაგრამ თხრობას განაგრძობს, თუმცა თავს ისევ შმაგს უწოდებს [507]."
+  ],
+  "an_en": [
+   "In the last chapter the armlet was a gift sent with a letter; here it appears on the arm of a man sitting in a cave [503]. One object joins past and present and gives Avtandil proof of the tale. The faint also sets the rhythm of the story: after a memory of happiness the listener sees its price. Coming to himself is hard for Tariel, who would rather have died [506], yet he goes on, though he still calls himself a man out of his wits [507]."
+  ],
+  "src": []
+ },
+ {
+  "k": 21,
+  "sum_ka": "ტარიელი ნესტანს პასუხს სწერს: მადლობს სამკლავისთვის, უგზავნის ნათხოვნ რიდესა და ყაბაჩას და სთხოვს, არ მიატოვოს. ასმათის წასვლის შემდეგ იძინებს, სატრფოს სიზმარში ხედავს, მაგრამ იღვიძებს და ღამეს მარტო ათევს.",
+  "sum_en": "Tariel answers Nestan. He thanks her for the armlet, sends the veil she asked for together with the tunic, and begs her not to abandon him. After Asmat leaves he falls asleep and sees his beloved in a dream, but he wakes and passes the night alone.",
+  "an_ka": [
+   "პასუხი გაცვლას ასრულებს: სამკლავე მოვიდა, რიდე და ყაბაჩა მიდის [510–511]. ხატაეთის ნადავლი ამით სიყვარულის ნიშნად იქცევა. გამარჯვებული მხედართმთავარი წერილში უძლურ კაცად წერს თავს: მისი სიჩაუქე ნესტანის შუქთან გაცუდდა [509] და თვითონ დახმარებას ითხოვს [511]. სიზმარი იმავე აზრს უსიტყვოდ ამთავრებს. სატრფო ძილში ჩანს, გაღვიძებისას კი ხმაც აღარ ისმის [512]; საჩუქრები ადგილზეა, თვით ქალი შორსაა."
+  ],
+  "an_en": [
+   "The reply completes the exchange: the armlet has come, the veil and the tunic go out [510–511]. The spoils of Khataeti thus become tokens of love. In the letter the victorious commander describes himself as powerless. His prowess came to nothing before Nestan's light [509], and it is he who asks for help [511]. The dream ends the thought without argument. The beloved appears in sleep, and on waking he cannot hear even her voice [512]; the gifts are at hand and she is far away."
+  ],
+  "src": []
+ }
+]

@@ -1,0 +1,126 @@
+{
+ "pairs": {},
+ "text": [
+  {
+   "n": 713,
+   "line": 1,
+   "wrong": "ვაითუ გავიჭრა",
+   "right": "ვა თუ გავიჭრა",
+   "why": "17 syllables; the interjection ვა(ჲ) was joined to თუ with an extra ი. The same edition writes ვა თუ in 1092 and 1494."
+  },
+  {
+   "n": 716,
+   "line": 4,
+   "wrong": "ვაიმოყვარისა გაყრილსა",
+   "right": "ვა მოყვარისა გაყრილსა",
+   "why": "17 syllables; two words run together (ვაჲ მოყვარისა in the diplomatic text)."
+  },
+  {
+   "n": 870,
+   "line": 4,
+   "wrong": "სისხლი ჩემნი",
+   "right": "სისხლი ჩემი",
+   "why": "singular noun with plural ჩემნი; the other editions have სისხლი ჩემი ჩემსა ქედსა."
+  },
+  {
+   "n": 948,
+   "line": 1,
+   "wrong": "“აღარ",
+   "right": "„აღარ",
+   "why": "punctuation only: closing quote mark used as opening one."
+  },
+  {
+   "n": 993,
+   "line": 1,
+   "wrong": "რებული.",
+   "right": "რებული“.",
+   "why": "punctuation only: closing quote mark missing; the quoted thought ends here."
+  },
+  {
+   "n": 1194,
+   "line": 2,
+   "wrong": "დავა ხედრო",
+   "right": "დავახვედრო",
+   "why": "broken word, ვ lost; other editions დავახვედრო."
+  },
+  {
+   "n": 1201,
+   "line": 1,
+   "wrong": "„ისმინეთ“, მოდით",
+   "right": "„ისმინეთ, მოდით",
+   "why": "punctuation only: stray closing quote; the speech goes on to the end of 1203/1204."
+  },
+  {
+   "n": 1215,
+   "line": 4,
+   "wrong": "ვისსენ",
+   "right": "ვიხსენ",
+   "why": "ს for ხ; other editions თავი ვიხსენ."
+  },
+  {
+   "n": 1279,
+   "line": 2,
+   "wrong": "შორს. მყოფთა",
+   "right": "შორს მყოფთა",
+   "why": "stray full stop inside a phrase."
+  },
+  {
+   "n": 1343,
+   "line": 2,
+   "wrong": "დგა..... ცხენი",
+   "right": "დგა, ცხენი",
+   "why": "stray dots; nothing is missing (the line has 16 syllables), other editions have a comma."
+  },
+  {
+   "n": 1569,
+   "line": 1,
+   "wrong": "მოველად",
+   "right": "მთოველად",
+   "why": "თ lost; all other editions მთოველად (snowing), as in Wardrop and in 866 მთოველი."
+  },
+  {
+   "n": 1615,
+   "line": 2,
+   "wrong": "„ შემიბრალე",
+   "right": "„შემიბრალე",
+   "why": "punctuation only: stray space after the quote mark."
+  },
+  {
+   "n": 1646,
+   "line": 2,
+   "wrong": "გვმსასურებდი",
+   "right": "გვმსახურებდი",
+   "why": "ს for ხ; from მსახურება."
+  }
+ ],
+ "split": [
+  {
+   "n": 977,
+   "W": 947,
+   "sub": "947a",
+   "marker": "947_a_.",
+   "starts": "⟦1⟧All living creatures on earth came to applaud: game from "
+  },
+  {
+   "n": 1052,
+   "W": 1021,
+   "sub": "1021a",
+   "marker": "1021(_a_). ",
+   "starts": "The beam was destroyed, and Avtandil remained with ship unsh"
+  },
+  {
+   "n": 1284,
+   "W": 1252,
+   "sub": "1252a",
+   "marker": "1252_a_. ",
+   "starts": "\"Go, O letter, hasten, if swift be thy knee!⟦1⟧ I envy thee,"
+  },
+  {
+   "n": 1311,
+   "W": 1278,
+   "sub": "1278a",
+   "marker": "1278_a_. ",
+   "starts": "\"Beloved, sorrow not with such grief! Tell me, can there be "
+  }
+ ]
+}

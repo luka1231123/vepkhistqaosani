@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ვეფხისტყაოსანი</title>
+<meta name="description" content="შოთა რუსთაველის ვეფხისტყაოსანი: ქართული ტექსტი, ინგლისური თარგმანი და თეიმურაზ ბაგრატიონის განმარტებანი.">
+<link rel="icon" href="img/cloud.svg">
+<link rel="stylesheet" href="style.css">
+<script>try{var v=JSON.parse(localStorage.getItem('vt.view')||'{}');if(v.night)document.documentElement.classList.add('night')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">ტექსტზე გადასვლა</a>
+<header>
+  <a class="home" href="#/">ვეფხისტყაოსანი</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" data-t="menu">მენიუ</button>
+  <nav id="nav">
+    <a href="#/contents" data-t="contents">სარჩევი</a>
+    <a href="#/words" data-t="words">ლექსიკონი</a>
+    <a href="#/people" data-t="people">პირნი</a>
+    <a href="#/roads" data-t="roads">გზები</a>
+    <a href="#/pictures" data-t="pictures">სურათები</a>
+    <a href="#/marks" data-t="marks">სანიშნეები</a>
+    <a href="#/search" data-t="search">ძებნა</a>
+    <button type="button" id="viewb" aria-expanded="false" aria-controls="view" data-t="view">ხედი</button>
+  </nav>
+  <div id="view" hidden></div>
+</header>
+<main id="main" class="page" tabindex="-1"></main>
+<footer><a href="#/about" data-t="about">გამოცემის შესახებ</a></footer>
+<noscript><p style="background:#e6e3dc;padding:2rem">ამ გვერდს JavaScript სჭირდება. This page needs JavaScript.</p></noscript>
+<script>var VT={ch:{},an:{},add:function(k,s,a){this.ch[k]=s;this.an[k]=a}}</script>
+<script src="data/meta.js"></script>
+<script src="app.js"></script>
+<script src="extra.js"></script>
+</body>
+</html>

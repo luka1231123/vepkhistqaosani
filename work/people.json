@@ -1,0 +1,1521 @@
+[
+ {
+  "id": "tariel",
+  "ka": "ტარიელი",
+  "en": "Tariel",
+  "land": "india",
+  "role_ka": "ინდოეთის ამირბარი, მერე მეფე; ვეფხისტყაოსანი მოყმე",
+  "role_en": "India's commander, later its king; the knight in the panther's skin",
+  "first": 6,
+  "key": [
+   86,
+   350,
+   457,
+   564,
+   1428,
+   1641
+  ],
+  "rel": [
+   {
+    "to": "nestan",
+    "type": "beloved",
+    "ka": "სატრფო, მერე ცოლი",
+    "en": "beloved, later wife",
+    "st": 1549
+   },
+   {
+    "to": "avtandil",
+    "type": "sworn",
+    "ka": "ძმადნაფიცი",
+    "en": "sworn brother",
+    "st": 1398
+   },
+   {
+    "to": "pridon",
+    "type": "sworn",
+    "ka": "ძმადნაფიცი",
+    "en": "sworn brother",
+    "st": 955
+   },
+   {
+    "to": "asmat",
+    "type": "sworn",
+    "ka": "დობილი",
+    "en": "adopted sister",
+    "st": 907
+   },
+   {
+    "to": "patman",
+    "type": "sworn",
+    "ka": "დობილი",
+    "en": "adopted sister",
+    "st": 1451
+   },
+   {
+    "to": "tinatin",
+    "type": "sworn",
+    "ka": "დად სთხოვს",
+    "en": "asks her to be his sister",
+    "st": 1556
+   },
+   {
+    "to": "saridan",
+    "type": "parent",
+    "ka": "მამა",
+    "en": "father",
+    "st": 317
+   },
+   {
+    "to": "parsadan",
+    "type": "foster",
+    "ka": "გამზრდელი",
+    "en": "foster father",
+    "st": 324
+   },
+   {
+    "to": "india_queen",
+    "type": "foster",
+    "ka": "გამზრდელი",
+    "en": "foster mother",
+    "st": 324
+   },
+   {
+    "to": "khataeti_man",
+    "type": "friend",
+    "ka": "ხატაელი, რომელმაც გააფრთხილა",
+    "en": "the Khataetian who warns him",
+    "st": 440
+   },
+   {
+    "to": "ramaz",
+    "type": "enemy",
+    "ka": "მტერი, მერე შეწყალებული",
+    "en": "enemy, later spared",
+    "st": 457
+   },
+   {
+    "to": "khvarazm_prince",
+    "type": "enemy",
+    "ka": "მეტოქე, რომელიც მოკლა",
+    "en": "rival he kills",
+    "st": 564
+   },
+   {
+    "to": "cousins",
+    "type": "enemy",
+    "ka": "ფრიდონის მტრები",
+    "en": "Pridon's enemies",
+    "st": 620
+   },
+   {
+    "to": "khataeti_brothers",
+    "type": "enemy",
+    "ka": "მისი შეპყრობა სცადეს",
+    "en": "they try to seize him",
+    "st": 210
+   },
+   {
+    "to": "surkhavi",
+    "type": "friend",
+    "ka": "მასპინძელი, რომელმაც ქორწილი გაუმართა",
+    "en": "host who holds a wedding for him",
+    "st": 1445
+   }
+  ]
+ },
+ {
+  "id": "nestan",
+  "ka": "ნესტან-დარეჯანი",
+  "en": "Nestan-Darejan",
+  "land": "india",
+  "role_ka": "ფარსადანის ქალიშვილი და ინდოეთის მემკვიდრე; ქაჯეთის ტყვე",
+  "role_en": "Parsadan's daughter and heir; held captive in Kajeti",
+  "first": 326,
+  "named": 331,
+  "key": [
+   331,
+   419,
+   548,
+   586,
+   1249,
+   1428
+  ],
+  "rel": [
+   {
+    "to": "tariel",
+    "type": "beloved",
+    "ka": "სატრფო, მერე ქმარი",
+    "en": "beloved, later husband",
+    "st": 1549
+   },
+   {
+    "to": "parsadan",
+    "type": "parent",
+    "ka": "მამა",
+    "en": "father",
+    "st": 323
+   },
+   {
+    "to": "india_queen",
+    "type": "parent",
+    "ka": "დედა",
+    "en": "mother",
+    "st": 326
+   },
+   {
+    "to": "davar",
+    "type": "aunt",
+    "ka": "მამიდა და აღმზრდელი",
+    "en": "aunt who brings her up",
+    "st": 1591
+   },
+   {
+    "to": "asmat",
+    "type": "servant",
+    "ka": "მსახური და მესაიდუმლე",
+    "en": "attendant and confidante",
+    "st": 336
+   },
+   {
+    "to": "tinatin",
+    "type": "sworn",
+    "ka": "დადნაფიცი",
+    "en": "sworn sister",
+    "st": 1576
+   },
+   {
+    "to": "patman",
+    "type": "foster",
+    "ka": "დედასავით მფარველი",
+    "en": "like a mother to her",
+    "st": 1150
+   },
+   {
+    "to": "khvarazm_prince",
+    "type": "suitor",
+    "ka": "შერჩეული საქმრო",
+    "en": "bridegroom chosen for her",
+    "st": 520
+   },
+   {
+    "to": "gulansharo_prince",
+    "type": "suitor",
+    "ka": "მეფის განზრახული საქმრო",
+    "en": "husband the king intends for her",
+    "st": 1194
+   },
+   {
+    "to": "rosan",
+    "type": "suitor",
+    "ka": "ქაჯეთში დანიშნული საქმრო",
+    "en": "betrothed to her in Kajeti",
+    "st": 1248
+   },
+   {
+    "to": "dulardukht",
+    "type": "enemy",
+    "ka": "ტყვედ ჰყავს",
+    "en": "holds her captive",
+    "st": 1249
+   },
+   {
+    "to": "roshak",
+    "type": "enemy",
+    "ka": "შემპყრობელი",
+    "en": "her captor",
+    "st": 1238
+   },
+   {
+    "to": "two_slaves",
+    "type": "enemy",
+    "ka": "ზღვაში გადამკარგველები",
+    "en": "carry her off to sea",
+    "st": 586
+   }
+  ]
+ },
+ {
+  "id": "avtandil",
+  "ka": "ავთანდილი",
+  "en": "Avtandil",
+  "land": "arabia",
+  "role_ka": "არაბეთის სპასპეტი, მერე მეფე; ტარიელის მძებნელი",
+  "role_en": "Arabia's commander-in-chief, later its king; searches for Tariel",
+  "first": 41,
+  "key": [
+   83,
+   138,
+   286,
+   806,
+   1051,
+   1551
+  ],
+  "rel": [
+   {
+    "to": "tinatin",
+    "type": "beloved",
+    "ka": "სატრფო, მერე ცოლი",
+    "en": "beloved, later wife",
+    "st": 1563
+   },
+   {
+    "to": "rostevan",
+    "type": "foster",
+    "ka": "გამზრდელი და მეფე",
+    "en": "foster father and king",
+    "st": 1493
+   },
+   {
+    "to": "tariel",
+    "type": "sworn",
+    "ka": "ძმადნაფიცი",
+    "en": "sworn brother",
+    "st": 1398
+   },
+   {
+    "to": "pridon",
+    "type": "sworn",
+    "ka": "ძმადნაფიცი",
+    "en": "sworn brother",
+    "st": 1033
+   },
+   {
+    "to": "shermadin",
+    "type": "servant",
+    "ka": "ერთგული მოადგილე",
+    "en": "loyal deputy",
+    "st": 155
+   },
+   {
+    "to": "asmat",
+    "type": "friend",
+    "ka": "დასავით მიაჩნია",
+    "en": "like a sister to him",
+    "st": 740
+   },
+   {
+    "to": "patman",
+    "type": "friend",
+    "ka": "დამხმარე; ცოტა ხნით საყვარელი",
+    "en": "helper; briefly his lover",
+    "st": 1272
+   },
+   {
+    "to": "usam",
+    "type": "friend",
+    "ka": "თანამგზავრი ვაჭარი",
+    "en": "merchant he travels with",
+    "st": 1067
+   },
+   {
+    "to": "vizier",
+    "type": "friend",
+    "ka": "მეფესთან მისი შუამდგომელი",
+    "en": "speaks to the king for him",
+    "st": 757
+   },
+   {
+    "to": "khataeti_brothers",
+    "type": "friend",
+    "ka": "ტარიელის კვალზე აყენებენ",
+    "en": "put him on Tariel's trail",
+    "st": 215
+   },
+   {
+    "to": "chashnagir",
+    "type": "enemy",
+    "ka": "მისი ხელით მოკლული",
+    "en": "the man he kills",
+    "st": 1124
+   }
+  ]
+ },
+ {
+  "id": "tinatin",
+  "ka": "თინათინი",
+  "en": "Tinatin",
+  "land": "arabia",
+  "role_ka": "როსტევანის ქალიშვილი, რომელსაც მამა ამეფებს",
+  "role_en": "Rostevan's daughter, made king by her father",
+  "first": 34,
+  "named": 35,
+  "key": [
+   35,
+   46,
+   137,
+   711,
+   1551,
+   1576
+  ],
+  "rel": [
+   {
+    "to": "avtandil",
+    "type": "beloved",
+    "ka": "სატრფო, მერე ქმარი",
+    "en": "beloved, later husband",
+    "st": 1556
+   },
+   {
+    "to": "rostevan",
+    "type": "parent",
+    "ka": "მამა",
+    "en": "father",
+    "st": 34
+   },
+   {
+    "to": "nestan",
+    "type": "sworn",
+    "ka": "დადნაფიცი",
+    "en": "sworn sister",
+    "st": 1576
+   },
+   {
+    "to": "tariel",
+    "type": "sworn",
+    "ka": "ძმობას სთავაზობს",
+    "en": "offers to be her brother",
+    "st": 1556
+   }
+  ]
+ },
+ {
+  "id": "rostevan",
+  "ka": "როსტევანი",
+  "en": "Rostevan",
+  "land": "arabia",
+  "role_ka": "არაბეთის მეფე, თინათინის მამა",
+  "role_en": "King of Arabia, father of Tinatin",
+  "first": 33,
+  "key": [
+   33,
+   46,
+   99,
+   762,
+   831,
+   1534
+  ],
+  "rel": [
+   {
+    "to": "tinatin",
+    "type": "child",
+    "ka": "ქალიშვილი",
+    "en": "daughter",
+    "st": 34
+   },
+   {
+    "to": "avtandil",
+    "type": "foster",
+    "ka": "გაზრდილი, მერე სიძე",
+    "en": "foster son, later son-in-law",
+    "st": 69
+   },
+   {
+    "to": "sograt",
+    "type": "servant",
+    "ka": "ვაზირი",
+    "en": "vizier",
+    "st": 45
+   },
+   {
+    "to": "vizier",
+    "type": "servant",
+    "ka": "ვაზირი",
+    "en": "vizier",
+    "st": 743
+   }
+  ]
+ },
+ {
+  "id": "asmat",
+  "ka": "ასმათი",
+  "en": "Asmat",
+  "land": "india",
+  "role_ka": "ნესტანის მსახური და მესაიდუმლე; ქვაბში ტარიელს უვლის",
+  "role_en": "Nestan's attendant and confidante; looks after Tariel in the cave",
+  "first": 226,
+  "named": 227,
+  "key": [
+   257,
+   350,
+   574,
+   907,
+   1364,
+   1645
+  ],
+  "rel": [
+   {
+    "to": "nestan",
+    "type": "lord",
+    "ka": "ქალბატონი",
+    "en": "mistress",
+    "st": 583
+   },
+   {
+    "to": "tariel",
+    "type": "sworn",
+    "ka": "ძმობილი",
+    "en": "adopted brother",
+    "st": 907
+   },
+   {
+    "to": "avtandil",
+    "type": "friend",
+    "ka": "მეგობარი",
+    "en": "friend",
+    "st": 740
+   }
+  ]
+ },
+ {
+  "id": "pridon",
+  "ka": "ნურადინ-ფრიდონი",
+  "en": "Nuradin-Pridon",
+  "land": "mulghazanzar",
+  "role_ka": "მულღაზანზარის მეფე, ტარიელისა და ავთანდილის თანამებრძოლი",
+  "role_en": "King of Mulghazanzar; fights beside Tariel and Avtandil",
+  "first": 599,
+  "named": 606,
+  "key": [
+   606,
+   623,
+   631,
+   653,
+   996,
+   1395
+  ],
+  "rel": [
+   {
+    "to": "tariel",
+    "type": "sworn",
+    "ka": "ძმადნაფიცი",
+    "en": "sworn brother",
+    "st": 955
+   },
+   {
+    "to": "avtandil",
+    "type": "sworn",
+    "ka": "ძმადნაფიცი",
+    "en": "sworn brother",
+    "st": 1033
+   },
+   {
+    "to": "cousins",
+    "type": "enemy",
+    "ka": "ბიძაშვილები და მტრები",
+    "en": "cousins and enemies",
+    "st": 607
+   }
+  ]
+ },
+ {
+  "id": "shermadin",
+  "ka": "შერმადინი",
+  "en": "Shermadin",
+  "land": "arabia",
+  "role_ka": "ავთანდილთან ერთად გაზრდილი მსახური, მისი მოადგილე",
+  "role_en": "Avtandil's vassal, raised with him, and his deputy",
+  "first": 72,
+  "key": [
+   155,
+   160,
+   173,
+   818,
+   837
+  ],
+  "rel": [
+   {
+    "to": "avtandil",
+    "type": "lord",
+    "ka": "პატრონი",
+    "en": "lord",
+    "st": 155
+   }
+  ]
+ },
+ {
+  "id": "sograt",
+  "ka": "სოგრატი",
+  "en": "Sograt",
+  "land": "arabia",
+  "role_ka": "როსტევანის მოხუცი ვაზირი",
+  "role_en": "Rostevan's old vizier",
+  "first": 45,
+  "key": [
+   45,
+   58,
+   60,
+   61
+  ],
+  "rel": [
+   {
+    "to": "rostevan",
+    "type": "lord",
+    "ka": "მეფე",
+    "en": "king",
+    "st": 45
+   }
+  ]
+ },
+ {
+  "id": "vizier",
+  "ka": "როსტევანის ვაზირი",
+  "en": "Rostevan's vizier",
+  "land": "arabia",
+  "role_ka": "უსახელო ვაზირი, რომელიც მეფეს ავთანდილის თხოვნას გადასცემს",
+  "role_en": "Unnamed vizier who carries Avtandil's request to the king",
+  "first": 734,
+  "key": [
+   738,
+   748,
+   761,
+   766,
+   826
+  ],
+  "rel": [
+   {
+    "to": "rostevan",
+    "type": "lord",
+    "ka": "მეფე",
+    "en": "king",
+    "st": 743
+   },
+   {
+    "to": "avtandil",
+    "type": "friend",
+    "ka": "მისთვის შუამდგომლობს",
+    "en": "speaks to the king for him",
+    "st": 757
+   }
+  ],
+  "unnamed": true
+ },
+ {
+  "id": "parsadan",
+  "ka": "ფარსადანი",
+  "en": "Parsadan",
+  "land": "india",
+  "role_ka": "ინდოეთის მეფე, ნესტანის მამა",
+  "role_en": "King of India, father of Nestan",
+  "first": 316,
+  "key": [
+   316,
+   320,
+   324,
+   517,
+   580,
+   1594
+  ],
+  "rel": [
+   {
+    "to": "nestan",
+    "type": "child",
+    "ka": "ქალიშვილი",
+    "en": "daughter",
+    "st": 323
+   },
+   {
+    "to": "india_queen",
+    "type": "spouse",
+    "ka": "ცოლი",
+    "en": "wife",
+    "st": 323
+   },
+   {
+    "to": "tariel",
+    "type": "foster",
+    "ka": "გაზრდილი",
+    "en": "foster son",
+    "st": 324
+   },
+   {
+    "to": "davar",
+    "type": "sibling",
+    "ka": "და",
+    "en": "sister",
+    "st": 582
+   },
+   {
+    "to": "saridan",
+    "type": "servant",
+    "ka": "ამირბარი, მანამდე მეფე",
+    "en": "his amirbar, once a king himself",
+    "st": 321
+   },
+   {
+    "to": "ramaz",
+    "type": "enemy",
+    "ka": "მტერი, რომელსაც აპატია",
+    "en": "enemy he pardons",
+    "st": 476
+   }
+  ]
+ },
+ {
+  "id": "india_queen",
+  "ka": "ინდოეთის დედოფალი",
+  "en": "The Queen of India",
+  "land": "india",
+  "role_ka": "ფარსადანის ცოლი, ნესტანის დედა; პოემა სახელს არ ამბობს",
+  "role_en": "Parsadan's wife and Nestan's mother; the poem gives no name",
+  "first": 323,
+  "key": [
+   324,
+   358,
+   519,
+   1601,
+   1629,
+   1637
+  ],
+  "rel": [
+   {
+    "to": "parsadan",
+    "type": "spouse",
+    "ka": "ქმარი",
+    "en": "husband",
+    "st": 323
+   },
+   {
+    "to": "nestan",
+    "type": "child",
+    "ka": "ქალიშვილი",
+    "en": "daughter",
+    "st": 326
+   },
+   {
+    "to": "tariel",
+    "type": "foster",
+    "ka": "გაზრდილი",
+    "en": "foster son",
+    "st": 324
+   }
+  ],
+  "unnamed": true
+ },
+ {
+  "id": "saridan",
+  "ka": "სარიდანი",
+  "en": "Saridan",
+  "land": "india",
+  "role_ka": "ტარიელის მამა; მეშვიდე სამეფოს მეფე, მერე ამირბარი",
+  "role_en": "Tariel's father; king of the seventh kingdom, then Parsadan's commander",
+  "first": 317,
+  "key": [
+   317,
+   318,
+   319,
+   321,
+   339
+  ],
+  "rel": [
+   {
+    "to": "tariel",
+    "type": "child",
+    "ka": "ვაჟი",
+    "en": "son",
+    "st": 317
+   },
+   {
+    "to": "parsadan",
+    "type": "lord",
+    "ka": "მეფე, რომელსაც შეუერთდა",
+    "en": "king he submits to",
+    "st": 319
+   },
+   {
+    "to": "khataeti_man",
+    "type": "foster",
+    "ka": "ცოტა ხანს მისი გაზრდილი",
+    "en": "brought up by him for a while",
+    "st": 439
+   }
+  ]
+ },
+ {
+  "id": "davar",
+  "ka": "დავარი",
+  "en": "Davar",
+  "land": "india",
+  "role_ka": "ფარსადანის და, გრძნეული; ქაჯეთში იყო გათხოვილი",
+  "role_en": "Parsadan's sister, a sorceress, widowed after marrying into Kajeti",
+  "first": 335,
+  "key": [
+   335,
+   580,
+   583,
+   586,
+   588,
+   1592
+  ],
+  "rel": [
+   {
+    "to": "parsadan",
+    "type": "sibling",
+    "ka": "ძმა",
+    "en": "brother",
+    "st": 582
+   },
+   {
+    "to": "nestan",
+    "type": "foster",
+    "ka": "ძმისშვილი და აღსაზრდელი",
+    "en": "niece she brings up",
+    "st": 335
+   },
+   {
+    "to": "two_slaves",
+    "type": "servant",
+    "ka": "მონები",
+    "en": "slaves",
+    "st": 587
+   }
+  ]
+ },
+ {
+  "id": "two_slaves",
+  "ka": "ორი შავი მონა",
+  "en": "The two black slaves",
+  "land": "india",
+  "role_ka": "დავარის მონები, რომლებსაც ნესტანი ნავით მიჰყავთ",
+  "role_en": "Davar's slaves, who take Nestan away by boat",
+  "first": 586,
+  "key": [
+   586,
+   587,
+   632,
+   1138,
+   1144
+  ],
+  "rel": [
+   {
+    "to": "davar",
+    "type": "lord",
+    "ka": "ქალბატონი",
+    "en": "mistress",
+    "st": 587
+   },
+   {
+    "to": "nestan",
+    "type": "enemy",
+    "ka": "მათი ტყვე",
+    "en": "their captive",
+    "st": 586
+   }
+  ],
+  "unnamed": true
+ },
+ {
+  "id": "ramaz",
+  "ka": "რამაზი",
+  "en": "Ramaz",
+  "land": "khataeti",
+  "role_ka": "ხატაეთის მეფე; ინდოეთს ორჯერ უპირისპირდება",
+  "role_en": "King of Khataeti; turns against India twice",
+  "first": 407,
+  "key": [
+   407,
+   457,
+   463,
+   476,
+   1600,
+   1615
+  ],
+  "rel": [
+   {
+    "to": "tariel",
+    "type": "enemy",
+    "ka": "მოწინააღმდეგე, რომელიც ორჯერ ამარცხებს",
+    "en": "enemy who defeats him twice",
+    "st": 457
+   },
+   {
+    "to": "parsadan",
+    "type": "enemy",
+    "ka": "მეფე, რომელმაც აპატია",
+    "en": "king who pardons him",
+    "st": 476
+   },
+   {
+    "to": "khataeti_man",
+    "type": "servant",
+    "ka": "მაცნე, რომელმაც ხრიკი გასცა",
+    "en": "messenger who gives his plan away",
+    "st": 438
+   }
+  ]
+ },
+ {
+  "id": "khataeti_man",
+  "ka": "ხატაელი მაცნე",
+  "en": "The Khataetian messenger",
+  "land": "khataeti",
+  "role_ka": "რამაზის კაცი, რომელიც ტარიელს ჩასაფრებაზე აფრთხილებს",
+  "role_en": "Ramaz's man, who warns Tariel of the ambush",
+  "first": 438,
+  "key": [
+   438,
+   439,
+   440,
+   441,
+   442
+  ],
+  "rel": [
+   {
+    "to": "ramaz",
+    "type": "lord",
+    "ka": "მეფე",
+    "en": "king",
+    "st": 438
+   },
+   {
+    "to": "tariel",
+    "type": "friend",
+    "ka": "აფრთხილებს",
+    "en": "warns him",
+    "st": 440
+   },
+   {
+    "to": "saridan",
+    "type": "foster",
+    "ka": "ცოტა ხანს მისი აღმზრდელი",
+    "en": "brought him up for a while",
+    "st": 439
+   }
+  ],
+  "unnamed": true
+ },
+ {
+  "id": "khataeti_brothers",
+  "ka": "სამი ძმა ხატაეთიდან",
+  "en": "The three brothers from Khataeti",
+  "land": "khataeti",
+  "role_ka": "მონადირე ძმები, რომლებიც ავთანდილს ტარიელს დაანახვებენ",
+  "role_en": "Hunters who show Avtandil where Tariel is riding",
+  "first": 201,
+  "key": [
+   202,
+   204,
+   209,
+   214,
+   215
+  ],
+  "rel": [
+   {
+    "to": "tariel",
+    "type": "enemy",
+    "ka": "უმცროსი ძმა დაუჭრა",
+    "en": "wounded the youngest brother",
+    "st": 214
+   },
+   {
+    "to": "avtandil",
+    "type": "friend",
+    "ka": "გზად შემხვედრი",
+    "en": "meets them on the way",
+    "st": 204
+   }
+  ],
+  "unnamed": true
+ },
+ {
+  "id": "khvarazmsha",
+  "ka": "ხვარაზმშა",
+  "en": "Khvarazmsha",
+  "land": "khvarazm",
+  "role_ka": "ხვარაზმის მეფე, რომლის შვილსაც ნესტანის საქმროდ ირჩევენ",
+  "role_en": "King of Khvarazm, whose son is chosen for Nestan",
+  "first": 517,
+  "key": [
+   517,
+   519,
+   520,
+   521
+  ],
+  "rel": [
+   {
+    "to": "khvarazm_prince",
+    "type": "child",
+    "ka": "ვაჟი",
+    "en": "son",
+    "st": 517
+   }
+  ]
+ },
+ {
+  "id": "khvarazm_prince",
+  "ka": "ხვარაზმშას შვილი",
+  "en": "Khvarazmsha's son",
+  "land": "khvarazm",
+  "role_ka": "ნესტანის საქმრო, რომელსაც ტარიელი ქორწილამდე კლავს",
+  "role_en": "Bridegroom chosen for Nestan; Tariel kills him before the wedding",
+  "first": 517,
+  "key": [
+   520,
+   554,
+   558,
+   563,
+   564
+  ],
+  "rel": [
+   {
+    "to": "khvarazmsha",
+    "type": "parent",
+    "ka": "მამა",
+    "en": "father",
+    "st": 517
+   },
+   {
+    "to": "nestan",
+    "type": "suitor",
+    "ka": "განზრახული საცოლე",
+    "en": "intended bride",
+    "st": 520
+   },
+   {
+    "to": "tariel",
+    "type": "enemy",
+    "ka": "მკვლელი",
+    "en": "his killer",
+    "st": 564
+   }
+  ],
+  "unnamed": true
+ },
+ {
+  "id": "cousins",
+  "ka": "ფრიდონის ბიძაშვილები",
+  "en": "Pridon's cousins",
+  "land": "cousins",
+  "role_ka": "ფრიდონის ბიძის შვილები, რომლებიც სანადიროს გამო ებრძვიან",
+  "role_en": "Sons of Pridon's uncle, who fight him over a hunting ground",
+  "first": 607,
+  "key": [
+   607,
+   610,
+   623,
+   625
+  ],
+  "rel": [
+   {
+    "to": "pridon",
+    "type": "enemy",
+    "ka": "ბიძაშვილი და მტერი",
+    "en": "cousin and enemy",
+    "st": 607
+   },
+   {
+    "to": "tariel",
+    "type": "enemy",
+    "ka": "ფრიდონის მოკავშირე",
+    "en": "Pridon's ally",
+    "st": 620
+   }
+  ],
+  "unnamed": true
+ },
+ {
+  "id": "usam",
+  "ka": "უსამი",
+  "en": "Usam",
+  "land": "baghdad",
+  "role_ka": "ბაღდადელ ვაჭართა ქარავნის უხუცესი",
+  "role_en": "Head of the caravan of merchants from Baghdad",
+  "first": 1039,
+  "key": [
+   1039,
+   1040,
+   1056,
+   1063
+  ],
+  "rel": [
+   {
+    "to": "avtandil",
+    "type": "friend",
+    "ka": "ქარავნის გადამრჩენი",
+    "en": "saved his caravan",
+    "st": 1063
+   }
+  ]
+ },
+ {
+  "id": "patman",
+  "ka": "ფატმანი",
+  "en": "Patman",
+  "land": "gulansharo",
+  "role_ka": "უსენის ცოლი; ნესტანს იხსნის და ავთანდილს ეხმარება",
+  "role_en": "Usen's wife; rescues Nestan and helps Avtandil",
+  "first": 1080,
+  "key": [
+   1091,
+   1144,
+   1210,
+   1247,
+   1279,
+   1451
+  ],
+  "rel": [
+   {
+    "to": "usen",
+    "type": "spouse",
+    "ka": "ქმარი",
+    "en": "husband",
+    "st": 1080
+   },
+   {
+    "to": "nestan",
+    "type": "foster",
+    "ka": "შვილივით შეიფარა",
+    "en": "sheltered her like a daughter",
+    "st": 1150
+   },
+   {
+    "to": "avtandil",
+    "type": "beloved",
+    "ka": "შეყვარებულია მასზე",
+    "en": "she is in love with him",
+    "st": 1091
+   },
+   {
+    "to": "chashnagir",
+    "type": "beloved",
+    "ka": "ყოფილი საყვარელი",
+    "en": "former lover",
+    "st": 1214
+   },
+   {
+    "to": "tariel",
+    "type": "sworn",
+    "ka": "ძმობილი",
+    "en": "adopted brother",
+    "st": 1451
+   },
+   {
+    "to": "sorcerer",
+    "type": "servant",
+    "ka": "გრძნეული მონა",
+    "en": "sorcerer slave",
+    "st": 1288
+   }
+  ]
+ },
+ {
+  "id": "usen",
+  "ka": "უსენი",
+  "en": "Usen",
+  "land": "gulansharo",
+  "role_ka": "გულანშაროს ვაჭართა უხუცესი, ფატმანის ქმარი",
+  "role_en": "Chief of Gulansharo's merchants, Patman's husband",
+  "first": 1077,
+  "key": [
+   1077,
+   1163,
+   1174,
+   1178,
+   1179
+  ],
+  "rel": [
+   {
+    "to": "patman",
+    "type": "spouse",
+    "ka": "ცოლი",
+    "en": "wife",
+    "st": 1080
+   },
+   {
+    "to": "surkhavi",
+    "type": "friend",
+    "ka": "მეფე და თანამეინახე",
+    "en": "king and drinking companion",
+    "st": 1174
+   }
+  ]
+ },
+ {
+  "id": "surkhavi",
+  "ka": "მელიქ-სურხავი",
+  "en": "Melik Surkhavi",
+  "land": "gulansharo",
+  "role_ka": "ზღვათა მეფე, გულანშაროს მმართველი",
+  "role_en": "King of the Seas, ruler of Gulansharo",
+  "first": 1074,
+  "key": [
+   1074,
+   1179,
+   1190,
+   1197,
+   1440,
+   1445
+  ],
+  "rel": [
+   {
+    "to": "gulansharo_prince",
+    "type": "child",
+    "ka": "ვაჟი",
+    "en": "son",
+    "st": 1194
+   },
+   {
+    "to": "usen",
+    "type": "friend",
+    "ka": "თანამეინახე ვაჭარი",
+    "en": "merchant who drinks with him",
+    "st": 1174
+   },
+   {
+    "to": "tariel",
+    "type": "friend",
+    "ka": "სტუმარი, ვისაც ქორწილს უხდის",
+    "en": "guest whose wedding he holds",
+    "st": 1445
+   }
+  ]
+ },
+ {
+  "id": "gulansharo_prince",
+  "ka": "ზღვათა მეფის ვაჟი",
+  "en": "The son of the King of the Seas",
+  "land": "gulansharo",
+  "role_ka": "უფლისწული, რომლისთვისაც მამას ნესტანი უნდა; თვითონ ომშია",
+  "role_en": "Prince away at war; his father wants Nestan for him",
+  "first": 1178,
+  "key": [
+   1178,
+   1194,
+   1195
+  ],
+  "rel": [
+   {
+    "to": "surkhavi",
+    "type": "parent",
+    "ka": "მამა",
+    "en": "father",
+    "st": 1194
+   },
+   {
+    "to": "nestan",
+    "type": "suitor",
+    "ka": "მამის შერჩეული საცოლე",
+    "en": "bride his father intends",
+    "st": 1194
+   }
+  ],
+  "unnamed": true
+ },
+ {
+  "id": "chashnagir",
+  "ka": "ჭაშნაგირი",
+  "en": "The chashnagir",
+  "land": "gulansharo",
+  "role_ka": "სასახლის მოხელე, ფატმანის საყვარელი; მას გამოაშკარავებით ემუქრება",
+  "role_en": "Court official and Patman's lover; threatens to expose her",
+  "first": 1108,
+  "named": 1214,
+  "key": [
+   1108,
+   1110,
+   1124,
+   1214,
+   1215
+  ],
+  "rel": [
+   {
+    "to": "patman",
+    "type": "beloved",
+    "ka": "საყვარელი, რომელსაც ემუქრება",
+    "en": "lover he threatens",
+    "st": 1214
+   },
+   {
+    "to": "avtandil",
+    "type": "enemy",
+    "ka": "მკვლელი",
+    "en": "his killer",
+    "st": 1124
+   }
+  ]
+ },
+ {
+  "id": "sorcerer",
+  "ka": "ფატმანის გრძნეული მონა",
+  "en": "Patman's sorcerer slave",
+  "land": "gulansharo",
+  "role_ka": "უჩინარი მაცნე ფატმანსა და ნესტანს შორის",
+  "role_en": "Goes unseen between Patman and Nestan with letters",
+  "first": 1247,
+  "key": [
+   1247,
+   1277,
+   1285,
+   1287,
+   1320
+  ],
+  "rel": [
+   {
+    "to": "patman",
+    "type": "lord",
+    "ka": "ქალბატონი",
+    "en": "mistress",
+    "st": 1288
+   }
+  ],
+  "unnamed": true
+ },
+ {
+  "id": "dulardukht",
+  "ka": "დულარდუხტი",
+  "en": "Dulardukht",
+  "land": "kajeti",
+  "role_ka": "ქაჯეთის მეფე ქალი; ნესტანს ციხეში ამწყვდევს",
+  "role_en": "Ruler of Kajeti; shuts Nestan up in the castle",
+  "first": 1229,
+  "named": 1230,
+  "key": [
+   1230,
+   1248,
+   1249,
+   1250,
+   1296
+  ],
+  "rel": [
+   {
+    "to": "rosan",
+    "type": "foster",
+    "ka": "ძმისწული, რომელსაც ზრდის",
+    "en": "nephew she brings up",
+    "st": 1230
+   },
+   {
+    "to": "rodia",
+    "type": "foster",
+    "ka": "ძმისწული, რომელსაც ზრდის",
+    "en": "brother's child she brings up",
+    "st": 1230
+   },
+   {
+    "to": "roshak",
+    "type": "servant",
+    "ka": "მონათა მეთაური",
+    "en": "commander of her slaves",
+    "st": 1232
+   },
+   {
+    "to": "nestan",
+    "type": "enemy",
+    "ka": "ტყვე",
+    "en": "her captive",
+    "st": 1249
+   }
+  ]
+ },
+ {
+  "id": "rosan",
+  "ka": "როსანი",
+  "en": "Rosan",
+  "land": "kajeti",
+  "role_ka": "დულარდუხტის პატარა ძმისწული, რომელზეც ნესტანს ნიშნავენ",
+  "role_en": "Dulardukht's young nephew, to be married to Nestan",
+  "first": 1229,
+  "named": 1230,
+  "key": [
+   1230,
+   1248,
+   1249
+  ],
+  "rel": [
+   {
+    "to": "dulardukht",
+    "type": "aunt",
+    "ka": "მამიდა",
+    "en": "aunt",
+    "st": 1230
+   },
+   {
+    "to": "rodia",
+    "type": "sibling",
+    "ka": "დედმამიშვილი",
+    "en": "sibling",
+    "st": 1230
+   },
+   {
+    "to": "nestan",
+    "type": "suitor",
+    "ka": "დანიშნული",
+    "en": "betrothed to him",
+    "st": 1248
+   }
+  ]
+ },
+ {
+  "id": "rodia",
+  "ka": "როდია",
+  "en": "Rodia",
+  "land": "kajeti",
+  "role_ka": "დულარდუხტის გარდაცვლილი ძმის მეორე შვილი",
+  "role_en": "The other child of Dulardukht's late brother",
+  "first": 1229,
+  "named": 1230,
+  "key": [
+   1229,
+   1230
+  ],
+  "rel": [
+   {
+    "to": "dulardukht",
+    "type": "aunt",
+    "ka": "მამიდა",
+    "en": "aunt",
+    "st": 1230
+   },
+   {
+    "to": "rosan",
+    "type": "sibling",
+    "ka": "ძმა",
+    "en": "brother",
+    "st": 1230
+   }
+  ]
+ },
+ {
+  "id": "roshak",
+  "ka": "როშაქი",
+  "en": "Roshak",
+  "land": "kajeti",
+  "role_ka": "დულარდუხტის მონათა მეთაური; გზაში ნესტანს იჭერს",
+  "role_en": "Commander of Dulardukht's slaves; seizes Nestan on the road",
+  "first": 1231,
+  "key": [
+   1231,
+   1232,
+   1238,
+   1241
+  ],
+  "rel": [
+   {
+    "to": "dulardukht",
+    "type": "lord",
+    "ka": "მეფე",
+    "en": "ruler",
+    "st": 1232
+   },
+   {
+    "to": "kaj_slave",
+    "type": "servant",
+    "ka": "რაზმის წევრი",
+    "en": "one of his band",
+    "st": 1233
+   },
+   {
+    "to": "nestan",
+    "type": "enemy",
+    "ka": "ტყვე",
+    "en": "his captive",
+    "st": 1238
+   }
+  ]
+ },
+ {
+  "id": "kaj_slave",
+  "ka": "როშაქის რაზმის მონა",
+  "en": "The slave from Roshak's band",
+  "land": "kajeti",
+  "role_ka": "მისი მონაყოლიდან იგებს ფატმანი, სად ჰყავთ ნესტანი",
+  "role_en": "From his story Patman learns where Nestan was taken",
+  "first": 1226,
+  "key": [
+   1226,
+   1229,
+   1233,
+   1244,
+   1246
+  ],
+  "rel": [
+   {
+    "to": "roshak",
+    "type": "lord",
+    "ka": "მეთაური",
+    "en": "commander",
+    "st": 1233
+   }
+  ],
+  "unnamed": true
+ },
+ {
+  "id": "tamar",
+  "ka": "თამარ მეფე",
+  "en": "King Tamar",
+  "land": "georgia",
+  "role_ka": "საქართველოს მეფე, რომელსაც პოეტი დასაწყისში აქებს",
+  "role_en": "Ruler of Georgia, praised by the poet in the prologue",
+  "first": 3,
+  "key": [
+   3,
+   4,
+   5
+  ],
+  "rel": [
+   {
+    "to": "rustaveli",
+    "type": "servant",
+    "ka": "მისი მაქებარი პოეტი",
+    "en": "poet who praises her",
+    "st": 5
+   }
+  ],
+  "frame": true
+ },
+ {
+  "id": "david",
+  "ka": "დავითი",
+  "en": "David",
+  "land": "georgia",
+  "role_ka": "ქართველთა მეფე, რომლისთვისაც პოეტმა ამბავი გალექსა",
+  "role_en": "King of the Georgians, for whom the poet versified the tale",
+  "first": 1659,
+  "key": [
+   1659,
+   1660
+  ],
+  "rel": [
+   {
+    "to": "rustaveli",
+    "type": "servant",
+    "ka": "პოეტი",
+    "en": "poet",
+    "st": 1659
+   }
+  ],
+  "frame": true
+ },
+ {
+  "id": "rustaveli",
+  "ka": "რუსთველი",
+  "en": "Rustaveli",
+  "land": "georgia",
+  "role_ka": "პოემის ავტორი, რომელიც თავს მესხ მელექსეს უწოდებს",
+  "role_en": "Author of the poem; calls himself a poet from Meskheti",
+  "first": 7,
+  "key": [
+   7,
+   8,
+   9,
+   1658,
+   1662
+  ],
+  "rel": [
+   {
+    "to": "tamar",
+    "type": "lord",
+    "ka": "მეფე, რომელსაც აქებს",
+    "en": "the king he praises",
+    "st": 4
+   },
+   {
+    "to": "david",
+    "type": "lord",
+    "ka": "მეფე, ვისთვისაც წერს",
+    "en": "king he writes for",
+    "st": 1659
+   }
+  ],
+  "frame": true
+ }
+]

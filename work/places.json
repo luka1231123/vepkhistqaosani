@@ -1,0 +1,682 @@
+{
+ "places": [
+  {
+   "id": "arabia",
+   "ka": "არაბეთი",
+   "en": "Arabia",
+   "first": 33,
+   "kind": "kingdom",
+   "about_ka": "როსტევანის სამეფო, რომელსაც მერე თინათინი და ავთანდილი მართავენ.",
+   "about_en": "Rostevan's kingdom, later ruled by Tinatin and Avtandil.",
+   "chapters": [
+    1,
+    2,
+    3,
+    4,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    59,
+    60,
+    63
+   ]
+  },
+  {
+   "id": "border",
+   "ka": "ავთანდილის სასაზღვრო ქალაქი",
+   "en": "Avtandil's border city",
+   "first": 154,
+   "kind": "city",
+   "about_ka": "ავთანდილის გამაგრებული ქალაქი არაბეთის საზღვართან, გარედან კლდით დაცული.",
+   "about_en": "Avtandil's fortified city on the border of Arabia, with rock around it.",
+   "chapters": [
+    4,
+    5,
+    29
+   ]
+  },
+  {
+   "id": "cave",
+   "ka": "ტარიელის ქვაბი",
+   "en": "The cave of the devis",
+   "first": 224,
+   "kind": "cave",
+   "about_ka": "კლდეში ნაკვეთი ქვაბები, რომლებიც ტარიელმა დევებს წაართვა და სადაც ასმათთან ერთად ცხოვრობს.",
+   "about_en": "Caves in the rock that Tariel took from the devis and where he lives with Asmat.",
+   "chapters": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    20,
+    28,
+    35,
+    36,
+    37,
+    38,
+    52,
+    59
+   ]
+  },
+  {
+   "id": "khataeti",
+   "ka": "ხატაეთი",
+   "en": "Khataeti",
+   "first": 204,
+   "kind": "kingdom",
+   "about_ka": "რამაზის ქვეყანა, რომელიც ინდოეთს ხარკს უხდის და მას ორჯერ უპირისპირდება.",
+   "about_en": "Ramaz's country, which owes tribute to India and turns against it twice.",
+   "chapters": [
+    13,
+    15,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "india",
+   "ka": "ინდოეთი",
+   "en": "India",
+   "first": 316,
+   "kind": "kingdom",
+   "about_ka": "შვიდი სამეფოს ქვეყანა: ექვსი ფარსადანს ჰქონდა, მეშვიდე კი სარიდანს.",
+   "about_en": "A land of seven kingdoms: six were Parsadan's and the seventh was Saridan's.",
+   "chapters": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    21,
+    22,
+    23,
+    24,
+    25,
+    61,
+    62,
+    63
+   ]
+  },
+  {
+   "id": "kajeti",
+   "ka": "ქაჯეთი",
+   "en": "Kajeti fortress",
+   "first": 335,
+   "kind": "fortress",
+   "about_ka": "ქაჯების, ანუ გრძნეული კაცების, ციხე-ქალაქი, სადაც ნესტანი ტყვედ ჰყავთ.",
+   "about_en": "The fortress city of the Kajis, men skilled in sorcery, who hold Nestan captive there.",
+   "chapters": [
+    47,
+    48,
+    49,
+    50,
+    53,
+    54,
+    55,
+    56,
+    57
+   ]
+  },
+  {
+   "id": "khvarazm",
+   "ka": "ხვარაზმი",
+   "en": "Khvarazm",
+   "first": 517,
+   "kind": "kingdom",
+   "about_ka": "ხვარაზმშას სახელმწიფო, საიდანაც ნესტანის საქმრო მოდის; იქ მოქმედება არ ხდება.",
+   "about_en": "Khvarazmsha's state, from which Nestan's bridegroom comes; no scene is set there.",
+   "chapters": [
+    22,
+    24
+   ]
+  },
+  {
+   "id": "sea",
+   "ka": "ზღვა",
+   "en": "The sea",
+   "first": 587,
+   "kind": "sea",
+   "about_ka": "უსახელო ზღვა; მის ერთ მხარეს მულღაზანზარია, მეორე მხარეს კი გულანშარო და ქაჯეთი.",
+   "about_en": "A sea the poem does not name; Mulghazanzar lies on one side, Gulansharo and Kajeti on the other.",
+   "chapters": [
+    25,
+    26,
+    27,
+    28,
+    38,
+    39,
+    40,
+    41,
+    42,
+    46,
+    52,
+    53,
+    57
+   ]
+  },
+  {
+   "id": "mulghazanzar",
+   "ka": "მულღაზანზარი",
+   "en": "Mulghazanzar",
+   "first": 606,
+   "kind": "city",
+   "about_ka": "ნურადინ-ფრიდონის ქალაქი ზღვის პირას.",
+   "about_en": "Nuradin-Pridon's city by the sea.",
+   "chapters": [
+    26,
+    27,
+    28,
+    40,
+    53,
+    57,
+    58
+   ]
+  },
+  {
+   "id": "cousins",
+   "ka": "ფრიდონის ბიძაშვილების მხარე",
+   "en": "Land of Pridon's cousins",
+   "first": 607,
+   "kind": "city",
+   "about_ka": "ზღვის გადაღმა მდებარე მხარე, რომელიც ფრიდონის ბიძაშვილებს უჭირავთ და რომლის სანადიროზეც დავობენ.",
+   "about_en": "Land across the water held by Pridon's cousins, who quarrel with him over its hunting ground.",
+   "chapters": [
+    27
+   ]
+  },
+  {
+   "id": "gulansharo",
+   "ka": "გულანშარო",
+   "en": "Gulansharo",
+   "first": 1040,
+   "named": 1074,
+   "kind": "city",
+   "about_ka": "ზღვათა სამეფოს სავაჭრო ქალაქი, რომელსაც მელიქ-სურხავი მართავს.",
+   "about_en": "The trading city of the Kingdom of the Seas, ruled by Melik Surkhavi.",
+   "chapters": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    50,
+    51,
+    52,
+    57
+   ]
+  },
+  {
+   "id": "baghdad",
+   "ka": "ბაღდადი",
+   "en": "Baghdad",
+   "first": 1040,
+   "kind": "city",
+   "about_ka": "უსამის ქარავნის ვაჭრების ქალაქი; იქ მოქმედება არ ხდება.",
+   "about_en": "The home city of Usam's merchants; no scene is set there.",
+   "chapters": [
+    41
+   ]
+  },
+  {
+   "id": "egypt",
+   "ka": "ეგვიპტე (მისრი)",
+   "en": "Egypt (Misr)",
+   "first": 977,
+   "kind": "country",
+   "about_ka": "ქვეყანა, საიდანაც გზაში შეხვედრილი ვაჭრები მოდიან; იქ მოქმედება არ ხდება.",
+   "about_en": "A country from which merchants met on the way have come; no scene is set there.",
+   "chapters": [
+    41,
+    61
+   ]
+  },
+  {
+   "id": "georgia",
+   "ka": "საქართველო",
+   "en": "Georgia",
+   "first": 9,
+   "kind": "country",
+   "about_ka": "პოეტის ქვეყანა; ჩანს მხოლოდ დასაწყისსა და დასასრულში.",
+   "about_en": "The poet's own country; it appears only in the opening and the ending.",
+   "chapters": [
+    0,
+    64
+   ]
+  }
+ ],
+ "legs": [
+  {
+   "who": "tariel",
+   "from": "cave",
+   "to": "arabia",
+   "via": [],
+   "stanzas": [
+    86,
+    100
+   ],
+   "chapter": 3,
+   "ka": "მოხეტიალე ტარიელს როსტევანი ხედავს",
+   "en": "Rostevan sees the wandering Tariel",
+   "inferred": true
+  },
+  {
+   "who": "avtandil",
+   "from": "arabia",
+   "to": "border",
+   "via": [],
+   "stanzas": [
+    152,
+    154
+   ],
+   "chapter": 4,
+   "ka": "ოცი დღის გზა თავის ქალაქამდე",
+   "en": "Twenty days to his own city"
+  },
+  {
+   "who": "avtandil",
+   "from": "border",
+   "to": "cave",
+   "via": [],
+   "stanzas": [
+    176,
+    225
+   ],
+   "chapter": 6,
+   "ka": "უცხო მოყმის ძებნა სამ წელს",
+   "en": "Three years looking for the stranger"
+  },
+  {
+   "who": "tariel",
+   "from": "india",
+   "to": "khataeti",
+   "via": [],
+   "stanzas": [
+    426,
+    465
+   ],
+   "chapter": 17,
+   "ka": "ლაშქრობა რამაზის წინააღმდეგ",
+   "en": "The campaign against Ramaz",
+   "told": true
+  },
+  {
+   "who": "tariel",
+   "from": "khataeti",
+   "to": "india",
+   "via": [],
+   "stanzas": [
+    470,
+    473
+   ],
+   "chapter": 18,
+   "ka": "ტყვე რამაზით შინ დაბრუნება",
+   "en": "Home with Ramaz as prisoner",
+   "told": true
+  },
+  {
+   "who": "nestan",
+   "from": "india",
+   "to": "sea",
+   "via": [],
+   "stanzas": [
+    586,
+    588
+   ],
+   "chapter": 25,
+   "ka": "დავარი ნესტანს ზღვაში აგზავნის",
+   "en": "Davar sends Nestan out to sea",
+   "told": true
+  },
+  {
+   "who": "tariel",
+   "from": "india",
+   "to": "mulghazanzar",
+   "via": [
+    "sea"
+   ],
+   "stanzas": [
+    592,
+    606
+   ],
+   "chapter": 25,
+   "ka": "ერთი წელი ზღვაზე, მერე ნაპირზე",
+   "en": "A year at sea, then ashore",
+   "told": true
+  },
+  {
+   "who": "tariel",
+   "from": "mulghazanzar",
+   "to": "cousins",
+   "via": [
+    "sea"
+   ],
+   "stanzas": [
+    619,
+    624
+   ],
+   "chapter": 27,
+   "ka": "ფრიდონის ბიძაშვილებთან ომი",
+   "en": "War on Pridon's cousins",
+   "told": true
+  },
+  {
+   "who": "tariel",
+   "from": "cousins",
+   "to": "mulghazanzar",
+   "via": [
+    "sea"
+   ],
+   "stanzas": [
+    625,
+    626
+   ],
+   "chapter": 27,
+   "ka": "გამარჯვებით დაბრუნება",
+   "en": "Return after the victory",
+   "told": true
+  },
+  {
+   "who": "nestan",
+   "from": "sea",
+   "to": "mulghazanzar",
+   "via": [],
+   "stanzas": [
+    631,
+    634
+   ],
+   "chapter": 28,
+   "ka": "ნავი ფრიდონის ნაპირთან",
+   "en": "The boat at Pridon's shore",
+   "told": true
+  },
+  {
+   "who": "tariel",
+   "from": "mulghazanzar",
+   "to": "cave",
+   "via": [],
+   "stanzas": [
+    654,
+    661
+   ],
+   "chapter": 28,
+   "ka": "ხეტიალი და დევების ქვაბი",
+   "en": "Wandering, then the cave of the devis",
+   "told": true
+  },
+  {
+   "who": "avtandil",
+   "from": "cave",
+   "to": "border",
+   "via": [],
+   "stanzas": [
+    674,
+    678
+   ],
+   "chapter": 29,
+   "ka": "ამბით უკან დაბრუნება",
+   "en": "Back with the news"
+  },
+  {
+   "who": "avtandil",
+   "from": "border",
+   "to": "arabia",
+   "via": [],
+   "stanzas": [
+    683,
+    689
+   ],
+   "chapter": 29,
+   "ka": "როსტევანთან და თინათინთან",
+   "en": "To Rostevan and Tinatin"
+  },
+  {
+   "who": "avtandil",
+   "from": "arabia",
+   "to": "cave",
+   "via": [],
+   "stanzas": [
+    822,
+    852
+   ],
+   "chapter": 35,
+   "ka": "მალული წასვლა ტარიელთან",
+   "en": "Secret departure to Tariel"
+  },
+  {
+   "who": "avtandil",
+   "from": "cave",
+   "to": "mulghazanzar",
+   "via": [
+    "sea"
+   ],
+   "stanzas": [
+    952,
+    999
+   ],
+   "chapter": 40,
+   "ka": "ზღვისპირით ფრიდონთან",
+   "en": "Along the shore to Pridon"
+  },
+  {
+   "who": "tariel",
+   "from": "cave",
+   "to": "sea",
+   "via": [],
+   "stanzas": [
+    952,
+    958
+   ],
+   "chapter": 38,
+   "ka": "ავთანდილის გაცილება ზღვამდე",
+   "en": "Seeing Avtandil off to the sea"
+  },
+  {
+   "who": "tariel",
+   "from": "sea",
+   "to": "cave",
+   "via": [],
+   "stanzas": [
+    959,
+    959
+   ],
+   "chapter": 38,
+   "ka": "განშორება და უკან დაბრუნება",
+   "en": "Parting and turning back",
+   "inferred": true
+  },
+  {
+   "who": "avtandil",
+   "from": "mulghazanzar",
+   "to": "gulansharo",
+   "via": [
+    "sea"
+   ],
+   "stanzas": [
+    1031,
+    1083
+   ],
+   "chapter": 41,
+   "ka": "ნესტანის ძებნა, ვაჭრებთან ერთად ზღვით",
+   "en": "Seeking Nestan, by sea with merchants"
+  },
+  {
+   "who": "nestan",
+   "from": "mulghazanzar",
+   "to": "gulansharo",
+   "via": [
+    "sea"
+   ],
+   "stanzas": [
+    1138,
+    1144
+   ],
+   "chapter": 46,
+   "ka": "ნავი ფატმანის ბაღთან",
+   "en": "The boat at Patman's garden",
+   "told": true
+  },
+  {
+   "who": "nestan",
+   "from": "gulansharo",
+   "to": "kajeti",
+   "via": [],
+   "stanzas": [
+    1210,
+    1249
+   ],
+   "chapter": 47,
+   "ka": "გაქცევა და როშაქის ტყვეობა",
+   "en": "Escape, then capture by Roshak",
+   "told": true
+  },
+  {
+   "who": "avtandil",
+   "from": "gulansharo",
+   "to": "cave",
+   "via": [
+    "sea"
+   ],
+   "stanzas": [
+    1336,
+    1364
+   ],
+   "chapter": 52,
+   "ka": "ნესტანის წერილით ტარიელთან",
+   "en": "To Tariel with Nestan's letter"
+  },
+  {
+   "who": "avtandil",
+   "from": "cave",
+   "to": "mulghazanzar",
+   "via": [],
+   "stanzas": [
+    1382,
+    1391
+   ],
+   "chapter": 53,
+   "ka": "ტარიელთან ერთად ფრიდონისკენ",
+   "en": "With Tariel to Pridon"
+  },
+  {
+   "who": "tariel",
+   "from": "cave",
+   "to": "mulghazanzar",
+   "via": [],
+   "stanzas": [
+    1382,
+    1391
+   ],
+   "chapter": 53,
+   "ka": "ავთანდილთან ერთად ფრიდონისკენ",
+   "en": "With Avtandil to Pridon"
+  },
+  {
+   "who": "three",
+   "from": "mulghazanzar",
+   "to": "kajeti",
+   "via": [
+    "sea"
+   ],
+   "stanzas": [
+    1397,
+    1400
+   ],
+   "chapter": 53,
+   "ka": "სამასი მხედრით ქაჯეთისკენ",
+   "en": "To Kajeti with three hundred horsemen"
+  },
+  {
+   "who": "three",
+   "from": "kajeti",
+   "to": "gulansharo",
+   "via": [],
+   "stanzas": [
+    1435,
+    1442
+   ],
+   "chapter": 57,
+   "ka": "ნესტანთან ერთად ზღვათა სამეფოში",
+   "en": "With Nestan to the Kingdom of the Seas"
+  },
+  {
+   "who": "three",
+   "from": "gulansharo",
+   "to": "mulghazanzar",
+   "via": [
+    "sea"
+   ],
+   "stanzas": [
+    1455,
+    1470
+   ],
+   "chapter": 57,
+   "ka": "ზღვით ფრიდონის ქალაქში",
+   "en": "By sea to Pridon's city"
+  },
+  {
+   "who": "three",
+   "from": "mulghazanzar",
+   "to": "cave",
+   "via": [],
+   "stanzas": [
+    1501,
+    1505
+   ],
+   "chapter": 59,
+   "ka": "ყველანი ერთად ქვაბში",
+   "en": "All together to the cave"
+  },
+  {
+   "who": "three",
+   "from": "cave",
+   "to": "arabia",
+   "via": [],
+   "stanzas": [
+    1510,
+    1547
+   ],
+   "chapter": 59,
+   "ka": "არაბეთში თინათინის სათხოვნელად",
+   "en": "To Arabia to ask for Tinatin"
+  },
+  {
+   "who": "three",
+   "from": "arabia",
+   "to": "india",
+   "via": [],
+   "stanzas": [
+    1585,
+    1603
+   ],
+   "chapter": 61,
+   "ka": "სამი თვის გზა ლაშქრით",
+   "en": "Three months on the road with an army"
+  },
+  {
+   "who": "avtandil",
+   "from": "india",
+   "to": "arabia",
+   "via": [],
+   "stanzas": [
+    1653,
+    1655
+   ],
+   "chapter": 63,
+   "ka": "შინ, თინათინთან",
+   "en": "Home to Tinatin"
+  }
+ ]
+}

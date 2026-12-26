@@ -1,0 +1,216 @@
+@font-face{font-family:Algeti;unicode-range:U+20-2F,U+3A-40,U+5B-60,U+7B-BF,U+10A0-10FF,U+2010-2026;src:url(fonts/algeti.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Gorda;unicode-range:U+20-2F,U+3A-40,U+5B-60,U+7B-BF,U+10A0-10FF,U+2010-2026;src:url(fonts/gorda.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Poem0;unicode-range:U+20-2F,U+3A-40,U+5B-60,U+7B-BF,U+10A0-10FF,U+2010-2026;src:url(fonts/serifm.woff2) format("woff2");size-adjust:87.5%;font-display:swap}
+@font-face{font-family:Poem1;unicode-range:U+20-2F,U+3A-40,U+5B-60,U+7B-BF,U+10A0-10FF,U+2010-2026;src:url(fonts/gorda.woff2) format("woff2");size-adjust:102%;font-display:swap}
+@font-face{font-family:Caslon;src:url(fonts/caslon.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Caslon;src:url(fonts/caslon-i.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+
+/* Colours taken from the manuscripts: the blue margin and pale gold of H-2074,
+   the red opening words of the 17th-century copies, plain rag paper, iron ink. */
+:root{
+  --lapis:#34527b;--lapis-d:#27405f;--gold:#d8cba6;--gold-d:#c29a4c;--rule:#5d432b;
+  --paper:#e7e4dd;--paper-2:#dcd8ce;--ink:#1e1918;--ink-2:#554c47;--red:#a5271e;--ochre:#7c5a21;
+  --band:url(img/band.svg);--bandv:url(img/band-v.svg);--cloud:url(img/cloud.svg);
+  --size:1;--verse:calc(1.36rem*var(--size));
+  color-scheme:light}
+.night{
+  --lapis:#16202f;--lapis-d:#101824;--gold:#8f8769;--gold-d:#7b6433;--rule:#3f3226;
+  --paper:#1b1a1b;--paper-2:#262425;--ink:#ddd5c5;--ink-2:#a59c8d;--red:#e0705f;--ochre:#c79d55;
+  --band:url(img/band-night.svg);--bandv:url(img/band-v-night.svg);--cloud:url(img/cloud-night.svg);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background-color:var(--lapis);
+  background-image:url(img/margin.svg),url(img/margin-r.svg);background-repeat:repeat-y;
+  background-position:calc(50% - 642px) 3.4rem,calc(50% + 642px) -10rem;
+  font:1.06rem/1.6 Algeti,Caslon,serif}
+.night body{background-blend-mode:multiply}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:var(--paper);padding:.5rem 1rem;z-index:9}
+[lang=en]{font-family:Caslon,serif;font-feature-settings:"liga" 0,"dlig" 0,"hlig" 0}
+i,em{font-style:italic}
+
+header{position:sticky;top:0;z-index:5;background:var(--lapis-d);color:var(--gold);border-bottom:1px solid var(--gold-d);
+  display:flex;align-items:baseline;gap:1.6rem;padding:.55rem max(1.2rem,calc(50% - 505px))}
+header a,header button{text-decoration:none;white-space:nowrap}
+header .home{font:1.45rem/1.3 Gorda,Algeti,serif;margin-right:auto}
+header nav{display:flex;gap:1.35rem;font-size:1rem}
+header nav a:hover,header nav button:hover,header nav [aria-current]{color:#fff;text-decoration:underline}
+header .menu{display:none}
+.night header nav a:hover,.night header nav [aria-current]{color:var(--ink)}
+
+#view{position:absolute;right:max(1.2rem,calc(50% - 505px));top:100%;background:var(--paper);color:var(--ink);
+  border:1px solid var(--rule);box-shadow:0 0 0 4px var(--gold-d),0 0 0 5px var(--rule);margin-top:12px;padding:1rem 1.3rem;width:20rem;max-width:calc(100vw - 2.4rem)}
+#view .row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.42rem 0}
+#view .row+.row{border-top:1px solid var(--paper-2)}
+#view button{border-bottom:1px solid var(--ochre);line-height:1.35}
+#view button[aria-pressed=true]{color:var(--red);border-color:var(--red)}
+#view .step button{width:2.2rem;height:2.2rem;border:1px solid var(--ochre);margin-left:.4rem;font-size:1.2rem}
+
+.page{width:min(1010px,100% - 24px);min-height:80vh;margin:3.2rem auto 2.4rem;background:var(--paper);outline:0;
+  padding:3.2rem 3.4rem 4rem;
+  box-shadow:0 0 0 1px var(--rule),0 0 0 5px var(--gold-d),0 0 0 6px var(--rule),0 0 0 9px var(--paper-2),0 0 0 10px var(--rule)}
+footer{text-align:center;color:var(--gold);padding:0 1rem 2.4rem}
+
+/* chapter opening */
+.band{height:31px;background:var(--band) 0 0/28px 31px round;border:0;margin:0}
+.clouds{height:15px;background:var(--cloud) 0 0/28px 15px round;margin:0}
+h1,h2,h3{font-family:Gorda,Algeti,serif;font-weight:400;line-height:1.3;margin:0;text-wrap:balance}
+.head{text-align:center;margin:0 auto 3rem;max-width:41rem}
+.head h1{font-size:2.15rem;margin:1.5rem 0 .3rem}
+.head p{margin:.1rem 0;color:var(--ink-2)}
+.head [lang=en]{font-style:italic;font-size:1.12rem}
+
+/* the stanza */
+.st{display:grid;grid-template-columns:3.1rem minmax(0,calc(var(--verse)*25.4)) minmax(11rem,1fr);column-gap:1.6rem;margin-bottom:2.7rem;position:relative}
+.num{font-family:Caslon,serif;font-size:.86rem;color:var(--ochre);line-height:calc(var(--verse)*1.62);text-align:right;text-decoration:none}
+.num button:hover{color:var(--red);text-decoration:underline}
+.num .whole{color:var(--red);padding:0 .15rem;font-size:1.1rem}
+.st.marked .num button:first-child{color:var(--red);border-bottom:2px solid var(--red)}
+:root{--poem:Poem0}[data-face="1"]{--poem:Poem1}[data-face="2"]{--poem:Algeti}
+.v{font-family:var(--poem),Algeti,serif;font-size:var(--verse);container-type:inline-size;container-name:v}
+.l{margin:0 0 .3em;line-height:1.5}
+.h{display:block;padding-left:1.6em;text-indent:-1.6em}
+.h+.h{padding-left:3.2em}
+.st .l:first-child .h:first-child .w:first-child{color:var(--red)}
+@container v (min-width:25em){.l{margin:0;line-height:1.62;text-align:justify;text-align-last:justify;letter-spacing:var(--ls,normal);font-size:calc(1em*var(--fs,1))}
+  .h,.h+.h{display:inline;padding:0;text-indent:0}
+  .rh .r{margin-left:.36em}}
+.g{border-bottom:1px dotted var(--ochre);cursor:pointer}
+.x{cursor:pointer;border-bottom:1px dotted transparent}
+.st:hover .x{border-bottom-color:color-mix(in srgb,var(--ochre) 45%,transparent)}
+.g:hover,.x:hover,.g.on,.x.on{background:color-mix(in srgb,var(--gold-d) 38%,transparent);border-bottom:1px solid var(--red)}
+.en{grid-column:2;margin:.75rem 0 0;font:calc(1.04rem*var(--size))/1.62 Caslon,serif;color:var(--ink-2);hyphens:auto}
+.en sup{font-size:.68em;line-height:0}
+.en sup button{padding:.3em .22em;color:var(--red)}
+.en .own{font-style:italic;font-size:.9em;color:var(--ochre);white-space:nowrap}
+.noen .en{display:none}
+
+/* scholia: the note stands in the margin beside its line, on a phone under it */
+.side{grid-column:3;grid-row:1/span 3;min-width:0}
+.sch{font-family:Algeti,Caslon,serif;font-size:1rem;line-height:1.52}
+.para{margin:.35rem 0 0;font-size:calc(1.02rem*var(--size));line-height:1.6;color:var(--ink-2)}
+.nopara .para{display:none}
+.sum{max-width:41rem;margin:-1.4rem auto 2.8rem}
+.sum summary{cursor:pointer;text-align:center;color:var(--red);font:1.2rem/1.5 Gorda,Algeti,serif}
+.sum [lang=en],.aen{color:var(--ink-2)}.noen .sum [lang=en],.noen .aen{display:none}
+.ana{max-width:41rem;margin:1rem auto 2.6rem}
+.ana h2{font-size:1.65rem;color:var(--red)}.ana h3{font-size:1.1rem;margin-top:1.2rem}
+.ana ul{margin:.3rem 0;padding-left:1.1rem;font-size:.95rem;overflow-wrap:anywhere}
+.ref{color:var(--red);font:.88em Caslon,serif}
+.note{border-top:1px solid var(--red);padding:.5rem 0 1rem}
+.note b{font:1.22rem/1.3 Gorda,Algeti,serif;color:var(--red);display:block}
+.note p{margin:.25rem 0}
+.note [lang=en]{font-size:.97rem;line-height:1.5;color:var(--ink-2)}
+.note cite{font-style:normal;font-size:.86rem;color:var(--ochre);display:block;margin-top:.35rem}
+.act{grid-column:2;font-size:.95rem;color:var(--ochre);display:flex;gap:1.4rem;margin-top:.5rem}
+.act button{border-bottom:1px solid}
+
+figure{margin:.4rem auto 3.2rem;text-align:center;max-width:36rem}
+figure img{display:block;margin:0 auto;max-width:100%;max-height:88vh;height:auto;width:auto;border:1px solid var(--rule)}
+.night figure img{filter:brightness(.82)}
+figcaption{margin-top:.7rem;line-height:1.45}
+figcaption [lang=en]{color:var(--ink-2);font-size:.97rem}
+figcaption small{font-size:.86rem;color:var(--ochre);display:block;margin-top:.2rem}
+
+.turn{display:flex;justify-content:space-between;gap:2rem;margin-top:1.4rem}
+.turn a{text-decoration:none;max-width:21rem}
+.turn a:last-child{text-align:right;margin-left:auto}
+.turn a:hover b{text-decoration:underline}
+.turn b{font:1.15rem/1.35 Gorda,Algeti,serif;display:block}
+.turn span{color:var(--ochre);font-size:.95rem}
+
+/* title page, after the 1712 Tbilisi printing */
+.title{position:relative;max-width:44rem;margin:0 auto 3.6rem;padding:5.2rem 5rem 4.8rem;text-align:center}
+.title i{position:absolute;display:block}
+.title .t,.title .b{left:0;right:0;height:46.5px;background:var(--band) 0 0/42px 46.5px round}
+.title .t{top:0}.title .b{bottom:0}
+.title .lt,.title .rt{top:46.5px;bottom:46.5px;width:46.5px;background:var(--bandv) 0 0/46.5px 42px round}
+.title .lt{left:0}.title .rt{right:0}
+.title h1{font-size:clamp(2.3rem,7.2vw,3.9rem);line-height:1.2;margin-bottom:.9rem}
+.title .by{font:1.45rem/1.4 Gorda,Algeti,serif;color:var(--red);margin:0 auto 1.4rem}
+.title p{margin:.3rem auto;max-width:27rem;text-wrap:balance}
+.title p[lang=en]{color:var(--ink-2);font-style:italic}
+.title .go{margin-top:2.1rem;display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:center}
+.go a{font:1.3rem/1.4 Gorda,Algeti,serif;color:var(--red)}
+
+.toc{list-style:none;margin:0;padding:0;columns:2;column-gap:3rem}
+.toc li{break-inside:avoid;display:grid;grid-template-columns:3.2rem 1fr;padding:.5rem 0}
+.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+.toc span{color:var(--ochre);font:.9rem/1.75 Caslon,serif}
+.toc em{display:block;color:var(--ink-2);font-size:.97rem;line-height:1.4}
+
+.plain{max-width:41rem;margin:0 auto}
+.plain h2{font-size:1.5rem;margin:2.2rem 0 .5rem}
+.plain p{margin:.6rem 0}
+.plain [lang=en]{color:var(--ink-2)}
+.hit{padding:.8rem 0;border-top:1px solid var(--paper-2);display:grid;grid-template-columns:3.6rem 1fr;text-decoration:none}
+.hit:hover{background:var(--paper-2)}
+.hit span:first-child{color:var(--ochre)}
+.hit em{display:block;font-style:normal;color:var(--ink-2);font-size:.97rem}
+mark{background:none;color:var(--red);border-bottom:1px solid}
+.find{display:flex;gap:.8rem;align-items:baseline;border-bottom:2px solid var(--ink);margin:0 0 .6rem}
+.find input{flex:1;min-width:0;font:1.5rem/1.6 Algeti,Caslon,serif;color:inherit;background:none;border:0;outline:0;padding:.2rem 0}
+.find:focus-within{border-color:var(--red)}
+.hint{color:var(--ink-2)}
+.abc{display:flex;flex-wrap:wrap;gap:.1rem .95rem;font:1.35rem/1.6 Gorda,Algeti,serif;margin:1rem 0}
+.abc button[aria-pressed=true]{color:var(--red);border-bottom:2px solid}
+.gl{display:grid;grid-template-columns:minmax(8rem,13rem) 1fr;gap:0 1.4rem;margin:0}
+.gl dt{font-size:1.12rem;padding:.55rem 0;border-top:1px solid var(--paper-2);overflow-wrap:anywhere}
+.gl dd{margin:0;padding:.55rem 0;border-top:1px solid var(--paper-2)}
+.gl dd [lang=en]{display:block}.gl small{color:var(--ochre)}
+
+.land h2{font-size:1.65rem;margin:2.6rem 0 .3rem;color:var(--red)}
+.who{display:grid;grid-template-columns:13rem 1fr;gap:0 1.6rem;padding:.8rem 0;border-top:1px solid var(--paper-2);scroll-margin-top:5rem}
+.who h3{font-size:1.28rem}.who h3 [lang=en]{display:block;font:italic 1rem/1.4 Caslon,serif;color:var(--ink-2)}
+.who p{margin:0 0 .25rem}.who p[lang=en],.legs [lang=en]{color:var(--ink-2)}.who small{color:var(--ochre);font-size:.95rem}
+.chart{overflow-x:auto;margin:0 0 1rem}
+.chart svg{display:block;min-width:46rem;width:100%;height:auto}
+svg text{font-family:Algeti,Caslon,serif;fill:var(--ink)}
+svg .en{font-family:Caslon,serif;font-style:italic;fill:var(--ink-2)}
+.legs{list-style:none;padding:0;margin:1rem 0 0}
+.legs li{display:grid;grid-template-columns:2.4rem 1fr;padding:.5rem 0;border-top:1px solid var(--paper-2)}
+.legs b{font-weight:400;color:var(--red)}
+.trav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;margin:1rem 0}
+.trav a{font:1.2rem/1.5 Gorda,Algeti,serif;text-decoration:none;border-bottom:2px solid transparent}
+.trav a:hover{border-color:currentColor}.trav a[aria-current]{color:var(--c);border-color:var(--c)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:2.2rem 1.6rem;align-items:end}
+.gal figure{margin:0}.gal img{max-height:24rem}
+
+@media (max-width:1060px){
+  body{background-image:none}
+  .page{padding:2.4rem 1.6rem 3rem}
+  .st{grid-template-columns:2.7rem minmax(0,calc(var(--verse)*25.4));justify-content:center;column-gap:1rem}
+  .side{grid-column:2;grid-row:auto}.para{margin-top:.6rem}
+}
+@media (max-width:820px){
+  header{flex-wrap:wrap}
+  header .menu{display:block}
+  header nav{display:none;flex-basis:100%;flex-direction:column;gap:0;padding-bottom:.4rem}
+  header.open nav{display:flex}
+  header nav a,header nav button{padding:.55rem 0;border-top:1px solid color-mix(in srgb,var(--gold) 25%,transparent);text-align:left;font-size:1.1rem}
+  #view{left:1.2rem;right:1.2rem;width:auto}
+  .toc{columns:1}
+  .title{padding:4rem 2.6rem 3.6rem}
+  .title .t,.title .b{height:31px;background-size:28px 31px}
+  .title .lt,.title .rt{top:31px;bottom:31px;width:31px;background-size:31px 28px}
+  .who{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  :root{--verse:calc(1.2rem*var(--size))}
+  .page{width:calc(100% - 20px);margin-top:1.6rem;padding:1.8rem .95rem 2.4rem}
+  .st{grid-template-columns:minmax(0,1fr);margin-bottom:2.4rem}
+  .num{text-align:left;line-height:1.5}
+  .side,.en,.act{grid-column:1}
+  .head h1{font-size:1.75rem}
+  .gl{grid-template-columns:1fr}.gl dd{border:0;padding-top:0}
+  .gl dt{padding-bottom:.1rem;color:var(--red)}
+  .hit{grid-template-columns:3rem 1fr}
+}
+@media print{
+  header,footer,.turn,.act{display:none}body{background:none}.page{box-shadow:none;width:auto;margin:0;padding:0}
+  .g,.x{border:0}.st{break-inside:avoid}
+}

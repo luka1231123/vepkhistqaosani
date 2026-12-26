@@ -1,0 +1,16 @@
+__pycache__/
+build/BRIEF_*.md
+work/*
+!work/ka_final.json
+!work/en_q.json
+!work/align_final.json
+!work/pair_fixes.json
+!work/chapters.json
+!work/people.json
+!work/places.json
+!work/pics.json
+!work/notes/
+work/notes/in_*
+!work/text/
+work/text/r0*.txt
+work/text/draft_*
