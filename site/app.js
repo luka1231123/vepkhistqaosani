@@ -46,7 +46,7 @@ function two(a, sep) { return esc(a[0]) + (a[1] ? (sep || ' ') + '<span lang="en
 var pend = {};
 function load(src) {
   return pend[src] || (pend[src] = new Promise(function (ok, no) {
-    var s = document.createElement('script'); s.src = 'data/' + src + '.js?v=4';
+    var s = document.createElement('script'); s.src = 'data/' + src + '.js?v=6';
     s.onload = ok; s.onerror = function () { delete pend[src]; no(new Error(src)); }; document.head.appendChild(s);
   }));
 }
@@ -86,13 +86,18 @@ function enHTML(s) {
 function footHTML(f) {
   return esc(f).replace(/_([^_]+)_/g, '<i>$1</i>').replace(/\{(\d+):(\d*)\}/g, function (m, w, n) { return n ? '<a href="#/' + n + '">' + n + '</a>' : w; });
 }
+function guideHTML(q) {
+  if (!q) return '';
+  return '<details class="guide"><summary>' + (L ? 'Compare Georgian prose' : 'შეადარეთ პროზას') +
+    '</summary><p lang="ka">' + esc(q.text) + '</p><small>ვეფხისტყაოსანი. შინაარსი თავების მიხედვით · PDF ' + esc(q.page) + '</small></details>';
+}
 function stanzaHTML(s) {
   var marks = store.get('marks', {}), whole = (s.g || []).some(function (g) { return !g.p; });
   return '<section class="st' + (marks[s.n] ? ' marked' : '') + '" id="s' + s.n + '" data-n="' + s.n + '">' +
     '<div class="num"><button type="button" class="n" aria-expanded="false" aria-label="' + esc(t('stanza')) + ' ' + s.n + '">' + s.n + '</button>' +
     (whole ? '<button type="button" class="whole" title="' + esc(t('whole')) + '" aria-label="' + esc(t('whole')) + '">*</button>' : '') + '</div>' +
     '<div class="v">' + s.l.map(function (_, i) { var f = s.t && s.t[i][view.face]; return '<p class="l"' + (f ? ' style="--ls:' + f[0] + 'em;--fs:' + f[1] + '"' : '') + '>' + lineHTML(s, i) + '</p>'; }).join('') + '</div>' +
-    '<div class="side"><aside class="sch" aria-live="polite"></aside>' + (s.p ? '<p class="para" lang="ka"><span class="caption">პერიფრაზი</span>' + esc(s.p) + '</p>' : '') + '</div>' + enHTML(s) + '</section>';
+    '<div class="side"><aside class="sch" aria-live="polite"></aside>' + (s.p ? '<p class="para" lang="ka"><span class="caption">პერიფრაზი</span>' + esc(s.p) + '</p>' : '') + guideHTML(s.quote) + '</div>' + enHTML(s) + '</section>';
 }
 var dictionaryURL = 'https://lev.tsu.ge/liv/vepxvistxaosani.php';
 var commentaryURL = 'https://dspace.nplg.gov.ge/handle/1234/458578';
@@ -198,6 +203,13 @@ function sourcesHTML(list) {
     return '<li><a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.t) + '</a></li>';
   }).join('') + '</ul>';
 }
+function studyHTML(c) {
+  var title = {Z:'ზაზა ხინთიბიძე, ქართველოლოგი №25 (2016), PDF', E:'ელგუჯა ხინთიბიძე, ვეფხისტყაოსნის იდეურ-მსოფლმხედველობითი სამყარო (2009), გვ.'}[c.source] ||
+    'მურმან თავდიშვილი, რუსთველოლოგიური კრიტიკა ' + c.source + ', გვ.';
+  return '<div class="study"><a class="ref" href="#/' + c.stanza + '">' + esc(t('stanza')) + ' ' + c.stanza + '</a><p>' +
+    esc(c.ka) + '</p><p lang="en" class="aen">' + esc(c.en) + '</p><small>' + esc(title + ' ' + c.pages) +
+    (c.stanza==='1660' ? ' · თეიმურაზ ბაგრატიონი, გვ. 288–289' : '') + '</small></div>';
+}
 function anHTML(a) {
   var r = a.reading;
   var pageURL = 'https://dspace.nplg.gov.ge/bitstream/1234/406140/1/Vefxistyaosani_1996.pdf#page=' + parseInt(r.pdfPage, 10);
@@ -209,6 +221,7 @@ function anHTML(a) {
   var html = '<section class="ana" id="analysis" tabindex="-1"><h2>' + esc(t('an')) + '</h2>' +
     paragraphs(original ? a.an_ka : [r.ka]) + '<div class="aen" lang="en">' +
     paragraphs(original ? (a.an_en || []) : [r.en]) + '</div>' +
+    (a.crit || []).map(studyHTML).join('') +
     '<p class="edition"><a href="https://dspace.nplg.gov.ge/handle/1234/406140" target="_blank" rel="noopener">' + esc(book + r.printPage) +
     '</a> · <a href="' + pageURL + '" target="_blank" rel="noopener">PDF ' + esc(r.pdfPage) + '</a></p>' +
     sourcesHTML(original ? a.src : r.src);

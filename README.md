@@ -4,10 +4,21 @@ A bilingual reader for Shota Rustaveli's *ვეფხისტყაოსა�
 
 ## Reading aids
 
-All 1,662 stanzas include modern Georgian prose from [paraphrases.md](paraphrases.md). The reader includes 273 headwords from [Shanidze’s dictionary](https://lev.tsu.ge/liv/vepxvistxaosani.php), linked to 507 forms. All 65 chapters have Georgian and English comparative notes with page citations. See [sources and editing](WORD_NOTES.md).
+All 1,662 stanzas include modern Georgian prose from [paraphrases.md](paraphrases.md). The reader includes 274 entries from [Shanidze’s dictionary](https://lev.tsu.ge/liv/vepxvistxaosani.php), linked to 508 forms. All 65 chapters have Georgian and English comparative notes with page citations. See [sources and editing](WORD_NOTES.md).
 
 ## What's left
 
 - Review the 1,662 AI-assisted paraphrases against the poem.
 - Review the word senses, comparative analysis, English notes and site translations with a specialist. Expand dictionary coverage beyond the selected forms.
 - The original chapter summaries cover chapters 0–42.
+
+## Using the six study PDFs
+
+Keep the PDFs locally. Page numbers below count PDF pages unless marked printed.
+
+- Murman Tavdishvili, *რუსთველოლოგიური კრიტიკა* I–III (Universali, 2023–24). Volume I discusses variant readings on pp. 3–8, II gives context on David Soslan on p. 62, III argues for his identification on pp. 296–299. The first file is named `Murman Tavdishvili.pdf`. Text extracts in Latin transliteration.
+- Zaza Khintibidze, *შაირობის რუსთველური თეორიის შეჯამება*, ქართველოლოგი 25 (2016), pp. 20–21. Compare stanzas 15 and 17.
+- Elguja Khintibidze, *ვეფხისტყაოსნის იდეურ-მსოფლმხედველობითი სამყარო* (2009). Use printed pages for symbolism and ethics. Printed 412 is PDF 414. Check OCR against the scan.
+- *ვეფხისტყაოსანი. შინაარსი თავების მიხედვით* (75 pages, author unconfirmed). Match by wording and episode, since chapter numbers differ. Use short exact excerpts in `work/text/guide_quotes.json`. These are comparisons, not complete stanza paraphrases.
+
+Add attributed bilingual interpretations to `work/text/criticism.tsv` using reader stanza numbers and source keys I, II, III, Z or E. Keep conflicting readings explicit. Only change `paraphrases.md` with approved stanza text. Rebuild from the repository root with `(cd work && uv run --with fonttools --with brotli python ../build/20_site.py) && (cd build && python3 30_extra.py)`. Check the affected stanzas in both languages and bump asset versions before publishing.

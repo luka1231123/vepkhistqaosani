@@ -371,3 +371,4 @@ svg .en{font-family:Caslon,serif;font-style:italic;fill:var(--ink-2)}
  .trav{display:grid;grid-template-columns:1fr 1fr;text-align:center}.trav a{padding:.5rem .1rem;font-size:.93rem}
 }
 .night .atlas{--route-avtandil:#ff9881;--route-tariel:#83d2a1;--route-nestan:#e8adff;--route-three:#ffba73}
+.guide{font-size:.94rem;margin-top:.6rem}.guide summary,.study small,.guide small{color:var(--ochre)}.guide summary{cursor:pointer}.guide p,.study p{margin:.4rem 0}.study{border-inline-start:2px solid var(--gold-d);padding-inline-start:1rem;margin:1.3rem 0}.nopara .guide{display:none}

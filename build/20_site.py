@@ -148,6 +148,14 @@ with open('text/readings.tsv',encoding='utf-8') as source:
 if readings.keys()!={c['k'] for c in C}: raise ValueError('Missing chapter comparison')
 print('paraphrases',len(PA),'missing',[n for n in S if n not in PA][:12],'analysis',len(AN))
 chm=J('chapters.json',[]); chm={c['k']:c for c in chm}
+quotes=J('text/guide_quotes.json')
+crit={}
+with open('text/criticism.tsv',encoding='utf-8') as source:
+    for row in csv.DictReader(source,delimiter='\t'):
+        n=int(row['stanza'])
+        if n not in S or n in crit: raise ValueError(n)
+        crit[n]=row
+if not set(map(int,quotes))<=set(S): raise ValueError('Unknown excerpt stanza')
 meta=[]
 for c in C:
     k=c['k']; out=[]
@@ -160,6 +168,8 @@ for c in C:
         else: print('no English',n)
         if n in PA: o['p']=PA[n]
         if notes.get(n): o['g']=notes[n]
+        if str(n) in quotes: o['quote']=quotes[str(n)]
+        if n in crit: AN[k].setdefault('crit',[]).append(crit[n])
         out.append(o)
     open(f'{OUT}/ch{k:02d}.js','w').write('VT.add(%d,%s,%s)'%(k,json.dumps(out,ensure_ascii=False,separators=(',',':')),json.dumps(deep(AN.get(k)),ensure_ascii=False,separators=(',',':'))))
     mm=chm.get(k,{}); meta.append(dict(k=k,ka=c['title'],en=mm.get('title_en',''),a=c['s'][0]['n'],b=c['s'][-1]['n'],at=[mm.get('at_ka',''),mm.get('at_en','')],pl=mm.get('places',[]),g=[mm.get('gist_ka',''),mm.get('gist_en','')]))
