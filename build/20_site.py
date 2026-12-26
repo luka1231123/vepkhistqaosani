@@ -80,7 +80,7 @@ def _load(f):
     f=TTFont('../site/fonts/'+f); return f.getBestCmap(),f['hmtx'],f['head'].unitsPerEm
 # Face indices are saved in vt.view. Match the size-adjust values in style.css.
 FACES=[('serifm.woff2',.875),('gorda.woff2',1.02),('algeti.woff2',1),
-       ('DM-Archium.ttf',.86),('DM-Ilia-UNI.ttf',1.40)]
+       ('DM-Archium.woff2',.86),('DM-Ilia-UNI.woff2',1.40)]
 _F=[(_load(f),k) for f,k in FACES]
 def fit1(l,r,F):
     (c,h,u),k=F; w=k*sum(h[c.get(ord(ch),c[32])][0] for ch in l)/u+(.36 if r else 0); M=24.2; n=len(l)

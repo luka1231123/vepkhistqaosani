@@ -1,5 +1,5 @@
-@font-face{font-family:Archium;src:url(fonts/DM-Archium.ttf) format("truetype");size-adjust:86%;font-display:swap}
-@font-face{font-family:Ilia;src:url(fonts/DM-Ilia-UNI.ttf) format("truetype");size-adjust:140%;font-display:swap}
+@font-face{font-family:Archium;src:url(fonts/DM-Archium.woff2) format("woff2");size-adjust:86%;font-display:swap}
+@font-face{font-family:Ilia;src:url(fonts/DM-Ilia-UNI.woff2) format("woff2");size-adjust:140%;font-display:swap}
 @font-face{font-family:Algeti;unicode-range:U+20-2F,U+3A-40,U+5B-60,U+7B-BF,U+10A0-10FF,U+2010-2026;src:url(fonts/algeti.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Gorda;unicode-range:U+20-2F,U+3A-40,U+5B-60,U+7B-BF,U+10A0-10FF,U+2010-2026;src:url(fonts/gorda.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Poem0;unicode-range:U+20-2F,U+3A-40,U+5B-60,U+7B-BF,U+10A0-10FF,U+2010-2026;src:url(fonts/serifm.woff2) format("woff2");size-adjust:87.5%;font-display:swap}
