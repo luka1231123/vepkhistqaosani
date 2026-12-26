@@ -113,9 +113,7 @@ h1,h2,h3{font-family:Gorda,Algeti,serif;font-weight:400;line-height:1.3;margin:0
   .h,.h+.h{display:inline;padding:0;text-indent:0}
   .rh .r{margin-left:.36em}}
 .g{cursor:pointer;text-decoration:underline dotted var(--ochre) 1px;text-underline-offset:.28em;text-decoration-skip-ink:auto}
-.x{cursor:pointer}
-@media (hover:hover){.st:hover .x{text-decoration:underline dotted var(--gold-d) 1px;text-underline-offset:.28em}}
-.g:hover,.x:hover,.g.on,.x.on{background:color-mix(in srgb,var(--gold-d) 38%,transparent);text-decoration-color:var(--red)}
+.g:hover,.g.on{background:color-mix(in srgb,var(--gold-d) 38%,transparent);text-decoration-color:var(--red)}
 .en{grid-column:2;margin:.75rem 0 0;font:calc(1.04rem*var(--size))/1.62 Caslon,serif;color:var(--ink-2);hyphens:auto}
 .en sup{font-size:.68em;line-height:0}
 .en sup button{min-width:1.25rem;padding:.55rem .2rem;font-size:.85rem;color:var(--red)}
@@ -133,7 +131,6 @@ h1,h2,h3{font-family:Gorda,Algeti,serif;font-weight:400;line-height:1.3;margin:0
 .n:before{content:"";display:block;width:10px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%,0 0,12% 10%,12% 84%,50% 60%,88% 84%,88% 10%,12% 10%)}
 .marked .n:before,.n[aria-expanded=true]:before{clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
 .num .n[aria-expanded=true]{color:var(--red)}
-@media (hover:none){.x{text-decoration:underline dotted var(--gold-d) 1px;text-underline-offset:.28em}}
 
 /* Explanations */
 html:has(#explanation[open]){overflow:hidden}
@@ -320,3 +317,17 @@ svg .en{font-family:Caslon,serif;font-style:italic;fill:var(--ink-2)}
   header,footer,.turn,.act{display:none}body{background:none}.page{box-shadow:none;width:auto;margin:0;padding:0;border:none}
   .g,.x{border:0}.st{break-inside:avoid}
 }
+.historical{margin-top:.7rem;font-size:.95em}
+.historical summary{color:var(--red);cursor:pointer;font:1rem/1.6 Algeti,serif}
+.gl dd p{margin:0 0 .3em}
+.gl cite{font-size:.87rem;color:var(--ochre);font-style:normal}
+.gl dd,.note{overflow-wrap:anywhere}
+
+.reading-tools{max-width:41rem;margin:-1rem auto 2rem;text-align:center}
+.reading-tools .sum{margin:0 auto .35rem;text-align:left}
+.jump-analysis,.earlier summary{cursor:pointer;color:var(--red);font:1.1rem/1.6 Gorda,Algeti,serif}
+.jump-analysis{padding:.4rem .7rem}
+.jump-analysis:hover,.earlier summary:hover{text-decoration:underline}
+#analysis{scroll-margin-top:6rem}
+.ana .edition{font:1rem/1.6 Algeti,Caslon,serif;color:var(--ochre)}
+.ana .earlier{border-top:1px solid var(--gold-d);margin-top:1.5rem;padding-top:1rem}

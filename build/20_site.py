@@ -1,5 +1,5 @@
 """Builds site/data/*.js from the checked sources in work/. Run from work/:  python3 ../build/20_site.py"""
-import json,re,os,glob,collections,html
+import json,re,os,glob,collections,csv
 W='.'; OUT='../site/data'; os.makedirs(OUT,exist_ok=True)
 J=lambda f,d=None: json.load(open(f)) if os.path.exists(f) else d
 C=J('ka_final.json'); Q=J('en_q.json'); A={int(k):v for k,v in J('align_final.json').items()}
@@ -58,15 +58,34 @@ for f in sorted(glob.glob('notes/out_*.jsonl')):
         p=locate(x['n'],x.get('word',''),x.get('line') or 0)
         if x.get('word') and not p: st['word not found']+=1; print('?',x['id'],x['n'],x['word'])
         notes[x['n']].append(dict(p=list(p) if p else None,w=x.get('word',''),ka=ka,en=en,pg=x['pg'])); st['kept']+=1
-for n in notes: notes[n].sort(key=lambda g:(g['p'] or [9,0,0]))
-print('notes',dict(st),'stanzas',len(notes))
-# the same word form explained elsewhere
-form={}
-for n in sorted(notes):
-    for i,g in enumerate(notes[n]):
-        if g['p'] and g['p'][1]==g['p'][2] and len(g['ka'])<170:
-            w=geo(S[n]['l'][g['p'][0]].split()[g['p'][1]])
-            if len(w)>3: form.setdefault(w,(n,i))
+# Bagrationi comments on individual passages. Never transfer those comments
+# between stanzas. Only explicitly listed dictionary forms can travel.
+forms={}
+with open('text/shanidze.tsv',encoding='utf-8') as source:
+    for row in csv.DictReader(source,delimiter='\t'):
+        for word in row['forms'].split():
+            if word in forms: raise ValueError('Duplicate Shanidze form: '+word)
+            forms[word]=[row['headword'],row['sense']]
+hits=collections.Counter()
+for n,stanza in S.items():
+    singles={tuple(g['p']):g for g in notes.get(n,[]) if g['p'] and g['p'][1]==g['p'][2]}
+    for li,line in enumerate(stanza['l']):
+        tokens=[w.strip('„“,.;:!?–-()') for w in line.split()]
+        for i,w in enumerate(tokens):
+            if w not in forms: continue
+            pos=(li,i,i)
+            g=singles.get(pos)
+            if g is None:
+                g=dict(p=list(pos),w=w)
+                notes[n].append(g)
+            g['d']=forms[w]
+            if tokens[i:i+2]==['მართ','ოდენ']:
+                g['d']=['მართ','მართ ოდენ — მხოლოდ']
+            hits[w]+=1
+if forms.keys()-hits.keys(): raise ValueError('Unmatched forms: '+str(forms.keys()-hits.keys()))
+for gs in notes.values():
+    gs.sort(key=lambda g:(not g.get('d'),g['p'] or [9,0,0]))
+print('Bagrationi',dict(st),'Shanidze',len(hits),'forms,',sum(hits.values()),'occurrences')
 # ---------- rhyme --------------------------------------------------------------
 def rhyme(ls):
     w=[geo(l) for l in ls]; i=0
@@ -105,6 +124,23 @@ for f in glob.glob('text/p_*.txt'):
     for l in open(f):
         if '|' in l: a,b=l.strip().split('|',1); PA[int(a)]=b.strip()
 AN={x['k']:x for f in glob.glob('text/an_*.json') for x in J(f,[])}
+# Printed pages 11 and 15 each follow a pair of unnumbered illustrations.
+def scan(page):
+    return page + 2*(page>=11) + 2*(page>=15)
+studies=J('text/studies.json')
+readings={}
+with open('text/readings.tsv',encoding='utf-8') as source:
+    for row in csv.DictReader(source,delimiter='\t'):
+        k=int(row['chapter'])
+        pages=[int(n) for n in row['page'].split('–')]
+        if k in readings or not 4<=pages[0]<=pages[-1]<=21:
+            raise ValueError('Invalid chapter or page '+str(k))
+        ids=row['studies'].split(',') if row['studies'] else []
+        readings[k]=dict(ka=row['ka'],en=row['en'],printPage=row['page'],
+                         pdfPage='–'.join(str(scan(n)) for n in pages),
+                         src=[studies[key] for key in ids])
+        AN.setdefault(k,{'k':k})['reading']=readings[k]
+if readings.keys()!={c['k'] for c in C}: raise ValueError('Missing chapter comparison')
 print('paraphrases',len(PA),'missing',[n for n in S if n not in PA][:12],'analysis',len(AN))
 chm=J('chapters.json',[]); chm={c['k']:c for c in chm}
 meta=[]
@@ -119,23 +155,25 @@ for c in C:
         else: print('no English',n)
         if n in PA: o['p']=PA[n]
         if notes.get(n): o['g']=notes[n]
-        cov={(g['p'][0],i) for g in notes.get(n,[]) if g['p'] for i in range(g['p'][1],g['p'][2]+1)}
-        x=[]
-        for li,l in enumerate(s['l']):
-            for wi,w in enumerate(l.split()):
-                r=form.get(geo(w))
-                if r and (li,wi) not in cov and r[0]!=n: x.append([li,wi,r[0],r[1]])
-        if x: o['x']=x
         out.append(o)
     open(f'{OUT}/ch{k:02d}.js','w').write('VT.add(%d,%s,%s)'%(k,json.dumps(out,ensure_ascii=False,separators=(',',':')),json.dumps(deep(AN.get(k)),ensure_ascii=False,separators=(',',':'))))
     mm=chm.get(k,{}); meta.append(dict(k=k,ka=c['title'],en=mm.get('title_en',''),a=c['s'][0]['n'],b=c['s'][-1]['n'],at=[mm.get('at_ka',''),mm.get('at_en','')],pl=mm.get('places',[]),g=[mm.get('gist_ka',''),mm.get('gist_en','')]))
-# words referred to from other stanzas travel with the page as a small table
-ref={f'{n}.{i}':[notes[n][i]['ka'],notes[n][i]['en'],notes[n][i]['pg'],notes[n][i]['w']] for (n,i) in form.values()}
-gl=sorted(([S[n]['l'][g['p'][0]].split()[g['p'][1]].strip('„“,.;:!?–-()'),n,i] for n in notes for i,g in enumerate(notes[n]) if g['p'] and g['p'][1]==g['p'][2]),key=lambda x:(geo(x[0]),x[1]))
-glx=[[w,n,notes[n][i]['ka'],notes[n][i]['en'],notes[n][i]['pg']] for w,n,i in gl]
+# Reuse the same record shape for the glossary and the word dialogue.
+# Keep all local commentary but list each standalone dictionary form once.
+glx=[]
+displayed=set()
+for n in sorted(notes):
+    for g in notes[n]:
+        if not g['p'] or g['p'][1]!=g['p'][2]: continue
+        li,i,_=g['p']
+        w=S[n]['l'][li].split()[i].strip('„“,.;:!?–-()')
+        key=(w,tuple(g.get('d',[])))
+        if not g.get('ka') and key in displayed: continue
+        displayed.add(key)
+        glx.append(dict(g,w=w,n=n,p=None))
+glx.sort(key=lambda g:(geo(g['w']),g['n']))
 pics=[p for p in J('pics.json',[]) if p.get('n') and p.get('confidence')!='low']
 D=dict(chapters=meta,pics=pics,people=J('people.json',[]),places=J('places.json',{'places':[],'legs':[]}))
 open(f'{OUT}/meta.js','w').write('Object.assign(VT,'+json.dumps(deep(D),ensure_ascii=False,separators=(',',':'))+')')
-open(f'{OUT}/words.js','w').write('VT.ref='+json.dumps(ref,ensure_ascii=False,separators=(',',':'))+';')
 open(f'{OUT}/gloss.js','w').write('VT.gloss='+json.dumps(glx,ensure_ascii=False,separators=(',',':'))+';')
-print('chapters',len(meta),'stanzas',len(S),'glossary',len(glx),'cross refs',len(ref),'pics',len(pics),'size KB',sum(os.path.getsize(f) for f in glob.glob(OUT+'/*'))//1024)
+print('chapters',len(meta),'stanzas',len(S),'glossary',len(glx),'pics',len(pics),'size KB',sum(os.path.getsize(f) for f in glob.glob(OUT+'/*'))//1024)

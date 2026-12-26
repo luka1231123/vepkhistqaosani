@@ -15,13 +15,13 @@ var T = {
   skip: ['ტექსტზე გადასვლა', 'Skip to the text'], menu: ['მენიუ', 'Menu'], contents: ['სარჩევი', 'Contents'],
   words: ['ლექსიკონი', 'Glossary'], people: ['პირნი', 'People'], roads: ['გზები', 'Journeys'], pictures: ['სურათები', 'Pictures'],
   marks: ['სანიშნეები', 'Bookmarks'], search: ['ძებნა', 'Search'], view: ['ხედი', 'View'], about: ['გამოცემის შესახებ', 'About this edition'],
-  para: ['თანამედროვე პერიფრაზი', 'Modern Georgian paraphrase'], sum: ['თავის შინაარსი', 'Summary of the chapter'], an: ['ანალიზი', 'Analysis'], srcs: ['გამოყენებული ლიტერატურა', 'Works used'], face: ['პოემის შრიფტი', 'Typeface of the poem'],
+  para: ['პერიფრაზი (AI)', 'Georgian paraphrase (AI)'], sum: ['თავის შინაარსი', 'Summary of the chapter'], an: ['ანალიზი', 'Analysis'], srcs: ['გამოყენებული ლიტერატურა', 'Works used'], face: ['პოემის შრიფტი', 'Typeface of the poem'],
   size: ['ასოს ზომა', 'Text size'], showen: ['ინგლისური თარგმანი', 'English translation'], allnotes: ['ყველა განმარტება ღიად', 'Show every note'],
   rh: ['რითმა ცალკე სვეტად', 'Rhyme in its own column'], night: ['ღამის ფერები', 'Night colours'], ui: ['მენიუს ენა', 'Menu language'],
   begin: ['კითხვის დაწყება', 'Begin reading'],
   resume: ['გაგრძელება, სტროფი ', 'Continue at stanza '], mark: ['ჩანიშვნა', 'Bookmark'], unmark: ['სანიშნის მოხსნა', 'Remove bookmark'],
   link: ['ბმულის კოპირება', 'Copy link'], copied: ['დაკოპირდა', 'Copied'], prev: ['წინა თავი', 'Previous chapter'], next: ['შემდეგი თავი', 'Next chapter'],
-  stanza: ['სტროფი', 'Stanza'], src: ['თეიმურაზ ბაგრატიონი, გვ. ', 'Teimuraz Bagrationi, p. '], seen: ['განმარტება სტროფიდან ', 'Note from stanza '],
+  stanza: ['სტროფი', 'Stanza'], src: ['თეიმურაზ ბაგრატიონი, გვ. ', 'Teimuraz Bagrationi, p. '], shanidze: ['აკაკი შანიძის მიხედვით', 'After Akaki Shanidze'],
   wn: ['უორდროპის შენიშვნა ', 'Wardrop’s note '], whole: ['შენიშვნა მთელ სტროფზე', 'Note on the whole stanza'],
   find: ['სიტყვა, ფრაზა ან სტროფის ნომერი', 'Word, phrase or stanza number'],
   findhint: ['ეძებეთ ქართულად ან ინგლისურად.', 'Search in Georgian or English.'], loading: ['იტვირთება', 'Loading'],
@@ -36,7 +36,7 @@ if (view.face === undefined) view.face = 3;
 if (view.size === undefined) view.size = 1;
 if (view.en === undefined) view.en = true;
 if (view.rh === undefined) view.rh = true;
-if (view.para === undefined) view.para = true;
+if (view.para === undefined) view.para = false;
 var L = view.ui === 'en' ? 1 : 0;
 function t(k) { return T[k][L]; }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -46,7 +46,7 @@ function two(a, sep) { return esc(a[0]) + (a[1] ? (sep || ' ') + '<span lang="en
 var pend = {};
 function load(src) {
   return pend[src] || (pend[src] = new Promise(function (ok, no) {
-    var s = document.createElement('script'); s.src = 'data/' + src + '.js?v=2';
+    var s = document.createElement('script'); s.src = 'data/' + src + '.js?v=3';
     s.onload = ok; s.onerror = function () { delete pend[src]; no(new Error(src)); }; document.head.appendChild(s);
   }));
 }
@@ -71,7 +71,6 @@ function lineHTML(s, li) {
     var ids = [], cls = 'w', at = '';
     (s.g || []).forEach(function (g, i) { if (g.p && g.p[0] === li && wi >= g.p[1] && wi <= g.p[2]) ids.push(i); });
     if (ids.length) { cls += ' g'; at = ' data-g="' + ids.join() + '"'; }
-    else (s.x || []).forEach(function (x) { if (x[0] === li && x[1] === wi) { cls += ' x'; at = ' data-x="' + x[2] + '.' + x[3] + '"'; } });
     if (at) at += ' role="button" tabindex="0" aria-haspopup="dialog"';
     var txt = esc(w);
     if (s.r && wi === last) { var p = splitRhyme(w, s.r); if (p[1]) txt = esc(p[0]) + '<span class="r">' + esc(p[1]) + '</span>'; }
@@ -93,12 +92,23 @@ function stanzaHTML(s) {
     '<div class="num"><button type="button" class="n" aria-expanded="false" aria-label="' + esc(t('stanza')) + ' ' + s.n + '">' + s.n + '</button>' +
     (whole ? '<button type="button" class="whole" title="' + esc(t('whole')) + '" aria-label="' + esc(t('whole')) + '">*</button>' : '') + '</div>' +
     '<div class="v">' + s.l.map(function (_, i) { var f = s.t && s.t[i][view.face]; return '<p class="l"' + (f ? ' style="--ls:' + f[0] + 'em;--fs:' + f[1] + '"' : '') + '>' + lineHTML(s, i) + '</p>'; }).join('') + '</div>' +
-    '<div class="side"><aside class="sch" aria-live="polite"></aside>' + (s.p ? '<p class="para" lang="ka"><span class="caption">პერიფრაზი</span>' + esc(s.p) + '</p>' : '') + '</div>' + enHTML(s) + '</section>';
+    '<div class="side"><aside class="sch" aria-live="polite"></aside>' + (s.p ? '<p class="para" lang="ka"><span class="caption">პერიფრაზი · AI</span>' + esc(s.p) + '</p>' : '') + '</div>' + enHTML(s) + '</section>';
 }
-function noteHTML(w, ka, en, cite) {
-  return '<div class="note"><b>' + esc(w) + '</b>' + (ka ? '<p>' + esc(ka) + '</p>' : '') + (en ? '<p lang="en">' + esc(en) + '</p>' : '') + '<cite>' + cite + '</cite></div>';
+var dictionaryURL = 'https://lev.tsu.ge/liv/vepxvistxaosani.php';
+var commentaryURL = 'https://dspace.nplg.gov.ge/handle/1234/458578';
+function definitionHTML(g) {
+  var gloss = g.d ? '<p lang="ka">' + esc(g.d[1]) + '</p><cite><a href="' + dictionaryURL +
+    '" target="_blank" rel="noopener">' + esc(t('shanidze')) + ' · „' + esc(g.d[0]) + '“</a></cite>' : '';
+  if (!g.ka) return gloss;
+  var author = esc(t('src')) + g.pg;
+  var original = '<p lang="ka">' + esc(g.ka) + '</p>' + (g.en ? '<p lang="en">' + esc(g.en) + '</p>' : '') +
+    '<cite><a href="' + commentaryURL + '" target="_blank" rel="noopener">' + author + '</a></cite>';
+  return gloss ? gloss + '<details class="historical"><summary>' + author + '</summary>' + original + '</details>' : original;
 }
-function gNote(s, i) { var g = s.g[i]; return noteHTML(g.w || t('whole'), g.ka, g.en, esc(t('src')) + g.pg); }
+function gNote(s, i) {
+  var g = s.g[i];
+  return '<div class="note"><b>' + esc(g.w || t('whole')) + '</b>' + definitionHTML(g) + '</div>';
+}
 var cur = [];                         // stanzas of the open chapter
 function data(el) { var n = +el.closest('.st').dataset.n; return cur.filter(function (s) { return s.n === n; })[0]; }
 var explanation = $('#explanation'), selected;
@@ -122,20 +132,8 @@ function placeNote(el, title, html) {
   box.scrollTop = 0;
 }
 function openWord(el) {
-  var s = data(el);
-  if (el.dataset.g) {
-    var ids = el.dataset.g.split(',').map(Number);
-    placeNote(el, s.g[ids[0]].w || el.textContent, ids.map(function (i) { return gNote(s, i); }).join(''));
-  } else {
-    var k = el.dataset.x;
-    placeNote(el, el.textContent, esc(t('loading')));
-    load('words').then(function () {
-      if (selected !== el || !explanation.open) return;
-      var r = VT.ref[k], n = k.split('.')[0];
-      $('#note-heading').textContent = r[3];
-      $('.definition', explanation).innerHTML = noteHTML(r[3], r[0], r[1], esc(t('seen')) + '<a href="#/' + n + '">' + n + '</a>. ' + esc(t('src')) + r[2]);
-    }, function () { if (selected === el) $('.definition', explanation).textContent = t('fail'); });
-  }
+  var s = data(el), ids = el.dataset.g.split(',').map(Number);
+  placeNote(el, s.g[ids[0]].w || el.textContent, ids.map(function (i) { return gNote(s, i); }).join(''));
 }
 function showAll() {
   $$('.st').forEach(function (st) {
@@ -144,9 +142,9 @@ function showAll() {
   });
 }
 main.addEventListener('click', function (e) {
-  var el = e.target.closest('[data-g],[data-x],[data-f],.n,.whole,[data-act]'); if (!el) return;
+  var el = e.target.closest('[data-g],[data-f],.n,.whole,[data-act]'); if (!el) return;
   var st = el.closest('.st');
-  if (el.dataset.g || el.dataset.x) openWord(el);
+  if (el.dataset.g) openWord(el);
   else if (el.dataset.f) {
     var s = data(el), i = +el.dataset.f;
     placeNote(el, t('wn') + i, '<div class="note"><p lang="en">' + footHTML(s.f[i - 1]) + '</p></div>');
@@ -173,7 +171,7 @@ main.addEventListener('click', function (e) {
   }
 });
 main.addEventListener('keydown', function (e) {
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-g],[data-x]')) { e.preventDefault(); openWord(e.target); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-g]')) { e.preventDefault(); openWord(e.target); }
 });
 
 /* ---------- pages ---------- */
@@ -194,18 +192,34 @@ function figHTML(p, link, cover) {
     esc(L ? p.artist_en : p.artist_ka) + '. <a href="' + esc(p.source) + '">' + esc(t('source')) + '</a></small></figcaption></figure>';
 }
 function refs(x) { return esc(x).replace(/\[(\d+)(?:([–-])(\d+))?\]/g, function (m, a, d, b) { return '<a class="ref" href="#/' + a + '">' + a + (b ? '–' + b : '') + '</a>'; }); }
-function sumHTML(a) { return a && a.sum_ka ? '<details class="sum"><summary>' + esc(t('sum')) + '</summary><p>' + refs(a.sum_ka) + '</p><p lang="en">' + refs(a.sum_en) + '</p></details>' : ''; }
+function sumHTML(a) { return a && a.sum_ka ? '<details class="sum"><summary>' + esc(t('sum')) + ' (AI)</summary><p>' + refs(a.sum_ka) + '</p><p lang="en">' + refs(a.sum_en) + '</p></details>' : ''; }
+function sourcesHTML(list) {
+  if (!list || !list.length) return '';
+  return '<h3>' + esc(t('srcs')) + '</h3><ul>' + list.map(function (x) {
+    return '<li><a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.t) + '</a></li>';
+  }).join('') + '</ul>';
+}
 function anHTML(a) {
-  if (!a || !a.an_ka || !a.an_ka.length) return '';
-  var P = function (l) { return function (x) { return '<p' + l + '>' + refs(x) + '</p>'; }; };
-  return '<section class="ana"><h2>' + esc(T.an[0]) + '</h2>' + a.an_ka.map(P('')).join('') + '<div class="aen">' + (a.an_en || []).map(P(' lang="en"')).join('') + '</div>' +
-    (a.src && a.src.length ? '<h3>' + esc(t('srcs')) + '</h3><ul>' + a.src.map(function (x) { return '<li><a href="' + esc(x.u) + '">' + esc(x.t) + '</a></li>'; }).join('') + '</ul>' : '') + '</section>';
+  var r = a.reading;
+  var pageURL = 'https://dspace.nplg.gov.ge/bitstream/1234/406140/1/Vefxistyaosani_1996.pdf#page=' + parseInt(r.pdfPage, 10);
+  var book = L ? 'Lado Asatiani and Nika Agiashvili, prose retelling (1996), p. ' : 'ლადო ასათიანი და ნიკა აგიაშვილი, მოკლე შინაარსი (1996), გვ. ';
+  var html = '<section class="ana" id="analysis" tabindex="-1"><h2>' + esc(t('an')) + '</h2>' +
+    '<p>' + refs(r.ka) + '</p><p class="aen" lang="en">' + refs(r.en) + '</p>' +
+    '<p class="edition"><a href="https://dspace.nplg.gov.ge/handle/1234/406140" target="_blank" rel="noopener">' + esc(book + r.printPage) +
+    '</a> · <a href="' + pageURL + '" target="_blank" rel="noopener">PDF ' + esc(r.pdfPage) + '</a></p>' + sourcesHTML(r.src);
+  if (a.an_ka) {
+    var P = function (l) { return function (x) { return '<p' + l + '>' + refs(x) + '</p>'; }; };
+    html += '<details class="earlier"><summary>' + (L ? 'Earlier analysis (Claude)' : 'წინა ანალიზი (Claude)') + '</summary>' +
+      a.an_ka.map(P('')).join('') + '<div class="aen">' + (a.an_en || []).map(P(' lang="en"')).join('') +
+      '</div>' + sourcesHTML(a.src) + '</details>';
+  }
+  return html + '</section>';
 }
 var pages = {};
 pages.title = function () {
   var at = store.get('at', 0), pic = VT.cover;
   setPage('<div class="front"><div class="title"><h1>ვეფხისტყაოსანი</h1><p class="by">შოთა რუსთაველი</p>' +
-    '<p>ქართული ტექსტი თეიმურაზ ბაგრატიონის განმარტებებითა და ინგლისური თარგმანით</p><p lang="en">The Knight in the Panther’s Skin, in Georgian and English, with the notes of Teimuraz Bagrationi</p>' +
+    '<p>ქართული ტექსტი აკაკი შანიძის ლექსიკონით, თეიმურაზ ბაგრატიონის განმარტებებითა და ინგლისური თარგმანით</p><p lang="en">The Knight in the Panther’s Skin, in Georgian and English, with definitions from Akaki Shanidze and commentary by Teimuraz Bagrationi</p>' +
     '<div class="go"><a href="#/1">' + esc(t('begin')) + '</a>' + (at > 1 ? '<a href="#/' + at + '">' + esc(t('resume')) + at + '</a>' : '') + '</div></div>' +
     (pic ? figHTML(pic, true, true) : '') + '</div><div class="head"><div class="band"></div><h2>' + esc(t('contents')) + '</h2></div>' + tocHTML());
 };
@@ -218,10 +232,12 @@ pages.read = function (n) {
       cur = st;
       var P = VT.chapters[c.k - 1], N = VT.chapters[c.k + 1], pic = {};
       VT.pics.forEach(function (p) { (pic[p.n] = pic[p.n] || []).push(p); });
-      setPage(headHTML(c.ka, c.en, c.at[0] ? '<p>' + esc(c.at[0]) + '</p>' : '') + sumHTML(VT.an[c.k]) +
+      setPage(headHTML(c.ka, c.en, c.at[0] ? '<p>' + esc(c.at[0]) + '</p>' : '') + '<div class="reading-tools">' + sumHTML(VT.an[c.k]) +
+        '<button type="button" class="jump-analysis">' + esc(t('an')) + ' ↓</button></div>' +
         st.map(function (s) { return stanzaHTML(s) + (pic[s.n] || []).map(function (p) { return figHTML(p); }).join(''); }).join('') +
         anHTML(VT.an[c.k]) + '<div class="clouds"></div><div class="turn">' + (P ? '<a href="#/' + P.a + '"><span>' + esc(t('prev')) + '</span><b>' + esc(P.ka) + '</b></a>' : '') +
         (N ? '<a href="#/' + N.a + '"><span>' + esc(t('next')) + '</span><b>' + esc(N.ka) + '</b></a>' : '') + '</div>', c.ka);
+      $('.jump-analysis').addEventListener('click', function () { $('#analysis').focus(); $('#analysis').scrollIntoView(); });
       if (view.all) showAll();
     }
     if (n === c.a) window.scrollTo(0, 0); else $('#s' + n).scrollIntoView();
@@ -274,11 +290,11 @@ pages.marks = function () {
 };
 pages.words = function (letter) {
   return load('gloss').then(function () {
-    var by = {}; VT.gloss.forEach(function (g) { var c = g[0][0]; (by[c] = by[c] || []).push(g); });
+    var by = {}; VT.gloss.forEach(function (g) { var c = g.w[0]; (by[c] = by[c] || []).push(g); });
     var abc = Object.keys(by).sort(); letter = letter ? decodeURIComponent(letter) : abc[0];
-    var pre = L ? 'Teimuraz Bagrationi explained these words of the poem in the first half of the 19th century. The number leads to the stanza.' : 'პოემის ეს სიტყვები თეიმურაზ ბაგრატიონმა განმარტა XIX საუკუნის პირველ ნახევარში. ნომერი სტროფზე გადაგიყვანთ.';
+    var pre = L ? 'Short meanings follow Akaki Shanidze. Historical notes are credited to Teimuraz Bagrationi. Select a stanza number to read the line.' : 'მოკლე განმარტებები ეყრდნობა აკაკი შანიძის ლექსიკონს. ისტორიული კომენტარები ეკუთვნის თეიმურაზ ბაგრატიონს. ნომერზე დაჭერით სტროფს წაიკითხავთ.';
     setPage(headHTML('ლექსიკონი', 'Glossary') + '<div class="plain"><p>' + esc(pre) + '</p><div class="abc">' + abc.map(function (c) { return '<button type="button" aria-pressed="' + (c === letter) + '">' + c + '</button>'; }).join('') + '</div><dl class="gl">' +
-      (by[letter] || []).map(function (g) { return '<dt>' + esc(g[0]) + ' <small><a href="#/' + g[1] + '">' + g[1] + '</a></small></dt><dd>' + esc(g[2]) + '<span lang="en">' + esc(g[3]) + '</span></dd>'; }).join('') + '</dl></div>', t('words'));
+      (by[letter] || []).map(function (g) { return '<dt>' + esc(g.w) + ' <small><a href="#/' + g.n + '">' + g.n + '</a></small></dt><dd>' + definitionHTML(g) + '</dd>'; }).join('') + '</dl></div>', t('words'));
     $('.abc').addEventListener('click', function (e) { if (e.target.matches('button')) location.hash = '#/words/' + encodeURIComponent(e.target.textContent); });
   });
 };
