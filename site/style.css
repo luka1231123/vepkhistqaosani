@@ -331,3 +331,43 @@ svg .en{font-family:Caslon,serif;font-style:italic;fill:var(--ink-2)}
 #analysis{scroll-margin-top:6rem}
 .ana .edition{font:1rem/1.6 Algeti,Caslon,serif;color:var(--ochre)}
 .ana .earlier{border-top:1px solid var(--gold-d);margin-top:1.5rem;padding-top:1rem}
+
+/* People and journeys */
+.kin,.atlas{border-block:3px double var(--gold-d);padding:1rem 0}
+.kinbar,.steps,.trav{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap}
+.kinbar{justify-content:space-between;color:var(--ink-2);font-size:.95rem;margin-bottom:1rem}
+.kin select,.steps button,.trav a{background:var(--paper);border:1px solid var(--gold-d);color:var(--ink);font:1rem/1.4 Algeti,Caslon,serif;padding:.45rem .7rem;border-radius:6px;cursor:pointer}
+.kin svg{display:block;width:100%;text-anchor:middle}
+.kind0{--line:var(--ink-2)}.kind1{--line:var(--red)}.kind2{--line:var(--ochre)}
+.tie path{stroke:var(--line);stroke-width:1.6}
+.kind1 path{stroke-width:6}.kind1 .inset{stroke:var(--paper);stroke-width:3}
+.kind2 path{stroke-width:3;stroke-dasharray:9 4}
+.tie text{font-size:18px;fill:var(--line);stroke:var(--paper);stroke-width:12px;stroke-linejoin:round;paint-order:stroke}
+.node rect{fill:var(--paper);stroke:var(--gold-d);stroke-width:1.5}
+.node text:not(.en){font-family:Gorda,Algeti,serif}
+.hero rect,.steps button[aria-pressed=true],.trav a[aria-current]{fill:var(--lapis);background:var(--lapis);color:#fff5dc}
+.hero text:not(.en){fill:#fff5dc}.hero .en,.hero path{fill:var(--gold)}
+.chosen rect,.node:focus rect{stroke:var(--red);stroke-width:4}
+.dim{opacity:.22}
+.compact{display:none}
+.trav a{border-color:transparent;border-bottom:3px solid var(--c)}
+.trav a[aria-current]{border-color:var(--c)}
+.steps button{min-width:2.5rem;border-radius:2rem}
+.steps button:hover,.trav a:hover{border-color:var(--ink)}
+.atlas output{display:block;text-align:center;font-size:1rem;margin:.65rem auto}
+.atlas .chart{padding:0;border:0;margin:0}
+.atlas .dim{opacity:.09;pointer-events:none}
+.atlas circle{stroke-width:2.5}
+.atlas a:hover circle,.atlas a:focus circle{fill:var(--gold)}
+.legs b{border:1px solid var(--gold-d);border-radius:50%;width:1.8rem;height:1.8rem;text-align:center;line-height:1.8rem}
+@media(max-width:850px){
+ .kin svg{display:none}.compact{display:block}
+ .pair:not([hidden]){display:grid;grid-template-columns:1fr .94fr 1fr;align-items:center;text-align:center;gap:.25rem;border-top:1px solid var(--paper-2);padding:.8rem 0;font-size:clamp(.88rem,3vw,1.12rem);overflow-wrap:anywhere}
+ .pair span{color:var(--line);font-size:.88em}
+ .pair span:after{content:'';display:block;border-top:1px solid;margin:.25rem 0}
+ .kind1 span:after{border-top:3px double}.kind2 span:after{border-top:2px dashed}
+ .pair a{color:var(--ink);text-decoration-color:var(--gold-d)}
+ .kinbar{justify-content:center;text-align:center}.kin select{max-width:100%}
+ .trav{display:grid;grid-template-columns:1fr 1fr;text-align:center}.trav a{padding:.5rem .1rem;font-size:.93rem}
+}
+.night .atlas{--route-avtandil:#ff9881;--route-tariel:#83d2a1;--route-nestan:#e8adff;--route-three:#ffba73}

@@ -300,8 +300,8 @@ pages.words = function (letter) {
 pages.pictures = function () {
   setPage(headHTML('სურათები', 'Pictures') + '<div class="gal">' + VT.pics.slice().sort(function (a, b) { return a.n - b.n; }).map(function (p) { return figHTML(p, true); }).join('') + '</div>', t('pictures'));
 };
-pages.people = function (id) { setPage(headHTML('მოქმედი პირნი', 'The people of the poem') + VT.peopleHTML(L, esc, t), t('people')); if (id && $('#p-' + id)) $('#p-' + id).scrollIntoView(); };
-pages.roads = function (who) { setPage(headHTML('გზები', 'Journeys') + VT.roadsHTML(who || 'avtandil', L, esc, t), t('roads')); };
+pages.people = function (id) { setPage(headHTML('მოქმედი პირნი', 'The people of the poem') + VT.peopleHTML(L, esc, t), t('people')); VT.bindPeople(); if (id && $('#p-' + id)) $('#p-' + id).scrollIntoView(); };
+pages.roads = function (who) { setPage(headHTML('გზები', 'Journeys') + VT.roadsHTML(who || 'avtandil', L, esc, t), t('roads')); VT.bindRoads(); };
 pages.about = function () { setPage(headHTML('გამოცემის შესახებ', 'About this edition') + '<div class="plain">' + VT.aboutHTML + '</div>', t('about')); };
 
 function fail() { main.innerHTML = '<div class="plain"><p>' + esc(t('fail')) + '</p></div>'; }
