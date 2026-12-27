@@ -289,7 +289,7 @@ function patternHTML(s,row,info) {
     var [pair,n,j,other]=info;
     var label=pair.map(k=>VT.motifs[k][L]).join(' · ');
     return compare(n,j,colourLine(text,pair),colourLine(other,pair),'<b>'+label+'</b> — '+
-      (L?'These images share a line twice here. How does the relationship between them change?':'ორივე ტაეპში ორი სახე ერთმანეთის გვერდითაა. როგორ იცვლება მათი კავშირი?'))+
+      (L?'Read the two lines together. How does the relationship between these images change?':'ორივე ტაეპში ორი სახე ერთმანეთის გვერდითაა. როგორ იცვლება მათი კავშირი?'))+
       '<a class="compare-link" href="#/imagery/'+pair[0]+'/'+locator(s.n,line)+'/'+locator(n,j)+'">'+
       (L?'Compare in context':'შედარება კონტექსტში')+' →</a>';
   }
@@ -315,7 +315,7 @@ function patternHTML(s,row,info) {
   var phraseLabel=sound ? (L?'words beginning with':'სიტყვა იწყება ბგერით') : (L?'occurrences of':'გამეორება');
   var location=L?['across both halves','in the first half','in the second half']:['ორივე ნახევარში','პირველ ნახევარში','მეორე ნახევარში'];
   return '<div class="sound-line" lang="ka">'+verse+'</div><p>'+at.length+' '+phraseLabel+' „'+token+'“ · '+location[side]+
-    '</p><p>'+(sound?(L?'Read the marked sounds aloud. How close together are the attacks of the consonant?':'წაიკითხეთ ხმამაღლა. რა მანძილითაა დაშორებული ერთმანეთისგან მონიშნული თანხმოვნები?'):
+    '</p><p>'+(sound?(L?'Read the line aloud. Which words does the repeated consonant bring together?':'წაიკითხეთ ხმამაღლა. რა მანძილითაა დაშორებული ერთმანეთისგან მონიშნული თანხმოვნები?'):
     (L?'Read only the words after each return. What changes while the repeated word stays in place?':'წაიკითხეთ მხოლოდ ის სიტყვები, რომლებიც გამეორებას მოსდევს. რა იცვლება ყოველ ჯერზე?'))+'</p>';
 }
 function openTechnique(el) {

@@ -1,12 +1,14 @@
 # Reading notes and their sources
 
-Open [the local reader](site/index.html) and choose **Begin reading → Literary techniques**. The index covers the opening (1–32) and Rostevan’s court (33–73). It has 48 Georgian and English readings at 40 stanzas. The nine labels are metaphor, simile, imagery, tradition, allusion, wordplay, repetition, contrast and hyperbole. **Tradition** includes reported folklore, customs, games and court ceremonies.
+Open [Literary techniques](https://dzirkva.ge/vefx/#/techniques) to browse all 65 chapters by technique. The index covers 1,184 stanzas with 249 bilingual editorial readings, 306 selections from existing commentary and 972 automatically identified text patterns. **Tradition** includes reported folklore, customs, games and court ceremonies.
+
+[Recurring imagery](https://dzirkva.ge/vefx/#/imagery) finds 12 groups of Georgian word forms on 1,322 distinct lines. Use the chapter selector and choose two lines to [compare their contexts](https://dzirkva.ge/vefx/#/imagery/sun/3.2/52.4). A match can be literal or figurative. The count tracks lines with the selected forms, so several appearances of one image on one line count once. A line with two images belongs to both lists.
 
 The icon answers “What is happening in this line?” The book button answers “Who else discusses this stanza?” The latter opens the sources together, including readings that disagree. The same bottom panel serves both. The Georgian paraphrase and English translation remain in the reading layout. The panel scrolls independently and leaves the poem available. Close it with × or Escape, select the same control again, or choose another passage.
 
 ## Stanza material
 
-The source index covers 1,190 distinct stanzas across all 65 chapters. A stanza can have several sources. Figures below describe the repository data. Original scans and external links have not been independently reviewed for this pilot.
+The source index covers 1,190 distinct stanzas across all 65 chapters. A stanza can have several sources. Figures below describe the repository data. Original scans and external links have not been independently reviewed for this edition.
 
 | Source | Coverage and local record | Treatment |
 | --- | --- | --- |
@@ -18,7 +20,7 @@ The source index covers 1,190 distinct stanzas across all 65 chapters. A stanza 
 | Akaki Shanidze, *ვეფხის-ტყაოსნის სიმფონია* (1956) | [Language guide](SYMPHONY_GUIDE.md), [Georgian explanations](work/text/concordance_ka.tsv), [variants](work/text/shanidze_emendations.tsv) and [1951 alignment](work/text/stanza_map_1951.tsv) | 25 language examples and 200 proposed changes at 191 stanzas. Cite the line and show the 1951 reading, proposal and reader’s decision separately. |
 | *ვეფხისტყაოსანი. შინაარსი თავების მიხედვით*, 75-page digest, author unconfirmed | [28 excerpts](work/text/guide_quotes.json) | Quote only the supplied excerpt, label the PDF page and preserve the unknown authorship. |
 | Five volumes of criticism, detailed below | [23 attributed studies](work/text/criticism.tsv) | Retain the source key, page range and both languages. State whose interpretation it is. |
-| Project close readings | [Technique records and icons](site/techniques.js) | Every reading quotes the text. Expand the linked sources where present. A reading without a secondary reference is an editorial observation about the quoted words. |
+| Project close readings | [Opening notes](site/techniques.js) and [later chapters](work/text/close_reading.tsv) | Every reading quotes the text. Expand the linked sources where present. The labels distinguish editorial notes from selected sources and automatic comparisons. |
 
 ### Criticism keys
 
@@ -71,10 +73,10 @@ The two Sulava 2009 entries refer to the same book. The second points specifical
 ## Adding a reading consistently
 
 1. Locate the passage in the built reader. Record a reader stanza, a line from 1 to 4 and an exact, unique phrase from that line. Include internal punctuation. Confirm any edition mismatch before attaching a note.
-2. In [techniques.js](site/techniques.js), append an array to that stanza’s list in the order shown below. Use one row per technique per stanza so each index link has one target.
+2. For chapters 2–64 use [close_reading.tsv](work/text/close_reading.tsv). Each tab-separated row holds stanza.line, category, Georgian, English and optional source references. A row starting with stanza:lemma selects a Bagrationi note. The field `study` in position three selects the existing attributed study. The @ lines mark the chapter boundaries of the releases. For the opening and chapter 1 use the array format below in [techniques.js](site/techniques.js). Each stanza has at most one note per category.
 3. Give a short Georgian and English explanation of the effect. Name the speaker or commentator where relevant. Distinguish a documented custom from a fictional scene or a reported tradition. Present a proposed allusion as a reading and cite the person who proposed it. Use square brackets around a related reader stanza number to link it.
 4. Append any supporting references from the same stanza. The panel resolves them against the existing records. Never copy a commentary passage into a new source record. For chapter-only evidence, retain the chapter citation until an exact passage is available.
-5. Run `node build/check_techniques.js` from the repository root after edits or a rebuild. Check the index, the highlighted wording, each citation, both menu languages and the bottom panel on narrow and wide screens. Bump the technique asset version when publishing. The readings are editorial drafts pending specialist review.
+5. Run `node build/readings.js` and then `node build/check_techniques.js` from the repository root after edits or a rebuild. Check the index, the highlighted wording, each citation, both menu languages and the bottom panel on narrow and wide screens. Bump the modified asset versions when publishing. The readings are editorial drafts pending specialist review.
 
 ```js
 // [line, phrase, technique, Georgian explanation, English explanation, ...sources]
@@ -89,4 +91,9 @@ The two Sulava 2009 entries refer to the same book. The second points specifical
 | `language`, `variants` | Concordance example or textual comparison |
 | `quote` | Digest excerpt and PDF page |
 
-Use `#/techniques` for the illustrated index, `#/techniques/wordplay` for a category, `#/52/note/wordplay` for a passage, `#/notes` for all source groups and `#/38/note/language` for a particular source. The source index is built with the chapter data. The technique file can be edited independently.
+Use `#/techniques` for the illustrated index, `#/techniques/wordplay` for a category, `#/52/note/wordplay` for a passage, `#/notes` for all source groups and `#/38/note/language` for a particular source. The source index is built with the chapter data. The literary build reads chapter files without changing them.
+
+
+## Automatic observations
+
+[The builder](build/readings.js) selects examples of repeated words or openings, runs of three or more distinct words starting with one consonant, matching endings of six or more letters, sequences of at least three words found in different stanzas and pairs of images sharing a line in more than one stanza. It prioritises curated readings and limits the number of icons. These examples are selective. Shared words alone do not establish deliberate allusion. The [image form rules](site/imagery.js) are independent of the glossary.
