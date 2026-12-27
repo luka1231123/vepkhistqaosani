@@ -75,7 +75,9 @@ function lineHTML(s, li) {
   var out = ws.map(function (w, wi) {
     var ids = [], cls = 'w', at = '';
     (s.g || []).forEach(function (g, i) { if (g.p && g.p[0] === li && wi >= g.p[1] && wi <= g.p[2]) ids.push(i); });
-    if (ids.length) { cls += ' g'; at = ' data-g="' + ids.join() + '"'; }
+    // When the label already gives the whole explanation, the word needs no link.
+    var labelled = view.meanings && ids.length && ids.every(function (i) { var g = s.g[i]; return g.inline && !g.ka && g.d[1] === g.inline; });
+    if (ids.length && !labelled) { cls += ' g'; at = ' data-g="' + ids.join() + '"'; }
     if (at) at += ' role="button" tabindex="0" aria-haspopup="dialog"';
     var hint = ids.map(function (i) { return s.g[i].inline; }).find(Boolean);
     var txt = esc(w);
@@ -730,6 +732,9 @@ function changeSetting(k, value) {
       });
     });
   }
+  if (k === 'meanings') $$('.st').forEach(function (section, index) {
+    $$('.l', section).forEach(function (line, i) { line.innerHTML = lineHTML(cur[index], i); });
+  });
   if (['meanings','face','fit','rh','+','-'].indexOf(k)>=0) positionMeanings();
   if (k === 'ui') {
     if (cur.length) {
