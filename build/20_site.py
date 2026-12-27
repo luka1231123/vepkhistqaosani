@@ -172,6 +172,7 @@ from interlinear import attach
 attach(C,notes)
 if not set(map(int,quotes))<=set(S): raise ValueError('Unknown excerpt stanza')
 meta=[]
+index=[]
 for c in C:
     k=c['k']; out=[]
     for s in c['s']:
@@ -188,6 +189,11 @@ for c in C:
         selected_ids=[i for i,g in enumerate(o.get('g',[])) if g.get('modern')]
         if selected_ids: commentary.setdefault(n,{})['bagrationi']=selected_ids
         if n in commentary: o['commentary']=commentary[n]
+        # The source index can be browsed without downloading every chapter.
+        keys=list(commentary.get(n,{}))
+        if o.get('quote'): keys.append('quote')
+        if o.get('f'): keys.append('wardrop')
+        if keys: index.append([n,keys,s['l'][0]])
         out.append(o)
     open(f'{OUT}/ch{k:02d}.js','w').write('VT.add(%d,%s,%s)'%(k,json.dumps(out,ensure_ascii=False,separators=(',',':')),json.dumps(deep(AN.get(k)),ensure_ascii=False,separators=(',',':'))))
     mm=chm.get(k,{}); meta.append(dict(k=k,ka=c['title'],en=mm.get('title_en',''),a=c['s'][0]['n'],b=c['s'][-1]['n'],at=[mm.get('at_ka',''),mm.get('at_en','')],pl=mm.get('places',[]),g=[mm.get('gist_ka',''),mm.get('gist_en','')]))
@@ -207,7 +213,6 @@ for n in sorted(notes):
         glx[-1].pop("inline",None)
 glx.sort(key=lambda g:(geo(g['w']),g['n']))
 pics=[p for p in J('pics.json',[]) if p.get('n') and p.get('confidence')!='low']
-index=[[n,list(commentary[n]),S[n]['l'][0]] for n in sorted(commentary)]
 D=dict(noteIndex=index,chapters=meta,pics=pics,people=J('people.json',[]),places=J('places.json',{'places':[],'legs':[]}))
 open(f'{OUT}/meta.js','w').write('Object.assign(VT,'+json.dumps(deep(D),ensure_ascii=False,separators=(',',':'))+')')
 open(f'{OUT}/gloss.js','w').write('VT.gloss='+json.dumps(glx,ensure_ascii=False,separators=(',',':'))+';')

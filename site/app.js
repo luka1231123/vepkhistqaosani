@@ -120,17 +120,14 @@ function enHTML(s) {
 function footHTML(f) {
   return esc(f).replace(/_([^_]+)_/g, '<i>$1</i>').replace(/\{(\d+):(\d*)\}/g, function (m, w, n) { return n ? '<a href="#/' + n + '">' + n + '</a>' : w; });
 }
-function guideHTML(q) {
-  if (!q) return '';
-  return '<details class="guide"><summary>' + (L ? 'Compare Georgian prose' : 'შეადარეთ პროზას') +
-    '</summary><p lang="ka">' + esc(q.text) + '</p><small><a href="#/about/prose">' + (L?'Chapter digest':'შინაარსი თავების მიხედვით') + '</a> · PDF ' + esc(q.page) + '</small></details>';
-}
 var noteTypes = {
   guide: ['სტროფი თავის კონტექსტში', 'Stanza in context'],
   study: ['მკვლევრის თვალსაზრისი', 'Scholarship'],
   language: ['ენა და ლექსწყობა', 'Language and verse'],
   bagrationi: ['თეიმურაზ ბაგრატიონი', 'Teimuraz Bagrationi'],
-  variants: ['ტექსტის ვარიანტები', 'Textual variants']
+  variants: ['ტექსტის ვარიანტები', 'Textual variants'],
+  quote: ['პროზაული ნაწყვეტები', 'Prose excerpts'],
+  wardrop: ['უორდროპის შენიშვნები', 'Wardrop’s notes']
 };
 function noteLink(n) { return '#/' + n + '/note'; }
 function notebookTitle() { return L ? 'Stanza commentary' : 'სტროფების კომენტარები'; }
@@ -154,43 +151,103 @@ function variantHTML(v) {
     '</dt><dd lang="ka">' + esc(v.proposed) + '</dd></dl><small>' +
     sourceLink('work/text/shanidze_emendations.tsv', v.row, 'ა. შანიძე, ვეფხის-ტყაოსნის სიმფონია (1956) · ' + (L?'comparison table':'შედარების ცხრილი')) + '</small></div>';
 }
-function commentaryHTML(s) {
-  var c = s.commentary;
-  if (!c) return '';
-  var h = '', types = Object.keys(noteTypes).filter(function (k) { return c[k]; });
-  types.forEach(function (key) {
-    var item = c[key];
-    if (types.length > 1) h += '<h4>' + noteTypes[key][L] + '</h4>';
-    if (key === 'guide') h += '<p lang="ka">' + esc(item.text) + '</p><small>' +
-      '<a href="#/about/gvelesiani">' + (L ? 'After Levan Gvelesiani (2008)' : 'ლევან გველესიანის მიხედვით (2008)') + '</a></small>';
-    if (key === 'study') h += studyHTML(item);
-    if (key === 'language') h += '<p lang="ka">' + related(item.ka) + '</p><p lang="en" class="aen">' + esc(item.en) + '</p><small>' +
-      sourceLink('SYMPHONY_GUIDE.md',item.sourceLine,L?'Notes on Shanidze’s concordance':'შანიძის სიმფონიის მიხედვით') + ' · ' + (L?'Line ':'ტაეპი ') + item.line + '</small>';
-    if (key === 'bagrationi') h += item.map(function (i) {return gNote(s,i);}).join('');
-    if (key === 'variants') h += item.map(variantHTML).join('');
+function techniqueTitle() { return L ? 'Literary techniques' : 'მხატვრული ხერხები'; }
+function deviceIcon(key) {
+  var path = key === 'sources' ? 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14' : VT.devices[key][2];
+  return '<span class="symbol ' + key + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg></span>';
+}
+function sourceRefs(s) {
+  var c = s.commentary || {}, list = [];
+  Object.keys(noteTypes).forEach(function (k) {
+    if (k === 'bagrationi') (c[k] || []).forEach(function (i) { list.push('id:' + i); });
+    else if (c[k]) list.push(k);
   });
-  return '<div class="stanza-note">' + h + '</div>';
+  if (s.quote) list.push('quote');
+  (s.f || []).forEach(function (_, i) { list.push('w:' + (i + 1)); });
+  return list;
 }
-function openComment(el) {
-  var s = data(el);
-  placeNote(el, t('whole') + ' · ' + s.n, commentaryHTML(s));
+// Resolve citations against the stanza, never against a dictionary index or another edition's number.
+function sourceHTML(s, ref, open) {
+  var c = s.commentary || {}, item = c[ref], title, body;
+  if (ref.indexOf('b:') === 0 || ref.indexOf('id:') === 0) {
+    var i = ref.indexOf('id:') === 0 ? +ref.slice(3) : c.bagrationi.find(function (id) { return s.g[id].w === ref.slice(2); });
+    var g = s.g[i];
+    title = noteTypes.bagrationi[L] + (L ? ', p. ' : ', გვ. ') + g.pg + (g.w ? ' · ' + g.w : '');
+    body = '<div class="note">' + definitionHTML({modern:g.modern, ka:g.ka, en:g.en, pg:g.pg}) + '</div>';
+  } else if (ref.indexOf('w:') === 0) {
+    var f = +ref.slice(2);
+    title = t('wn') + f + ' · 1912 · ' + t('stanza') + ' ' + s.w;
+    body = '<p lang="en">' + footHTML(s.f[f - 1]) + '</p>';
+  } else if (ref === 'quote') {
+    title = (L ? 'Compare Georgian prose' : 'შეადარეთ პროზას') + ' · PDF ' + s.quote.page;
+    body = '<p lang="ka">' + esc(s.quote.text) + '</p><small><a href="#/about/prose">' +
+      (L ? 'Chapter digest' : 'შინაარსი თავების მიხედვით') + '</a></small>';
+  } else if (ref === 'study') {
+    title = studyTitle(item);
+    body = studyHTML(item);
+  } else if (ref === 'guide') {
+    title = L ? 'Stanza in context · After Gvelesiani (2008)' : 'სტროფი თავის კონტექსტში · გველესიანის მიხედვით (2008)';
+    body = '<p lang="ka">' + esc(item.text) + '</p><small><a href="#/about/gvelesiani">' + t('source') + '</a> · ' +
+      sourceLink('COMMENTARY_ANALYSIS.md', item.line, L ? 'Editorial analysis' : 'სარედაქციო ანალიზი') + '</small>';
+  } else if (ref === 'language') {
+    title = noteTypes.language[L] + (L ? ' · Line ' : ' · ტაეპი ') + item.line;
+    body = '<p lang="ka">' + related(item.ka) + '</p><p lang="en" class="aen">' + esc(item.en) + '</p><small>' +
+      sourceLink('SYMPHONY_GUIDE.md',item.sourceLine,L?'Notes on Shanidze’s concordance':'შანიძის სიმფონიის მიხედვით') + '</small>';
+  } else if (ref === 'variants') {
+    title = noteTypes.variants[L] + (L ? ' · Shanidze (1956)' : ' · შანიძე (1956)');
+    body = item.map(variantHTML).join('');
+  }
+  return '<details class="evidence"' + (open ? ' open' : '') + '><summary>' + esc(title) + '</summary>' + body + '</details>';
 }
-function commentButton(s) {
-  if (!s.commentary) return '';
-  var label = esc(t('whole') + ' · ' + s.n);
-  return '<button type="button" class="whole" aria-haspopup="dialog" title="' + label + '" aria-label="' + label +
-    '"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H10l-6 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 8h10M7 13h7"/></svg></button>';
+function openComment(el, type) {
+  var s = data(el), refs = sourceRefs(s);
+  // A filtered index link puts the requested source first.
+  var target = refs.findIndex(function (ref) {
+    return (ref.startsWith('id:') ? 'bagrationi' : ref.startsWith('w:') ? 'wardrop' : ref) === type;
+  });
+  if (target > 0) refs.unshift(refs.splice(target, 1)[0]);
+  placeNote(el, t('whole') + ' · ' + s.n, '<div class="stanza-note">' +
+    refs.map(function (ref, i) { return sourceHTML(s, ref, i === 0 && (refs.length === 1 || type !== undefined)); }).join('') + '</div>', 'sources');
+}
+function annotationsHTML(s) {
+  var controls = (VT.techniques[s.n] || []).map(function (row) {
+    var key = row[2], label = VT.devices[key][L];
+    return '<button type="button" data-device="' + key + '" aria-haspopup="dialog" title="' + esc(row[1]) + '">' +
+      deviceIcon(key) + label + '</button>';
+  });
+  var label = L ? 'Sources' : 'წყაროები';
+  if (sourceRefs(s).length) controls.push('<button type="button" class="whole" aria-haspopup="dialog" aria-label="' +
+    label + ' · ' + s.n + '">' + deviceIcon('sources') + '<span>' + label + '</span></button>');
+  return controls.length ? '<div class="annotations">' + controls.join('') + '</div>' : '';
+}
+function openTechnique(el) {
+  var s = data(el), key = el.dataset.device;
+  var row = VT.techniques[s.n].find(function (r) { return r[2] === key; });
+  var line = row[0], phrase = row[1], text = s.l[line - 1];
+  var start = text.indexOf(phrase), offset = 0;
+  var words = $$('.l:nth-child(' + line + ') .w', el.closest('.st')).filter(function (word) {
+    var end = offset + word.textContent.length;
+    var match = start >= 0 && end > start && offset < start + phrase.length;
+    offset = end + 1;
+    return match;
+  });
+  var title = VT.devices[key][L] + ' · ' + s.n + (L ? ', line ' : ', ტაეპი ') + line;
+  var html = '<div class="stanza-note"><blockquote lang="ka">„' + esc(phrase) + '“</blockquote>' +
+    '<p lang="' + (L ? 'en' : 'ka') + '">' + refs(row[3 + L]) + '</p>' +
+    '<div class="byline"><span>' + (L ? 'Editorial reading' : 'სარედაქციო კომენტარი') + '</span>' +
+    '<a href="#/techniques/' + key + '">' + (L ? 'More examples' : 'სხვა მაგალითები') + ' →</a></div>' +
+    row.slice(5).map(function (ref) { return sourceHTML(s, ref); }).join('') + '</div>';
+  placeNote(el, title, html, key, words);
 }
 function stanzaHTML(s) {
   var marks = store.get('marks', {});
   return '<section class="st' + (marks[s.n] ? ' marked' : '') + '" id="s' + s.n + '" data-n="' + s.n + '">' +
-    '<div class="num"><button type="button" class="n" aria-expanded="false" aria-label="' + esc(t('stanza')) + ' ' + s.n + '">' + s.n + '</button>' +
-    commentButton(s) + '</div>' +
+    '<div class="num"><button type="button" class="n" aria-expanded="false" aria-label="' + esc(t('stanza')) + ' ' + s.n + '">' + s.n + '</button></div>' +
     '<div class="v">' + s.l.map(function (_, i) { var f = s.t && s.t[i][view.face]; var note = s.commentary;
       var cited = note && ((note.language && note.language.line === i+1) ||
         (note.variants || []).some(function (v) { return v.line === i+1; }));
       return '<p class="l' + (cited ? ' cited' : '') + '"' + (f ? ' style="--ls:' + f[0] + 'em;--fs:' + f[1] + '"' : '') + '>' + lineHTML(s, i) + '</p>'; }).join('') + '</div>' +
-    '<div class="side"><aside class="sch" aria-live="polite"></aside>' + (s.p ? '<p class="para" lang="ka"><span class="caption">პერიფრაზი</span>' + esc(s.p) + '</p>' : '') + guideHTML(s.quote) + '</div>' + enHTML(s) + '</section>';
+    annotationsHTML(s) + '<div class="side"><aside class="sch" aria-live="polite"></aside>' + (s.p ? '<p class="para" lang="ka"><span class="caption">პერიფრაზი</span>' + esc(s.p) + '</p>' : '') + '</div>' + enHTML(s) + '</section>';
 }
 var dictionaryURL = 'https://lev.tsu.ge/liv/vepxvistxaosani.php';
 var commentaryURL = 'https://dspace.nplg.gov.ge/handle/1234/458578';
@@ -211,26 +268,72 @@ function gNote(s, i) {
 }
 var cur = [];                         // stanzas of the open chapter
 function data(el) { var n = +el.closest('.st').dataset.n; return cur.filter(function (s) { return s.n === n; })[0]; }
-var explanation = $('#explanation'), selected;
+var explanation = $('#explanation'), selected, highlights = [];
 function clearSelection() {
-  if (selected) selected.classList.remove('on');
+  if (selected) {
+    selected.classList.remove('on');
+    selected.removeAttribute('aria-expanded');
+  }
   selected = null;
+  highlights.forEach(function (word) { word.classList.remove('passage'); });
+  highlights = [];
 }
-explanation.addEventListener('close', clearSelection);
-explanation.addEventListener('click', function (e) {
-  if (e.target === explanation || e.target.closest('a')) explanation.close();
+function keepPassageVisible() {
+  if (!explanation.open || !selected || !selected.isConnected) return;
+  var top = header.getBoundingClientRect().bottom + 10, bottom = explanation.getBoundingClientRect().top - 12;
+  var stanza = selected.closest('.st');
+  var targets = highlights.length ? highlights : [selected.matches('.whole') ? $('.v', stanza) : selected];
+  var a = Infinity, b = -Infinity;
+  targets.forEach(function (target) {
+    var rect = target.getBoundingClientRect();
+    a = Math.min(a, rect.top);
+    b = Math.max(b, rect.bottom);
+  });
+  // Keep the controls and the full verse together whenever there is room.
+  if (selected.closest('.annotations')) {
+    var verse = $('.v', stanza).getBoundingClientRect(), buttons = selected.parentElement.getBoundingClientRect();
+    if (buttons.bottom - verse.top <= bottom - top) { a = verse.top; b = buttons.bottom; }
+    else if (buttons.bottom - a <= bottom - top) b = buttons.bottom;
+  }
+  if (a < top || b - a > bottom - top) window.scrollBy(0, a - top);
+  else if (b > bottom) window.scrollBy(0, b - bottom);
+}
+new ResizeObserver(keepPassageVisible).observe(explanation);
+document.fonts.addEventListener('loadingdone', keepPassageVisible);
+explanation.addEventListener('close', function () {
+  if (explanation.open) return;
+  clearSelection();
 });
-function placeNote(el, title, html) {
+function dismissNote() {
+  var trigger = selected;
+  explanation.close();
+  clearSelection();
+  if (trigger) trigger.focus({preventScroll:true});
+}
+explanation.addEventListener('submit', function (e) { e.preventDefault(); dismissNote(); });
+explanation.addEventListener('click', function (e) {
+  if (e.target.closest('a[href^="#"]')) explanation.close();
+});
+document.addEventListener('click', function (e) {
+  if (explanation.open && !explanation.contains(e.target) && !e.target.closest('[data-device],.whole,[data-g],[data-f]')) explanation.close();
+}, true);
+function placeNote(el, title, html, icon, words) {
+  if (el === selected && explanation.open) return dismissNote();
   clearSelection();
   selected = el;
   el.classList.add('on');
-  $('#note-heading').textContent = title;
-  $('button', explanation).setAttribute('aria-label', t('close'));
+  el.setAttribute('aria-expanded', 'true');
+  highlights = words || [];
+  highlights.forEach(function (word) { word.classList.add('passage'); });
+  $('#note-heading').innerHTML = (icon ? deviceIcon(icon) : '') + esc(title);
+  var close = $('button', explanation);
+  close.setAttribute('aria-label', t('close'));
   var box = $('.definition', explanation);
   box.innerHTML = html;
-  explanation.classList.toggle('comment-popup', el.classList.contains('whole'));
-  explanation.showModal();
+  if (!explanation.open) explanation.show();
+  close.focus({preventScroll:true});
   box.scrollTop = 0;
+  keepPassageVisible();
 }
 function openWord(el) {
   var s = data(el), ids = el.dataset.g.split(',').map(Number);
@@ -243,12 +346,14 @@ function showAll() {
   });
 }
 main.addEventListener('click', function (e) {
-  var el = e.target.closest('[data-g],[data-f],.n,.whole,[data-act]'); if (!el) return;
+  var el = e.target.closest('[data-g],[data-f],.n,.whole,[data-device],[data-act]'); if (!el) return;
   var st = el.closest('.st');
   if (el.dataset.g) openWord(el);
+  else if (el.dataset.device) openTechnique(el);
   else if (el.dataset.f) {
     var s = data(el), i = +el.dataset.f;
-    placeNote(el, t('wn') + i, '<div class="note"><p lang="en">' + footHTML(s.f[i - 1]) + '</p></div>');
+    placeNote(el, t('wn') + i + ' · ' + t('stanza') + ' ' + s.n,
+      '<div class="stanza-note"><p lang="en">' + footHTML(s.f[i - 1]) + '</p><small>Wardrop · 1912 · ' + t('stanza') + ' ' + s.w + '</small></div>', 'sources');
   } else if (el.classList.contains('whole')) {
     openComment(el);
   } else if (el.classList.contains('n')) {
@@ -302,7 +407,7 @@ function headHTML(ka, en, extra) {
   return '<div class="head"><div class="band"></div><h1>' + esc(ka) + '</h1>' + (en ? '<p lang="en">' + esc(en) + '</p>' : '') + (extra || '') + '</div>';
 }
 function tocHTML() {
-  return '<p class="tonums"><a href="#/notes">' + notebookTitle() + '</a> · <a href="#/numbers">' + esc(t('nums')) + '</a></p><ol class="toc">' + VT.chapters.map(function (c) {
+  return '<p class="tonums"><a href="#/techniques">' + techniqueTitle() + '</a> · <a href="#/notes">' + notebookTitle() + '</a> · <a href="#/numbers">' + esc(t('nums')) + '</a></p><ol class="toc">' + VT.chapters.map(function (c) {
     return '<li><span>' + c.a + '</span><a href="#/' + c.a + '">' + esc(c.ka) + (c.en ? '<em lang="en">' + esc(c.en) + '</em>' : '') + '</a></li>';
   }).join('') + '</ol>';
 }
@@ -318,11 +423,13 @@ function sourcesHTML(list) {
     return '<li><a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.t) + '</a></li>';
   }).join('') + '</ul></div>';
 }
-function studyHTML(c) {
+function studyTitle(c) {
   var title = {Z:['ზ. ხინთიბიძე (2016)','Z. Khintibidze (2016)'], E:['ე. ხინთიბიძე (2009)','E. Khintibidze (2009)']}[c.source] ||
     ['მ. თავდიშვილი, ტ. ' + c.source, 'M. Tavdishvili, vol. ' + c.source];
-  var cite = '<a href="#/about/ref-' + c.source + '">' + esc(title[L]) + '</a>' +
-    (c.source==='Z' ? ' · PDF ' : L ? ', p. ' : ', გვ. ') + esc(c.pages);
+  return title[L] + (c.source!=='E' ? ' · PDF ' : L ? ', p. ' : ', გვ. ') + c.pages;
+}
+function studyHTML(c) {
+  var cite = '<a href="#/about/ref-' + c.source + '">' + esc(studyTitle(c)) + '</a>';
   return '<div class="study"><p>' +
     related(c.ka) + '</p><p lang="en" class="aen">' + related(c.en) + '</p><small>' + cite +
     (c.stanza==='1660' ? ' · <a href="' + commentaryURL + '">თ. ბაგრატიონი</a>, გვ. 288–289' : '') + '</small></div>';
@@ -338,9 +445,11 @@ function anHTML(a) {
   var html = '<section class="ana" id="analysis" tabindex="-1"><h2>' + esc(t('an')) + '</h2>' +
     paragraphs(original ? a.an_ka : [r.ka]) + '<div class="aen" lang="en">' +
     paragraphs(original ? (a.an_en || []) : [r.en]) + '</div>' +
+    (original ? sourcesHTML(a.src) + '<h3>' + (L ? 'Compare the prose retelling' : 'შედარება პროზაულ ვერსიასთან') +
+      '</h3><p>' + refs(r.ka) + '</p><p class="aen" lang="en">' + refs(r.en) + '</p>' : '') +
     '<p class="edition">' + (L?'Prose · ':'პროზა · ') + '<a href="https://dspace.nplg.gov.ge/handle/1234/406140" target="_blank" rel="noopener">' + esc(book + r.printPage) +
     '</a> · <a href="' + pageURL + '" target="_blank" rel="noopener">PDF ' + esc(r.pdfPage) + '</a></p>' +
-    sourcesHTML(original ? a.src : r.src);
+    sourcesHTML(r.src);
   return html + '</section>';
 }
 var pages = {};
@@ -352,7 +461,7 @@ pages.title = function () {
     (pic ? figHTML(pic, true, true) : '') + '</div><div class="head"><div class="band"></div><h2>' + esc(t('contents')) + '</h2></div>' + tocHTML());
 };
 pages.contents = function () { setPage(headHTML('სარჩევი', 'Contents') + tocHTML(), t('contents')); };
-pages.read = function (n, openNote) {
+pages.read = function (n, openNote, device) {
   var c = chOf(n);
   if (!c) return setPage('<div class="plain"><p>' + esc(t('missing')) + '</p></div>');
   return chapter(c.k).then(function (st) {
@@ -361,6 +470,7 @@ pages.read = function (n, openNote) {
       var P = VT.chapters[c.k - 1], N = VT.chapters[c.k + 1], pic = {};
       VT.pics.forEach(function (p) { (pic[p.n] = pic[p.n] || []).push(p); });
       setPage(headHTML(c.ka, c.en, c.at[0] ? '<p>' + esc(c.at[0]) + '</p>' : '') + '<div class="reading-tools">' + '<a href="#/notes">' + notebookTitle() + '</a> · ' +
+        (st.some(function (s) { return VT.techniques[s.n]; }) ? '<a href="#/techniques">' + techniqueTitle() + '</a> · ' : '') +
         '<button type="button" class="jump-analysis">' + esc(t('an')) + ' ↓</button></div>' +
         st.map(function (s) { return stanzaHTML(s) + (pic[s.n] || []).map(function (p) { return figHTML(p); }).join(''); }).join('') +
         anHTML(VT.an[c.k]) + '<div class="clouds"></div><div class="turn">' + (P ? '<a href="#/' + P.a + '"><span>' + esc(t('prev')) + '</span><b>' + esc(P.ka) + '</b></a>' : '') +
@@ -369,11 +479,12 @@ pages.read = function (n, openNote) {
       if (view.all) showAll();
       positionMeanings();
     }
-    var note = openNote && $('#s' + n + ' .whole');
+    var section = $('#s' + n);
+    var note = openNote && ($$('[data-device]', section).find(function (b) { return b.dataset.device === device; }) || $('.whole', section));
     if (!note && n === c.a) window.scrollTo(0, 0); else $('#s' + n).scrollIntoView();
     if (note) {
       note.focus({preventScroll:true});
-      openComment(note);
+      if (note.dataset.device) openTechnique(note); else openComment(note, device || '');
     }
     store.set('at', n);
   });
@@ -432,6 +543,29 @@ pages.words = function (letter) {
     $('.abc').addEventListener('click', function (e) { if (e.target.matches('button')) location.hash = '#/words/' + encodeURIComponent(e.target.textContent); });
   });
 };
+pages.techniques = function (type) {
+  if (!Object.prototype.hasOwnProperty.call(VT.devices,type)) type = '';
+  var filters = [''].concat(Object.keys(VT.devices)).map(function (key) {
+    return '<a href="#/techniques' + (key ? '/' + key : '') + '"' + (key === type ? ' aria-current="page"' : '') + '>' +
+      (key ? deviceIcon(key) + VT.devices[key][L] : (L ? 'All' : 'ყველა')) + '</a>';
+  }).join('');
+  var list = '', chapter;
+  Object.keys(VT.techniques).forEach(function (n) {
+    VT.techniques[n].forEach(function (row) {
+      var key = row[2], c = chOf(+n);
+      if (type && key !== type) return;
+      if (chapter !== c) {
+        chapter = c;
+        list += '<h2><a href="#/' + c.a + '">' + esc(L ? c.en : c.ka) + '</a></h2>';
+      }
+      list += '<a class="example" href="' + noteLink(n) + '/' + key + '"><span>' + n + '.' + row[0] + '</span>' +
+        '<span lang="ka">' + esc(row[1]) + '</span><small>' + deviceIcon(key) + VT.devices[key][L] + '</small></a>';
+    });
+  });
+  setPage(headHTML('მხატვრული ხერხები','Literary techniques') + '<div class="plain trail"><div class="note-filter">' +
+    filters + '</div>' + list + '</div>', techniqueTitle());
+  window.scrollTo(0,0);
+};
 pages.notes = function (type) {
   if (!Object.prototype.hasOwnProperty.call(noteTypes,type)) type='';
   var rows = VT.noteIndex.filter(function (x) { return !type || x[1].indexOf(type)>=0; });
@@ -440,9 +574,10 @@ pages.notes = function (type) {
       (k ? noteTypes[k][L] : (L?'All':'ყველა')) + '</a>';
   }).join('');
   setPage(headHTML('სტროფების კომენტარები','Stanza commentary') +
+    '<div class="reading-tools"><a href="#/techniques">' + techniqueTitle() + '</a></div>' +
     '<div class="plain"><div class="note-filter">' + nav + '</div><p class="hint">' + rows.length + (L ? ' stanzas' : ' სტროფი') + '</p>' +
     rows.map(function (x) {
-      return '<a class="note-row" href="' + noteLink(x[0]) + '"><b>' + x[0] + '</b><span lang="ka">' + esc(x[2]) +
+      return '<a class="note-row" href="' + noteLink(x[0]) + (type ? '/' + type : '') + '"><b>' + x[0] + '</b><span lang="ka">' + esc(x[2]) +
         '</span><small>' + x[1].map(function (k) {return noteTypes[k][L];}).join(' · ') + '</small></a>';
     }).join('') + '</div>', notebookTitle());
   window.scrollTo(0,0);
@@ -495,7 +630,7 @@ function route() {
   $$('nav a').forEach(function (a) { if (a.getAttribute('href') === '#/' + p[0]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (h === 'main') return;
   if (!/^\d+$/.test(p[0])) cur = [];
-  if (!h) r = pages.title(); else if (/^\d+$/.test(p[0])) r = pages.read(+p[0], p[1] === 'note');
+  if (!h) r = pages.title(); else if (/^\d+$/.test(p[0])) r = pages.read(+p[0], p[1] === 'note', p[2]);
   else if (pages[p[0]] && p[0] !== 'read' && p[0] !== 'title') r = pages[p[0]](p[1]); else r = setPage('<div class="plain"><p>' + esc(t('missing')) + '</p></div>');
   if (!/^\d+$/.test(p[0]) && !p[1]) window.scrollTo(0, 0);
   if (r && r.catch) r.catch(function (e) { if (window.console) console.error(e); fail(); });
@@ -509,7 +644,10 @@ window.addEventListener('scroll', function () {
   tick = setTimeout(function () { tick = 0; var a = $$('.st').filter(function (x) { return x.getBoundingClientRect().bottom > 90; })[0]; if (a) store.set('at', +a.dataset.n); }, 400);
 }, { passive: true });
 document.addEventListener('keydown', function (e) {
-  if (explanation.open) return;
+  if (explanation.open) {
+    if (e.key === 'Escape') { e.preventDefault(); dismissNote(); }
+    return;
+  }
   if (!panel.hidden || header.classList.contains('open')) {
     if (e.key === 'Escape') {
       var toggle = panel.hidden ? menu : viewb;
