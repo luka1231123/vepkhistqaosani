@@ -131,10 +131,10 @@ function commentaryHTML(s) {
     var item = c[key];
     if (types.length > 1) h += '<h4>' + noteTypes[key][L] + '</h4>';
     if (key === 'guide') h += '<p lang="ka">' + esc(item.text) + '</p><small>' +
-      sourceLink('COMMENTARY_ANALYSIS.md',item.line,(L?'Project guide after Levan Gvelesiani (2008) · guide stanza ':'პროექტის გზამკვლევი ლევან გველესიანის მიხედვით (2008) · გზამკვლევის სტროფი ') + item.number) + '</small>';
+      (L ? 'Adapted from ' : 'ლევან გველესიანის მიხედვით · ') + '<cite lang="ka">შოთა რუსთაველის „ვეფხისტყაოსანი“, მოთხრობილი ლევან გველესიანის მიერ თანამედროვე ენით, კომენტარებითა და შენიშვნებით (2008)</cite></small>';
     if (key === 'study') h += studyHTML(item);
     if (key === 'language') h += '<p lang="ka">' + related(item.ka) + '</p><p lang="en" class="aen">' + esc(item.en) + '</p><small>' +
-      sourceLink('SYMPHONY_GUIDE.md',item.sourceLine,L?'Guide to Shanidze’s concordance':'შანიძის სიმფონიის გზამკვლევი') + ' · ' + (L?'Line ':'ტაეპი ') + item.line + '</small>';
+      sourceLink('SYMPHONY_GUIDE.md',item.sourceLine,L?'Notes on Shanidze’s concordance':'შანიძის სიმფონიის მიხედვით') + ' · ' + (L?'Line ':'ტაეპი ') + item.line + '</small>';
     if (key === 'bagrationi') h += item.map(function (i) {return gNote(s,i);}).join('');
     if (key === 'variants') h += item.map(variantHTML).join('');
   });
