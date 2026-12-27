@@ -30,6 +30,8 @@ var T = {
   nomarks: ['ჯერ არაფერი ჩაგინიშნავთ. შეეხეთ სტროფის ნომერს და აირჩიეთ „ჩანიშვნა“.', 'No bookmarks yet. Tap a stanza number and choose “Bookmark”.'],
   own: ['საიტის თარგმანი', 'this site’s translation'], source: ['წყარო', 'Source'], first: ['პირველად: სტროფი ', 'First seen: stanza '],
   inch: ['თავები: ', 'Chapters: '], told: ['მონათხრობი', 'told in flashback'], missing: ['ასეთი გვერდი არ არის.', 'There is no such page.'],
+  nums: ['სტროფის ნომრები გამოცემებში', 'Stanza numbers by edition'], edition: ['გამოცემა', 'Edition'], number: ['სტროფის ნომერი', 'Stanza number'],
+  noted: ['ამ გამოცემის ასეთი სტროფი საიტზე არ არის.', 'This reader has no stanza with that number in this edition.'], fulltable: ['სრული ცხრილი', 'Full table'],
   fail: ['ტექსტი ვერ ჩაიტვირთა. განაახლეთ გვერდი.', 'The text did not load. Refresh the page.']
 };
 var view = store.get('view', {});
@@ -47,7 +49,7 @@ function two(a, sep) { return esc(a[0]) + (a[1] ? (sep || ' ') + '<span lang="en
 var pend = {};
 function load(src) {
   return pend[src] || (pend[src] = new Promise(function (ok, no) {
-    var s = document.createElement('script'); s.src = 'data/' + src + '.js?v=7';
+    var s = document.createElement('script'); s.src = 'data/' + src + '.js?v=8';
     s.onload = ok; s.onerror = function () { delete pend[src]; no(new Error(src)); }; document.head.appendChild(s);
   }));
 }
@@ -166,12 +168,19 @@ main.addEventListener('click', function (e) {
     if (!a) {
       el.setAttribute('aria-expanded', 'true');
       var div = document.createElement('div'), mk = store.get('marks', {}); div.className = 'act';
-      div.innerHTML = '<button type="button" data-act="mark">' + esc(t(mk[st.dataset.n] ? 'unmark' : 'mark')) + '</button><button type="button" data-act="link">' + esc(t('link')) + '</button>';
+      div.innerHTML = '<button type="button" data-act="mark">' + esc(t(mk[st.dataset.n] ? 'unmark' : 'mark')) + '</button><button type="button" data-act="link">' + esc(t('link')) + '</button><button type="button" data-act="nums">' + esc(t('nums')) + '</button>';
       $('.num', st).after(div);
     }
   } else if (el.dataset.act === 'mark') {
     var m = store.get('marks', {}), n = st.dataset.n; if (m[n]) delete m[n]; else m[n] = Date.now();
     store.set('marks', m); st.classList.toggle('marked', !!m[n]); $('.act', st).remove(); $('.n', st).setAttribute('aria-expanded', 'false');
+  } else if (el.dataset.act === 'nums') {
+    load('numbers').then(function () {
+      var row = VT.numbers[st.dataset.n - 1];
+      placeNote(el, t('stanza') + ' ' + row[0], '<table class="same">' + EDITIONS.map(function (e, i) {
+        return i ? '<tr><th scope="row">' + esc(e[L]) + '</th><td>' + (row[i] || '–') + '</td></tr>' : '';
+      }).join('') + '</table><p><a href="#/numbers/' + row[0] + '">' + esc(t('fulltable')) + '</a></p>');
+    }, fail);
   } else if (el.dataset.act === 'link') {
     var u = location.href.split('#')[0] + '#/' + st.dataset.n, done = function () { el.textContent = t('copied'); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(u).then(done);
@@ -182,6 +191,19 @@ main.addEventListener('keydown', function (e) {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-g]')) { e.preventDefault(); openWord(e.target); }
 });
 
+/* ---------- the same stanza in other editions; the order follows the rows of data/numbers.js ---------- */
+var EDITIONS = [
+  ['ეს საიტი', 'This site'],
+  ['1951 წლის გამოცემა', '1951 edition'],
+  ['აკადემიური, 1988', 'Academic, 1988'],
+  ['სასკოლო, ნ. ნათაძე, 2011', 'School, N. Natadze, 2011'],
+  ['ვახტანგ VI, 1712', 'Vakhtang VI, 1712'],
+  ['ავალიშვილისეული ნუსხა', 'Avalishvili manuscript'],
+  ['გ. შერვაშიძე, 2013', 'G. Shervashidze, 2013'],
+  ['ხელნაწერთა ყველა სტროფი', 'All manuscript stanzas'],
+  ['უორდროპი, 1912', 'Wardrop, 1912']
+];
+
 /* ---------- pages ---------- */
 function setPage(html, title) {
   main.innerHTML = html; document.title = (title ? title + ' · ' : '') + 'ვეფხისტყაოსანი';
@@ -190,7 +212,7 @@ function headHTML(ka, en, extra) {
   return '<div class="head"><div class="band"></div><h1>' + esc(ka) + '</h1>' + (en ? '<p lang="en">' + esc(en) + '</p>' : '') + (extra || '') + '</div>';
 }
 function tocHTML() {
-  return '<ol class="toc">' + VT.chapters.map(function (c) {
+  return '<p class="tonums"><a href="#/numbers">' + esc(t('nums')) + '</a></p><ol class="toc">' + VT.chapters.map(function (c) {
     return '<li><span>' + c.a + '</span><a href="#/' + c.a + '">' + esc(c.ka) + (c.en ? '<em lang="en">' + esc(c.en) + '</em>' : '') + '</a></li>';
   }).join('') + '</ol>';
 }
@@ -311,6 +333,37 @@ pages.words = function (letter) {
     setPage(headHTML('ლექსიკონი', 'Glossary') + '<div class="plain"><p>' + esc(pre) + '</p><div class="abc">' + abc.map(function (c) { return '<button type="button" aria-pressed="' + (c === letter) + '">' + c + '</button>'; }).join('') + '</div><dl class="gl">' +
       (by[letter] || []).map(function (g) { return '<dt>' + esc(g.w) + ' <small><a href="#/' + g.n + '">' + g.n + '</a></small></dt><dd>' + definitionHTML(g) + '</dd>'; }).join('') + '</dl></div>', t('words'));
     $('.abc').addEventListener('click', function (e) { if (e.target.matches('button')) location.hash = '#/words/' + encodeURIComponent(e.target.textContent); });
+  });
+};
+pages.numbers = function (n) {
+  return load('numbers').then(function () {
+    var intro = L ? 'Editions number the stanzas differently. Choose an edition and enter its number to find the stanza here. A dash means that the edition does not have the stanza or that no match was found.' :
+      'გამოცემებში სტროფები სხვადასხვანაირად არის დანომრილი. აირჩიეთ გამოცემა და ჩაწერეთ ნომერი, რომ სტროფი ამ საიტზე იპოვოთ. ტირე ნიშნავს, რომ სტროფი იმ გამოცემაში არ არის ან შესატყვისი ვერ დადგინდა.';
+    setPage(headHTML('სტროფის ნომრები გამოცემებში', 'Stanza numbers by edition') + '<div class="plain"><p>' + esc(intro) + '</p><form class="lookup"><label>' + esc(t('edition')) + '<select>' +
+      EDITIONS.map(function (e, i) { return '<option value="' + i + '"' + (i === 1 ? ' selected' : '') + '>' + esc(e[L]) + '</option>'; }).join('') + '</select></label><label>' + esc(t('number')) +
+      '<input type="text" autocomplete="off" maxlength="5" size="6"></label></form><div class="answer" aria-live="polite"></div></div>' +
+      '<div class="nums" tabindex="0" role="region" aria-label="' + esc(t('nums')) + '"><table><thead><tr>' + EDITIONS.map(function (e) { return '<th scope="col">' + esc(e[L]) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      VT.numbers.map(function (r) { return '<tr id="n' + r[0] + '"><th scope="row"><a href="#/' + r[0] + '">' + r[0] + '</a></th>' + r.slice(1).map(function (x) { return '<td>' + (x || '–') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>', t('nums'));
+    var form = $('.lookup'), box = $('.nums'), answer = $('.answer');
+    function show(row) {
+      $$('tr.on', box).forEach(function (x) { x.classList.remove('on'); });
+      if (!row) return;
+      var tr = $('#n' + row[0]); tr.classList.add('on');
+      box.scrollTop = tr.offsetTop - box.clientHeight / 2;
+    }
+    function find() {
+      var v = $('input', form).value.trim().toLowerCase(), i = +$('select', form).value;
+      var row = v && v !== '0' && VT.numbers.filter(function (r) { return String(r[i]) === v; })[0];
+      show(row); answer.innerHTML = '';
+      if (row) chapter(chOf(row[0]).k).then(function (st) {
+        if ($('input', form).value.trim().toLowerCase() !== v || +$('select', form).value !== i) return;
+        answer.innerHTML = hitHTML(st.filter(function (s) { return s.n === row[0]; })[0], [''], true);
+      }, fail);
+      else if (v) answer.innerHTML = '<p>' + esc(t('noted')) + '</p>';
+    }
+    form.addEventListener('input', find);
+    form.addEventListener('submit', function (e) { e.preventDefault(); find(); });
+    if (VT.numbers[n - 1]) show(VT.numbers[n - 1]);
   });
 };
 pages.pictures = function () {

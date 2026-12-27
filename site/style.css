@@ -375,3 +375,18 @@ svg .en{font-family:Caslon,serif;font-style:italic;fill:var(--ink-2)}
 }
 .night .atlas{--route-avtandil:#ff9881;--route-tariel:#83d2a1;--route-nestan:#e8adff;--route-three:#ffba73}
 .guide{font-size:.94rem;margin-top:.6rem}.guide summary,.study small,.guide small{color:var(--ochre)}.guide summary{cursor:pointer}.guide p,.study p{margin:.4rem 0}.study{border-inline-start:2px solid var(--gold-d);padding-inline-start:1rem;margin:1.3rem 0}.nopara .guide{display:none}
+
+.tonums{text-align:center;margin:0 0 1.2rem}
+.lookup{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin:1.2rem 0}
+.lookup label{display:grid;gap:.2rem;color:var(--ink-2)}
+.lookup :is(select,input){font:inherit;min-height:44px;max-width:100%;padding:.2rem .6rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:4px}
+.nums{position:relative;max-height:75vh;overflow:auto;margin-top:1.2rem;border-block:1px solid var(--rule)}
+.nums table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+.nums thead th{position:sticky;top:0;z-index:1;background:var(--paper-2);padding:.5rem .4rem;font-size:.82rem;line-height:1.3;font-weight:400;min-width:6.2rem;overflow-wrap:normal}
+.nums tbody :is(td,th){padding:.3rem .4rem;border-top:1px solid var(--paper-2);font-weight:400}
+.nums tbody th{position:sticky;left:0;background:var(--paper);color:var(--red)}
+.nums thead th:first-child{left:0;z-index:2;min-width:4.4rem}
+.nums tr.on :is(td,th){background:var(--paper-2)}
+.same{border-collapse:collapse;width:100%}
+.same :is(td,th){padding:.4rem 0;border-top:1px solid var(--paper-2);text-align:start;font-weight:400}
+.same td{text-align:end;color:var(--red);font-variant-numeric:tabular-nums}

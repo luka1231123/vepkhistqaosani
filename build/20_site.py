@@ -204,4 +204,13 @@ pics=[p for p in J('pics.json',[]) if p.get('n') and p.get('confidence')!='low']
 D=dict(chapters=meta,pics=pics,people=J('people.json',[]),places=J('places.json',{'places':[],'legs':[]}))
 open(f'{OUT}/meta.js','w').write('Object.assign(VT,'+json.dumps(deep(D),ensure_ascii=False,separators=(',',':'))+')')
 open(f'{OUT}/gloss.js','w').write('VT.gloss='+json.dumps(glx,ensure_ascii=False,separators=(',',':'))+';')
+# ---------- the same stanza in other editions ----------------------------------
+def table(f):
+    with open('text/'+f,encoding='utf-8') as source: return list(csv.DictReader(source,delimiter='\t'))
+old={int(r['stanza_site']):int(r['stanza_1951']) for r in table('stanza_map_1951.tsv')}
+old[179]=174   # the 1951 edition has the same four lines in another order
+other={int(r['stanza']):r for r in table('numbers.tsv')}
+if set(other)!=set(S): raise ValueError('numbers.tsv does not match stanzas')
+rows=[[n,old.get(n,0)]+[int(other[n][k] or 0) for k in ('academic1988','natadze2011','vakhtang1712','avalishvili','shervashidze2013','manuscripts')]+[A.get(n) or 0] for n in sorted(S)]
+open(f'{OUT}/numbers.js','w').write('VT.numbers='+json.dumps(rows,separators=(',',':'))+';')
 print('chapters',len(meta),'stanzas',len(S),'glossary',len(glx),'pics',len(pics),'size KB',sum(os.path.getsize(f) for f in glob.glob(OUT+'/*'))//1024)

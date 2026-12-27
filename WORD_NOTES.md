@@ -6,6 +6,8 @@
 
 [Comparative readings](work/text/readings.tsv) refer to printed pages in [Asatiani and Agiashvili, 1996](https://dspace.nplg.gov.ge/handle/1234/406140). Illustration inserts shift the scan numbers at printed pages 11 and 15. The book is a condensed retelling. No stanza paraphrases are derived from it. [Studies](work/text/studies.json) lists the additional scholarship. Chapter numbers start at zero.
 
+[Stanza numbers](work/text/numbers.tsv) gives the number of each stanza in six other texts. [11_numbers.py](build/11_numbers.py) makes it and names the source pages. The 1951 numbers come from [stanza_map_1951.tsv](work/text/stanza_map_1951.tsv), and Wardrop’s from the English alignment. An empty cell means no match.
+
 Rebuild from the repository root.
 
 ```sh
