@@ -1,0 +1,42 @@
+# @last chapter of each release. Stanza:lemma + category selects a Bagrationi passage. For a whole stanza add the line.
+# Stanza.line + category + Georgian + English + optional source keys. A third field of study selects the attributed study.
+@6
+74:რიდე	custom
+78:ნატერფალნი	hyperbole
+79:სისხლი ისხეს	custom
+79:	wordplay	4
+83:მიწითა დასვრილი	custom
+84.3	simile	მეფის სიხარულს სატრფიალო ლექსის წყვილი გამოხატავს. ბულბულისა და ვარდის ადგილას აქ გამზრდელი და გაზრდილი დგანან.	The familiar lovers of lyric verse, nightingale and rose, here express the affection of a king for his ward.
+85.4	voice	თამაშიდან მზერა წყლის პირზე გადადის. ამავე ადგილას მომდევნო სტროფის პირველი სიტყვა „ნახეს“ უცნობ მოყმეს აღმოგვაჩენინებს.	The hunters’ gaze settles on the water. The next stanza begins with “they saw”, and the stranger comes into focus in that very spot.
+86:ვარდი დაეთრთვილა	metaphor
+86.4	contrast	სახეზე თრთვილია, გულში კი ცრემლი დუღს. გლოვის სიდიდეს ერთ ტაეპში ორი საპირისპირო ტემპერატურით ვგრძნობთ.	Frost on the face, boiling tears in the heart. In a single line grief can both freeze and scald.
+87:გარე-თმა ვეფხის ტყავისა	symbol
+87:ნაჭედი მათრახი	custom
+89:ჰგია	hyperbole
+91.4	simile	ცრემლი გუბდება და შემდეგ გადმოდის. სახეზე ახლა მთელი წყალსატევის მოძრაობა ეტევა.	Tears gather and spill like dammed water. A face takes on the scale of a reservoir.
+92.1	personification	გონება ქარივით სხვაგან ქრის. ბაგრატიონის მიერ შემოთავაზებულ ვარიანტში მოძრაობის ეს განცდა იცვლება.	The mind blows elsewhere like wind. Try the alternative verb proposed by Bagrationi and listen for what happens to that motion.	b:სხვაგან ქრის მისი გონება
+100.3	contrast	მიწაში ჩაძრომა და ცაში აფრენა საპირისპირო ვარაუდებია. ორივე გვიჩვენებს, რა ცოტა იციან თვითმხილველებმა.	The witnesses imagine two opposite exits, down through earth or up into heaven. The distance between the guesses measures their bewilderment.
+103:არცაღა ჰკრა ასპარეზსა	custom
+104:ჩაღანა	custom
+113.3	simile	„ვითა“ ჯერ კიდევ შედარების ადგილს ტოვებს. მოყმის გაქრობის ასახსნელად მეფეს ზღაპრული არსება ახსენდება.	The king reaches for a supernatural explanation. “Like” still leaves a small space between the vanished knight and a demon.
+125.3	metaphor	თინათინის ადგილას ვარდი ჩნდება. ავთანდილის მოლოდინი წინასწარ აფერადებს შეხვედრას.	A rose takes Tinatin’s place in the sentence. Avtandil’s anticipation colours the meeting before it happens.
+140.3	imagery	გულის ფერი ლაჟვარდიდან ლალის სიწითლემდე იცვლება. გმირი თავის პასუხს ფერებითაც გვიყვება.	Avtandil gives his answer in colours. His heart turns from the blue of lapis to the red of a ruby.
+142:ასადაგეს	metaphor
+142:ა, სად აგეს	wordplay
+145.2	simile	ვერხვის რხევა და მოხრა მღელვარებას ხილულს ხდის. ორი ზმნა ხის მოძრაობას სხეულზე გადმოიტანს.	The aspen sways and bends. Those two movements let us watch an emotion pass through the body.
+146.2	simile	მარგალიტი წვიმად იქცევა და ვარდს ეცემა. ამ სურათში ცრემლის სიმძიმეც ჩანს და მისი ბრწყინვალებაც.	Pearls fall like rain on a rose. The image gives each tear both weight and lustre.
+147:ეჯიბი	custom
+151.1	simile	ადრე მთხრობელმა გვითხრა, რომ ავთანდილი მეფეს შვილივით უყვარს [104]. ახლა იმავე შედარებას მოხვევა და კოცნა ასხამს ხორცს.	The narrator described the king’s fatherly feeling in [104]. An embrace and a kiss now give the same comparison a body.
+170.3	simile	წერილში ჩრდილი ერთგულების საზომია. პატრონი მიდის, მისმა „ჩრდილებმა“ კი მის გარეშე უნდა იმოქმედონ.	A shadow measures loyalty in the letter. The master is leaving and his “shadows” must learn to act in his absence.
+173.4	simile	მზე ვარდს უფრთხილდება, ცვილს კი ადნობს. ერთი და იგივე სითბო მმართველის წყალობასაც გვიჩვენებს და სიმკაცრესაც.	The sun spares the rose but melts wax. A single kind of heat supplies the ruler with both gentleness and severity.
+174.1	repetition	ორჯერ თქმული „ვითა“ შერმადინს ორ ადგილს აძლევს ოჯახში. ის ძმასავით ახლობელიცაა და შვილივით გაზრდილიც.	Two uses of ვითა give Shermadin two places in the family. He is close as a brother and brought up like a son.
+178.2	wordplay	ერთ მხარეს „პირ-მზე“ გაქრა, მეორე მხარეს დარჩენილებს „პირი“ გაუფერმკრთალდათ. ერთი სიტყვის დაბრუნება სინათლის დაკარგვას გვაგრძნობინებს.	The sun-face disappears and the faces left behind go pale. The return of პირი makes the loss of light visible.
+182:დიონოსი ბრძენი	allusion
+184:ბარბითსა	custom
+190.2	repetition	„ამად“ ყოველ ახალ განცდას ისევ დარჩენილ ორ თვესთან აბრუნებს. დროის დათვლა სუნთქვის რიტმად იქცევა.	Each ამად (“for this”) points back to the two months left. Counting time becomes the rhythm of a sigh.
+198:საყენია	imagery
+210:ცად ენით	wordplay
+214.4	sound	გაწყვეტილი „წა-“ ტაეპის ბოლოში მარტო რჩება. მხედარი თვალს ეფარება და ბოლო სიტყვის ნაწილიც თითქოს თან მიაქვს.	The detached წა- is left hanging at the line end. The rider slips from sight as though taking part of the final word with him.	language
+219.2	simile	გავაზის სისწრაფეს თოკის ხსენება ამძაფრებს. მხედრის გაქანებას იმით ვზომავთ, რაც ფრინველს შეაკავებდა.	The falcon’s tether makes the rush of flight more vivid. We measure the rider’s speed by imagining what could restrain the bird.	b:ხეზითა
+223:მოსალამენი	wordplay
+232.4	simile	შედარების შუაში ლომი ადგილს იცვლის. ჯერ მას კლავენ, მერე თვითონ კლავს. ამ გადანაცვლებით იზომება მოყმის ძალა.	The lion changes places halfway through. First it is the prey, then the hunter. That reversal measures the knight’s strength.
