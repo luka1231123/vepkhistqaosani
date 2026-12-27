@@ -6,6 +6,8 @@ A bilingual reader for Shota Rustaveli's *ვეფხისტყაოსა�
 
 All 1,662 stanzas include modern Georgian prose from [paraphrases.md](paraphrases.md). The reader includes 274 entries from [Shanidze’s dictionary](https://lev.tsu.ge/liv/vepxvistxaosani.php), linked to 508 forms. All 65 chapters have Georgian and English comparative notes with page citations. See [sources and editing](WORD_NOTES.md).
 
+[SYMPHONY_GUIDE.md](SYMPHONY_GUIDE.md) explains Rustaveli's grammar and how to use Shanidze's 1956 concordance. [COMMENTARY_ANALYSIS.md](COMMENTARY_ANALYSIS.md) has a Georgian commentary and analysis for each chapter, based on Levan Gvelesiani's 2008 retelling.
+
 ## What's left
 
 - Review the 1,662 AI-assisted paraphrases against the poem.
