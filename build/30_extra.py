@@ -11,7 +11,7 @@ if os.path.exists(W+'places.json'):
     KIND={p:'small' for p,k in m.items() if k in('baghdad','egypt','border_city','khvarazm','cousins')}; KIND.update({p:'fortress' for p,k in m.items() if k=='kajeti'}); XY={p:XY[k] for p,k in m.items()}
     print('placed',m,'not on map',[p['id'] for p in pl if p['id'] not in m])
 own=sum(1 for f in __import__('glob').glob('../site/data/ch*.js') for _ in re.findall(r'"w":0[,}]',open(f).read()))
-about=open('about.html').read().replace('@OWN@',str(own)).replace('\n','')
+about=[open(f'about.{l}.html').read().replace('@OWN@',str(own)).replace('\n','') for l in ('ka','en')]
 cover=next((p for p in pics if p['file']=='t04.jpg'),None)
 s=s.replace('/*XY*/{}',json.dumps(XY)).replace('/*KIND*/{}',json.dumps(KIND)).replace("/*ABOUT*/''",json.dumps(about,ensure_ascii=False)).replace('/*COVER*/null',json.dumps(cover,ensure_ascii=False))
 open('../site/extra.js','w').write(s); print('own translations',own)

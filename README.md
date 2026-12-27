@@ -1,6 +1,11 @@
 # vepkhistqaosani
 
-A bilingual reader for Shota Rustaveli's *ვეფხისტყაოსანი* (The Knight in the Panther's Skin), live at https://dzirkva.ge/vefx/. It has all 1,662 stanzas in Georgian with English beneath them (Marjory Wardrop, 1912; 79 stanzas she does not have were translated for this site), 382 selected notes in modern Georgian with the original excerpts from Teimuraz Bagrationi's commentary (ed. G. Imedashvili, Tbilisi, 1960), a glossary, search, bookmarks, public-domain pictures, a chart of the people and a map of the journeys. The website is plain HTML, CSS and JavaScript in `site/`; the source data is in `work/` and the scripts that build one from the other are in `build/`. Full sources and font licences are on the site's About page.
+A reader for Shota Rustaveli's *ვეფხისტყაოსანი* (The Knight in the Panther's Skin) in two separate editions:
+
+- **Georgian**, `site/index.html`, https://dzirkva.ge/vefx/. All 1,662 stanzas with paraphrases in modern Georgian, a glossary, 382 notes after Teimuraz Bagrationi (ed. G. Imedashvili, Tbilisi, 1960), literary techniques and imagery. No English.
+- **English**, `site/en.html`, https://dzirkva.ge/vefx/en.html. Marjory Wardrop's 1912 prose with her footnotes (79 stanzas she does not have were translated for this site) and commentary in English. No Georgian verse, glossary or word studies.
+
+Both have search, bookmarks, pictures, a chart of the people and a map of the journeys. They share `app.js`, `extra.js` and the data; the `lang` of the HTML page picks the edition. A link in the footer changes the edition and keeps the stanza. The website is plain HTML, CSS and JavaScript in `site/`; the source data is in `work/` and the scripts that build one from the other are in `build/`. The About pages, `build/about.ka.html` and `build/about.en.html`, list sources and font licences.
 
 ## Reading aids
 
@@ -25,4 +30,4 @@ Keep the PDFs locally. Page numbers below count PDF pages unless marked printed.
 - Elguja Khintibidze, *ვეფხისტყაოსნის იდეურ-მსოფლმხედველობითი სამყარო* (2009). Use printed pages for symbolism and ethics. Printed 412 is PDF 414. Check OCR against the scan.
 - *ვეფხისტყაოსანი. შინაარსი თავების მიხედვით* (75 pages, author unconfirmed). Match by wording and episode, since chapter numbers differ. Use short exact excerpts in `work/text/guide_quotes.json`. These are comparisons, not complete stanza paraphrases.
 
-Add attributed bilingual interpretations to `work/text/criticism.tsv` using reader stanza numbers and source keys I, II, III, Z or E. Keep conflicting readings explicit. Only change `paraphrases.md` with approved stanza text. Rebuild from the repository root with `(cd work && uv run --with fonttools --with brotli python ../build/20_site.py) && (cd build && python3 30_extra.py)`. Check the affected stanzas in both languages and bump asset versions before publishing.
+Add attributed bilingual interpretations to `work/text/criticism.tsv` using reader stanza numbers and source keys I, II, III, Z or E. Keep conflicting readings explicit. Only change `paraphrases.md` with approved stanza text. Rebuild from the repository root with `(cd work && uv run --with fonttools --with brotli python ../build/20_site.py) && (cd build && python3 30_extra.py)`. Check the affected stanzas in both editions and bump asset versions in `index.html` and `en.html` before publishing.
