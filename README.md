@@ -6,7 +6,7 @@ A bilingual reader for Shota Rustaveli's *ვეფხისტყაოსა�
 
 [Stanza commentary](https://dzirkva.ge/vefx/#/notes) groups the project guide, PDF scholarship, Bagrationi, language examples and Shanidze’s variants. See the [reader plan](READER_PLAN.md) for examples and the next features. The builder reads the two Markdown guides and their TSV files through [stanza_notes.py](build/stanza_notes.py). Georgian explanations of the numbered language sections are in [concordance_ka.tsv](work/text/concordance_ka.tsv).
 
-All 1,662 stanzas include modern Georgian prose from [paraphrases.md](paraphrases.md). The reader includes 397 entries from [Shanidze’s dictionary](https://lev.tsu.ge/liv/vepxvistxaosani.php) and 12 editorial entries, linked to 708 forms. All 65 chapters have Georgian and English comparative notes with page citations. See [sources and editing](WORD_NOTES.md).
+All 1,662 stanzas include modern Georgian prose from [paraphrases.md](paraphrases.md). The reader includes 397 entries from [Shanidze’s dictionary](https://lev.tsu.ge/liv/vepxvistxaosani.php) and 2,811 editorial entries, linked to 4,200 forms. All 65 chapters have Georgian and English comparative notes with page citations. See [sources and editing](WORD_NOTES.md).
 
 [SYMPHONY_GUIDE.md](SYMPHONY_GUIDE.md) explains Rustaveli's grammar and how to use Shanidze's 1956 concordance. [COMMENTARY_ANALYSIS.md](COMMENTARY_ANALYSIS.md) has a Georgian commentary and analysis for each chapter, based on Levan Gvelesiani's 2008 retelling.
 

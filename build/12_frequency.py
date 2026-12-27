@@ -20,7 +20,7 @@ words = set()
 for name in ('shanidze', 'archaic'):
     with open(f'text/{name}.tsv', encoding='utf-8') as source:
         for r in csv.DictReader(source, delimiter='\t'):
-            words.update([r['headword'], *r['forms'].split()])
+            words.update([r['headword'], *(f.partition('@')[0] for f in r['forms'].split())])
 with open('text/modern_counts.tsv', 'w', encoding='utf-8') as out:
     out.write('word\tper_million\n')
     for word in sorted(words):

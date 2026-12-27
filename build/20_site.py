@@ -79,26 +79,30 @@ for name in ('shanidze','archaic'):
     with open(f'text/{name}.tsv',encoding='utf-8') as source:
         for row in csv.DictReader(source,delimiter='\t'):
             for word in row['forms'].split():
-                if word in forms: raise ValueError('Duplicate form: '+word)
-                forms[word]=[row['headword'],row['sense']]
-                if name=='archaic': editorial.add(word)
+                # word@12,30 holds only in those stanzas.
+                word,_,only=word.partition('@')
+                for key in [(word,int(n)) for n in only.split(',')] if only else [word]:
+                    if key in forms: raise ValueError(f'Duplicate form: {key}')
+                    forms[key]=[row['headword'],row['sense']]
+                    if name=='archaic': editorial.add(key)
 hits=collections.Counter()
 for n,stanza in S.items():
     singles={tuple(g['p']):g for g in notes.get(n,[]) if g['p'] and g['p'][1]==g['p'][2]}
     for li,line in enumerate(stanza['l']):
         tokens=[w.strip('„“,.;:!?–-()') for w in line.split()]
         for i,w in enumerate(tokens):
-            if w not in forms: continue
+            key=(w,n) if (w,n) in forms else w
+            if key not in forms: continue
             pos=(li,i,i)
             g=singles.get(pos)
             if g is None:
                 g=dict(p=list(pos),w=w)
                 notes[n].append(g)
-            g['d']=forms[w]
-            if w in editorial: g['ed']=1
+            g['d']=forms[key]
+            if key in editorial: g['ed']=1
             if tokens[i:i+2]==['მართ','ოდენ']:
                 g['d']=['მართ','მართ ოდენ — მხოლოდ']
-            hits[w]+=1
+            hits[key]+=1
 if forms.keys()-hits.keys(): raise ValueError('Unmatched forms: '+str(forms.keys()-hits.keys()))
 for gs in notes.values():
     gs.sort(key=lambda g:(not g.get('d'),g['p'] or [9,0,0]))

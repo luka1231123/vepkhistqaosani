@@ -17,13 +17,11 @@ Rebuild from the repository root.
 
 ## Inline meanings
 
-The view menu switches short Georgian meanings on or off. The full dictionary entry remains available on tap. A word counts as archaic when it passes two checks in [interlinear.py](build/interlinear.py).
+The view menu switches short Georgian meanings on or off. The full entry remains available on tap. [interlinear.py](build/interlinear.py) chooses the labels. Every occurrence of an archaic word gets one. The meanings come from two lists.
 
-1. It is rare today. The form and its headword each occur fewer than 25 times per million words in 24.3 million words of modern Georgian web and news text.
-2. It is a known old word, listed in [shanidze.tsv](work/text/shanidze.tsv) or [archaic.tsv](work/text/archaic.tsv).
+1. [shanidze.tsv](work/text/shanidze.tsv) holds 397 entries from Shanidze’s dictionary. A word from this list gets a label when it is rare today: the form and its headword each occur fewer than 25 times per million words in 24.3 million words of modern Georgian web and news text. Familiar words with an older sense, such as წიგნი, are listed by hand in `SHIFTED`.
+2. [archaic.tsv](work/text/archaic.tsv) holds 2,811 editorial entries for 3,504 forms that Shanidze’s list does not cover. They include old vocabulary (ტურფა), old grammar (გარდახდა, ვჰკადრე) and old sound shapes (ხრმალი). These meanings were written for this reader with an AI model, from the verse and its paraphrase. They are not quoted from a dictionary, and the reader marks them as editorial.
 
-Rarity alone is not enough, because old endings make common words look rare (კაცსა, მზესა). Familiar words with an older sense, such as წიგნი, are listed by hand in `SHIFTED`. Words whose sense changes between stanzas, such as ზარი and რული, get no label. Headwords found 30 times or more are labelled at most once per ten stanzas within each chapter.
-
-[archaic.tsv](work/text/archaic.tsv) holds 12 old function words, such as მუნ and თვარა, that have no entry in Shanidze’s dictionary. Their meanings are editorial. Each was compared with the paraphrases of the stanzas that use it.
+Rare modern words were the starting list, but rarity alone is not enough, because old case endings make common words look rare (კაცსა, მზესა). Such words get no label. A label gives the base meaning, so its case can differ from the word above it. Text before the first comma in `sense` is the label. A form written `word@12,30` applies only in stanzas 12 and 30.
 
 [modern_counts.tsv](work/text/modern_counts.tsv) is derived from the [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download/Georgian) lists `kat-ge_web_2019_1M` and `kat_newscrawl_2016_1M`, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). After adding words, run `python3 ../build/12_frequency.py /path/to/web-words.txt /path/to/news-words.txt` from work/ and rebuild.
