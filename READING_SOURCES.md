@@ -4,11 +4,11 @@ Open [Literary techniques](https://dzirkva.ge/vefx/#/techniques) to browse all 6
 
 [Recurring imagery](https://dzirkva.ge/vefx/#/imagery) finds 12 groups of Georgian word forms on 1,322 distinct lines. Use the chapter selector and choose two lines to [compare their contexts](https://dzirkva.ge/vefx/#/imagery/sun/3.2/52.4). A match can be literal or figurative. The count tracks lines with the selected forms, so several appearances of one image on one line count once. A line with two images belongs to both lists.
 
-The icon answers “What is happening in this line?” The book button answers “Who else discusses this stanza?” The latter opens the sources together, including readings that disagree. The same bottom panel serves both. The Georgian paraphrase and English translation remain in the reading layout. The panel scrolls independently and leaves the poem available. Close it with × or Escape, select the same control again, or choose another passage.
+The speech bubble beside the stanza number opens the whole-stanza commentary and its sources. Stanzas with only footnotes or a digest excerpt retain the book button. When a technique repeats the lead commentary, its link appears inside that panel. The index still links directly to the marked phrase. All notes open at the bottom of the page. The Georgian paraphrase and English translation remain in the reading layout. The panel scrolls independently and leaves the poem available. Close it with × or Escape, select the same control again, or choose another passage.
 
 ## Stanza material
 
-The source index covers 1,190 distinct stanzas across all 65 chapters. A stanza can have several sources. Figures below describe the repository data. Original scans and external links have not been independently reviewed for this edition.
+The [stanza index](https://dzirkva.ge/vefx/#/notes) covers 1,200 distinct stanzas across all 65 chapters. The 24 [thematic readings](https://dzirkva.ge/vefx/#/notes/theme) compare passages in the poem. The five [debated readings](https://dzirkva.ge/vefx/#/notes/debate) bring existing sources together at stanzas 3, 311, 1335, 1659 and 1660. [Stanza notes](site/stanzas.js) supplies bilingual editorial questions and points to the sources cited below. A stanza can have several sources. Figures below describe the repository data. Original scans and external links have not been independently reviewed for this edition.
 
 | Source | Coverage and local record | Treatment |
 | --- | --- | --- |

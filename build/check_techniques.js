@@ -5,6 +5,7 @@ const stanzas = new Map();
 global.VT = {add(k, rows) { rows.forEach(s => stanzas.set(s.n, s)); }};
 require('../site/data/meta.js');
 require('../site/techniques.js');
+require('../site/stanzas.js');
 require('../site/imagery.js');
 require('../site/data/images.js');
 require('../site/data/readings.js');
@@ -51,3 +52,20 @@ for (const [n,line,text,keys] of VT.images) {
 }
 for (const k of Object.keys(VT.motifs)) assert(VT.images.some(row=>row[3].includes(k)));
 console.log(total, 'readings,', Object.keys(VT.techniques).length, 'stanzas,', used.size, 'categories,', links, 'citations checked');
+
+for (const [n, readings] of Object.entries(VT.stanzaNotes)) {
+  assert(stanzas.has(+n) && readings.length === 2 && !VT.debates[n], n);
+  for (const [title, body] of readings) {
+    assert(title.trim() && body.trim(), n);
+    for (const m of body.matchAll(/\[(\d+)(?:[–-](\d+))?\]/g)) {
+      assert(stanzas.has(+m[1]) && (!m[2] || stanzas.has(+m[2])), n);
+    }
+  }
+}
+for (const [n, [ka,en,pair]] of Object.entries(VT.debates)) {
+  const s = stanzas.get(+n);
+  assert(ka && en && s.commentary.study, n);
+  if (pair?.startsWith('b:')) assert(s.commentary.bagrationi.some(i => s.g[i].w === pair.slice(2)), n);
+  else if (pair) assert(pair.startsWith('w:') && s.f[+pair.slice(2)-1], n);
+}
+console.log(Object.keys(VT.stanzaNotes).length, 'thematic readings,', Object.keys(VT.debates).length, 'debated readings checked');

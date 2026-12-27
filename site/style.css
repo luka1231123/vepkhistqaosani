@@ -428,9 +428,12 @@ svg .en{font-family:Caslon,serif;font-style:italic;fill:var(--ink-2)}
 .symbol:is(.metaphor,.hyperbole){--accent:#a53123}
 .symbol:is(.imagery,.repetition){--accent:#206963}
 .symbol:is(.wordplay,.contrast){--accent:#754072}
-.symbol:is(.custom,.sources){--accent:var(--ochre)}
+.symbol:is(.custom,.sources,.comment){--accent:var(--ochre)}
 .night .symbol{color:color-mix(in srgb,var(--accent),white 58%)}
 .annotations .on .symbol{background:var(--accent);color:#fff}
+.num .whole{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.num .whole .symbol{background:none;color:inherit}
+.num .whole:is(:hover,.on) .symbol{background:var(--paper-2);color:var(--red)}
 .annotations .whole{margin-left:auto}
 .annotations .sources{background:none}
 .w.passage{background:color-mix(in srgb,var(--gold-d) 36%,transparent);border-radius:3px;box-shadow:inset 0 -2px var(--gold-d)}
@@ -461,7 +464,7 @@ svg .en{font-family:Caslon,serif;font-style:italic;fill:var(--ink-2)}
   .example{grid-template-columns:2.5rem 1fr}
   .example small{grid-column:2;min-height:30px}
 }
-@media print{.annotations,#explanation[open]{display:none}}
+@media print{.annotations,.num .whole,#explanation[open]{display:none}}
 
 /* Image concordance and close comparisons */
 .sign{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
