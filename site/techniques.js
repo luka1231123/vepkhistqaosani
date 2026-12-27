@@ -33,6 +33,11 @@ VT.techniques = {
       'რბილი ტყვია მაგარ ქვას ამარცხებს. ბაგრატიონი ამ მოულოდნელ ძალას სატრფოს სინაზეს უკავშირებს.',
       'Soft lead gets the better of hard stone. Bagrationi sees in this reversal the power a tender heart has over a hardened one.', 'b:გრდემლი ტყვიისა ლბილისა']
   ],
+  6: [
+    [1, 'ენა მინდა გამოთქმად, გული და ხელოვანება', 'imagery',
+      'პოეტი სამუშაო იარაღს ამზადებს: ენას, გულსა და ხელოვნებას. მხოლოდ ერთი მათგანი ლექსისთვის არ იკმარებს.',
+      'The poet lays out his tools: a tongue, a heart and skill. No single one of them would be enough for a poem.']
+  ],
   7: [
     [4, 'აწ მარგალიტი წყობილი', 'metaphor',
       'ამბავს პოეტი მარგალიტის ასხმად აქცევს. „წყობილი“ მიგვანიშნებს, რომ ლექსის ფასს სიტყვების თანმიმდევრობაც ქმნის.',
@@ -50,6 +55,11 @@ VT.techniques = {
     [4, 'ნები', 'wordplay',
       'ბაგრატიონის წაკითხვით „ნები“ სურვილიცაა და ხელისგულიც. ხელიდან ხელში გადასული მარგალიტის შემდეგ ხელის სახე ისევ ბრუნდება.',
       'Bagrationi reads ნები as both a wish and the palm of a hand. The hand that passed on the pearl returns in the stanza’s last word.', 'b:ნები']
+  ],
+  10: [
+    [3, 'ხორცთა დაწვა კმარის, მისცეს სულთა ლხენა', 'contrast',
+      'სხეული უკვე დაიწვა, სული კი ლხინს ელის. ერთ ტაეპში პოეტი ტკივილს ასრულებს და შვებას ითხოვს.',
+      'The body has burned enough, and the soul waits for joy. In one line the poet closes the account of pain and asks for relief.']
   ],
   11: [
     [1, 'რაცა ვის რა ბედმან მისცეს', 'allusion',
@@ -86,6 +96,11 @@ VT.techniques = {
       'მე-15 სტროფის დასაწყისი აქ დასასრულს ბრუნდება. ამჯერად პოეტის სახელი მასაც შეიძლება არ ერგოს, ვინც ნადიმზე ყველას ახარებს.',
       'The opening verdict of [15] returns at the end of this stanza. Now even a writer who delights the whole banquet might be denied the name of poet.', 'study', 'b:']
   ],
+  18: [
+    [4, 'მისთვის ენა მუსიკობდეს', 'metaphor',
+      'ენა საკრავად იქცევა. ლექსი სიტყვებს მუსიკასთან აახლოებს და მხოლოდ ერთ მსმენელს უკრავს.',
+      'The tongue becomes an instrument. Poetry moves close to music and plays for a single listener.']
+  ],
   19: [
     [3, 'უწყალო ვითა ჯიქია', 'simile',
       'ერთ ტაეპში სატრფო ჯერ სიცოცხლედ იწოდება, შემდეგ კი ჯიქს ედარება. „უწყალო“ მოულოდნელად გვაგრძნობინებს ამ სიყვარულის საფრთხეს.',
@@ -93,6 +108,11 @@ VT.techniques = {
     [4, 'შეფარვით', 'custom',
       'აქ წერია „შეფარვით“. ბაგრატიონი სხვა ფორმას, „შეფრქვევას“, განმარტავს და ნეფე-პატარძლისთვის ძვირფასი თვლების გადაყრის ჩვეულებას იხსენებს. მისი ახსნა ამ განსხვავებულ წაკითხვას ეკუთვნის.',
       'This edition reads “covertly”. Bagrationi reads “scattering” and recalls a custom of showering newlyweds with jewels. His account depends on that different wording.', 'b:შეფარვით']
+  ],
+  21: [
+    [2, 'ენა დაშვრების, მსმენლისა ყურნიცა დავალდებიან', 'personification',
+      'ენა იღლება, ყურიც მძიმდება. საღვთო სიყვარულზე საუბარი სხეულის ორ ნაწილს მუშასავით ქანცავს.',
+      'The tongue tires and the ears grow heavy. Speaking of divine love wears out two parts of the body like labourers.']
   ],
   22: [
     [3, 'დაშვრების აღმაფრენითა', 'metaphor',
@@ -109,15 +129,54 @@ VT.techniques = {
       '„სხვაა“ ორჯერ ერთნაირად ჟღერს. თანაბრად გაყოფილი ფრაზა მიჯნურობასა და სიძვას შორის ზღვარს რიტმითაც ავლებს.',
       'Each half ends with the same word, სხვაა (“is different”). The balanced beats draw the boundary between love and lust before the line names it.', 'b:სხვა რამეა']
   ],
+  25: [
+    [4, 'ხვევნა, კოცნა, მტლუში-მტლუში', 'sound',
+      '„მტლუში-მტლუში“ კოცნის ხმას აჯავრებს. პოეტი უგულო სიყვარულს მსჯელობამდე სასაცილო ბგერით აფასებს.',
+      'მტლუში-მტლუში mimics the smack of kisses. Before any argument, a comic sound passes judgement on heartless love.']
+  ],
+  26: [
+    [2, 'ნუცა ლხინსა აუზვავდეს, ნუცა ჭირსა შეუზარდეს', 'contrast',
+      'მიჯნური არც ლხინში უნდა აზვავდეს და არც ჭირში შეშინდეს. ორი საპირისპირო განსაცდელი ერთსა და იმავე სიმშვიდეს ითხოვს.',
+      'A lover should neither swell with joy nor shrink from grief. Two opposite trials call for the same composure.']
+  ],
+  27: [
+    [2, 'დღეს ერთი უნდეს, ხვალე სხვა', 'contrast',
+      '„დღეს“ და „ხვალე“ ორ სხვადასხვა სატრფოს ხვდება. სიყვარულის ყალბობას კალენდარი ამხელს.',
+      '“Today” and “tomorrow” meet two different beloveds. The calendar exposes false love.'],
+    [3, 'ვაჟთა ყმაწვილობასა', 'simile',
+      'ცვალებადი გრძნობა ბიჭების ცელქობას ჰგავს. პოეტი მას არც კი ეკამათება, უბრალოდ ასაკს უსაყვედურებს.',
+      'Fickle feeling is like boys at play. The poet does not trouble to argue with it. He simply calls it childish.']
+  ],
   28: [
     [3, 'შორით ბნედა, შორით კვდომა, შორით დაგვა, შორით ალვა', 'repetition',
       'განცდა ყოველ ჯერზე იცვლება, მანძილი კი უცვლელია. ოთხივე ფრაზა თავიდან გვაბრუნებს სიტყვასთან „შორით“.',
       'Each phrase brings a new sensation, but the distance never changes. Four times the line sends us back to შორით (“from afar”).']
   ],
+  29: [
+    [4, 'ჭირი ლხინად უჩნდეს', 'contrast',
+      'მიჯნურს ჭირი ლხინად ეჩვენება. ორი საპირისპირო სიტყვა მხოლოდ სიყვარულის თვალით დანახვისას თანხვდება.',
+      'To the lover, hardship looks like joy. The two opposites coincide only when seen through love.']
+  ],
+  30: [
+    [1, 'მას უშმაგო ვით მიენდოს, ვინ მოყვარე გაამჩივნოს?', 'question',
+      'როგორ ენდოს გონიერი კაცი იმას, ვინც მოყვარეს ამხელს? კითხვა ნდობის დაკარგვას უკვე განაჩენად აცხადებს.',
+      'How can a sane person trust someone who exposes a beloved? The question already pronounces that trust is lost.']
+  ],
   31: [
     [3, 'რად აყივნებს', 'repetition',
       'იგივე კითხვა წინა ტაეპშიც ისმის. უყვარს თუ არ უყვარს, სხვისი სახელის გატეხას მოსაუბრე ვერც ერთ შემთხვევაში ვერ ხსნის.',
-      'The question “why disgrace her?” comes back from the previous line. The speaker tries both possibilities, love and its absence, and finds no excuse in either.']
+      'The question “why disgrace her?” comes back from the previous line. The speaker tries both possibilities, love and its absence, and finds no excuse in either.'],
+    [2, 'რად აყივნებს მისთვის მკვდარი მისთვის წყლულსა?', 'question',
+      'თუ გიყვარს, რატომ არცხვენ? თუ არ გიყვარს, რატომ არ გძულს? პოეტი კითხვებით ორივე გასამართლებელ გზას ჭრის.',
+      'If you love, why shame her? If you do not, why not hate? The poet’s questions close off both excuses.'],
+    [4, 'ავსა კაცსა ავი სიტყვა ურჩევნია სულსა, გულსა', 'proverb',
+      'ავ კაცს ავი სიტყვა სულსა და გულს ურჩევნია. პოეტი კითხვებს წყვეტს და პასუხს ერთ დასამახსოვრებელ ტაეპში კრავს.',
+      'A bad man prefers a bad word to his own soul and heart. The poet stops asking and ties the answer into one memorable line.']
+  ],
+  32: [
+    [1, 'თუ მოყვარე მოყვრისათვის ტირს, ტირილსა ემართლების', 'proverb',
+      'მოყვრისთვის ტირილი მართალია. პროლოგი წინასწარ ამართლებს იმ ცრემლს, რომელიც მთელ პოემას გაჰყვება.',
+      'It is right to weep for one we love. The prologue justifies in advance the tears that will run through the whole poem.']
   ],
   33: [
     [2, 'მაღალი, უხვი, მდაბალი', 'contrast',
@@ -132,25 +191,48 @@ VT.techniques = {
       'პირველი ტაეპის „ასული“ ქალიშვილს ნიშნავს. მოუსმინეთ ბოლო სიტყვებსაც — „დასული“, „სული“, „ასული“. რითმა გამუდმებით გვახსენებს მეფის ერთადერთ შვილს.',
       'The first ასული is a daughter. Listen for her in the line endings დასული, სული and ასული. The changing rhyme keeps bringing the king’s only child back to the ear.', 'b:']
   ],
+  35: [
+    [2, 'მზე მისგან საწუნარია', 'hyperbole',
+      'თინათინის გვერდით მზესაც ნაკლი ეპოვება. გამეფებამდე ის უკვე ყველაზე მაღალ მნათობს სჯობნის.',
+      'Beside Tinatin even the sun can be faulted. Before she is crowned, she already outranks the highest light.']
+  ],
   36: [
     [4, 'მზე ჩაგვისვენდა', 'metaphor',
       'როსტევანი ჯერ მზის ჩასვლაზე ლაპარაკობს. მხოლოდ შემდეგ სტროფში ამბობს პირდაპირ, რომ დაბერდა. ასე ვხედავთ სიბერეს, სანამ მის სახელს გავიგონებთ.',
       'Rostevan speaks of sunset before he speaks of his age. We see the light go out a stanza before he names the loss in [37].']
+  ],
+  37: [
+    [3, 'რაღაა იგი სინათლე, რასაცა ახლავს ბნელია?!', 'question',
+      'რა სინათლეა ის, რომელსაც სიბნელე ახლავს? მოხუცი მეფე სიკვდილს არ ასახელებს, კითხვაში კი უკვე ბინდდება.',
+      'What is a light that darkness accompanies? The old king does not name death here, but dusk is already falling in his question.']
   ],
   38: [
     [3, 'სული და ტურფა ფერობა', 'imagery',
       'ვაზირები მეფის დამჭკნარ ვარდს ისევ სურნელსა და ფერს უბრუნებენ. როსტევანის საკუთარ სახეს მის დასამშვიდებლად იყენებენ.',
       'The viziers restore scent and colour to the fading rose of [36]. They use the king’s own image to reassure him.']
   ],
+  39: [
+    [1, 'ჯერთ ვარდი არ დაგჭნობია', 'metaphor',
+      'მეფემ თავი დამჭკნარ ვარდს შეადარა [36]. ვაზირები იმავე ყვავილით პასუხობენ და მას სიცოცხლეს უბრუნებენ.',
+      'The king compared himself to a faded rose [36]. The viziers answer with the same flower and give it back its life.']
+  ],
   40: [
     [4, 'ლეკვი ლომისა სწორია', 'metaphor',
       'ვაზირები სამეფო ოჯახს ლომების ოჯახად წარმოგვიდგენენ. თუ ღირსება შთამომავლობით გადადის, ასულიც მამის ძალის მემკვიდრეა.',
-      'The viziers turn the royal family into a pride of lions. If courage runs in the family, a daughter can inherit her father’s strength.']
+      'The viziers turn the royal family into a pride of lions. If courage runs in the family, a daughter can inherit her father’s strength.'],
+    [4, 'ლეკვი ლომისა სწორია, ძუ იყოს თუნდა ხვადია', 'proverb',
+      'ლომის ლეკვი თანასწორია, ძუ იქნება თუ ხვადი. ქალის მეფობის დავა ერთი მოკლე სურათით წყდება.',
+      'A lion’s cubs are equal, female or male. One short image settles the question of a woman’s rule.']
   ],
   41: [
     [4, 'წამწამთა ჯარისა', 'metaphor',
       'სტროფის დასაწყისში ავთანდილი სარდალია. ბოლოში მას თინათინის წამწამების ჯარი უტევს. ბაგრატიონი ამ წამწამებში გულისკენ მიმართულ ისრებს ხედავს.',
       'Avtandil begins the stanza in command of an army. By the end he is under attack from an army of eyelashes. Bagrationi sees their arrows aimed at his heart.', 'b:წამწამთა ჯარისა', 'quote']
+  ],
+  42: [
+    [3, 'წყლული გახდის უფრო წყლულად', 'repetition',
+      '„წყლული“ უფრო „წყლულად“ იქცევა. სიტყვის გამეორება ჭრილობას თავიდან ხსნის.',
+      'The wound becomes more of a wound. Repeating the word opens it again.']
   ],
   44: [
     [3, 'ვით მზემან მანათობელმან', 'simile',
@@ -189,7 +271,10 @@ VT.techniques = {
       'Generosity is planted among kings like a tree in Eden. Bagrationi’s description gives the virtue a tall, upright shape and the scent of blossom.', 'b:ალვა'],
     [4, 'რასაცა გასცემ, შენია; რას არა, დაკარგულია', 'contrast',
       'ორი მოკლე ფრაზა საკუთრების ჩვეულ აზრს აბრუნებს. როსტევანის თქმით, შენად რჩება სწორედ ის, რაც ხელიდან გაუშვი.',
-      'Two short clauses reverse the ordinary logic of ownership. In Rostevan’s reckoning the only wealth you keep is what you let go.', 'study']
+      'Two short clauses reverse the ordinary logic of ownership. In Rostevan’s reckoning the only wealth you keep is what you let go.', 'study'],
+    [4, 'რასაცა გასცემ, შენია; რას არა, დაკარგულია!', 'proverb',
+      'გაცემული შენი რჩება, შენახული იკარგება. აფორიზმი საკუთრების ჩვეულ ანგარიშს თავდაყირა აყენებს.',
+      'What you give away stays yours, and what you keep is lost. The aphorism turns the usual reckoning of property upside down.']
   ],
   52: [
     [4, 'მზე თინათინებდა', 'wordplay',
@@ -206,6 +291,11 @@ VT.techniques = {
       'ნებადართულ საჩუქრებს ლაშქარი მეკობრეების სისწრაფით იტაცებს. შედარება წამით სამეფო საგანძურს ნადავლად აქცევს.',
       'The soldiers sweep up gifts like raiders. For a moment the simile turns the freely opened treasury into plunder.']
   ],
+  56: [
+    [3, 'ჰგვანდა სიუხვითა ბუქსა, ზეცით ნაბუქალსა', 'simile',
+      'თინათინის საბოძვარი ქარბუქივით ცვივა. სამეფო განძი უკონტროლო ზეციურ ნალექად იქცევა და ყველას თანაბრად წვდება.',
+      'Tinatin’s gifts come down like a blizzard. Royal treasure turns into weather, reaching everyone alike.']
+  ],
   58: [
     [2, 'ვითა ვეფხი და ლომია', 'simile',
       'ნადიმზე მჯდომ ავთანდილს პოეტი ერთდროულად ორ მტაცებელს ადარებს. უძრავ სურათში უცებ მოძრაობის მოლოდინი ჩნდება.',
@@ -216,6 +306,11 @@ VT.techniques = {
       'უორდროპის შენიშვნით, მეფის სტუმრებს სასმისებს მსახურები უვსებდნენ. ამ ფონზე ისიც იქცევს ყურადღებას, როგორ იღებენ სასმისებს სოგრატი და ავთანდილი მეფესთან მისვლამდე.',
       'Wardrop says attendants would fill the cups of a king’s guests. That detail draws attention to the two men taking their cups before approaching Rostevan.', 'w:1']
   ],
+  61: [
+    [2, 'წახდა საჭურჭლე თქვენი', 'voice',
+      'ვაზირი მეფის დარდს ხუმრობით ხსნის: განძი გაგინიავდაო. ნამდვილი მიზეზი სხვაა და ამ შეცდომას სტროფები მალე გამოასწორებს [63].',
+      'The vizier jokes that the king is gloomy because his treasury is gone. The real reason is different, and we soon hear it [63].']
+  ],
   65: [
     [3, 'შუქსა ველთა მოაფენდა', 'hyperbole',
       'ღიმილისას კბილების გაელვება მთელ ველს ანათებს. ავთანდილის სულ მცირე მოძრაობაც კი პეიზაჟს ცვლის.',
@@ -225,6 +320,16 @@ VT.techniques = {
     [3, 'არ გეწყინოს, არ გაჰრისხდე, არ გასწყრეო', 'repetition',
       'ავთანდილი სამჯერ იმეორებს „არ“-ს, სანამ მეფეს შეეჯიბრება. ყოველი ახალი თხოვნა გვაგრძნობინებს, რამდენად თამამი იქნება მისი სიტყვა.',
       'Avtandil repeats “do not” three times before challenging the king. Each extra plea for patience raises our expectations of how daring he will be.']
+  ],
+  67: [
+    [4, 'თქმა სჯობს სიტყვისა წყნარისა', 'proverb',
+      'წყნარი სიტყვა სჯობს. ავთანდილი თავმდაბლობის წესს სწორედ მაშინ იმოწმებს, როცა მეფეს შეჯიბრში იწვევს.',
+      'Quiet words are better. Avtandil quotes the rule of modesty at the very moment he challenges the king.']
+  ],
+  68: [
+    [4, 'გარდამწყვედელი მისიცა ბურთი და მოედანია', 'metaphor',
+      'სიტყვიერი დავა ბურთსა და მოედანს უნდა მიენდოს. თამაშის ადგილი მსაჯულად იქცევა.',
+      'Let the ball and the field decide. A playing ground becomes the judge of a dispute in words.']
   ]
 };
 

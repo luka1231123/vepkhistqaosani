@@ -50,7 +50,9 @@ Object.assign(VT.devices,{
  personification:['გაპიროვნება','Personification','M12 2a10 10 0 1 0 .01 0ZM8 9h1m6 0h1m-8 5q4 5 8 0'],
  echo:['სიტყვიერი პარალელი','Verbal echo','M2 9h13l-4-4m4 4-4 4m11 2H9l4 4m-4-4 4-4'],
  sound:['ალიტერაცია','Alliteration','M2 10v4m5-8v12m5-15v18m5-15v12m5-8v4'],
- rhyme:['რითმა','Rhyme','M3 4h12m-9 5h9M3 14h12m-9 5h9m4-15h2v15h-2']
+ rhyme:['რითმა','Rhyme','M3 4h12m-9 5h9M3 14h12m-9 5h9m4-15h2v15h-2'],
+ majama:['მაჯამა','Homonym rhyme','M3 5h7v6H3zM14 5h7v6h-7zM6.5 11v3q0 4 5.5 4t5.5-4v-3'],
+ question:['რიტორიკული შეკითხვა','Rhetorical question','M7 8q0-5 5-5t5 5q0 3-3 4.500t-2 3.500M12 20v.5']
 });
 // Keep the compact build output separate from the original editorial notes.
 // For patterned observations the evidence, including each word position,
