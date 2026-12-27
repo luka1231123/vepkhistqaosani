@@ -23,7 +23,7 @@ var T = {
   resume: ['გაგრძელება, სტროფი ', 'Continue at stanza '], mark: ['ჩანიშვნა', 'Bookmark'], unmark: ['სანიშნის მოხსნა', 'Remove bookmark'],
   link: ['ბმულის კოპირება', 'Copy link'], copied: ['დაკოპირდა', 'Copied'], prev: ['წინა თავი', 'Previous chapter'], next: ['შემდეგი თავი', 'Next chapter'],
   stanza: ['სტროფი', 'Stanza'], src: ['თეიმურაზ ბაგრატიონის მიხედვით, გვ. ', 'After Teimuraz Bagrationi, p. '],
-  excerpt: ['დედანი', 'Original Georgian'], shanidze: ['აკაკი შანიძის მიხედვით', 'After Akaki Shanidze'],
+  excerpt: ['დედანი', 'Original Georgian'], editorial: ['სარედაქციო განმარტება', 'Editorial gloss'], shanidze: ['აკაკი შანიძის მიხედვით', 'After Akaki Shanidze'],
   wn: ['უორდროპის შენიშვნა ', 'Wardrop’s note '], whole: ['სტროფის კომენტარი', 'Stanza commentary'],
   find: ['სიტყვა, ფრაზა ან სტროფის ნომერი', 'Word, phrase or stanza number'],
   findhint: ['ეძებეთ ქართულად ან ინგლისურად.', 'Search in Georgian or English.'], loading: ['იტვირთება', 'Loading'],
@@ -51,7 +51,7 @@ function two(a, sep) { return esc(a[0]) + (a[1] ? (sep || ' ') + '<span lang="en
 var pend = {};
 function load(src) {
   return pend[src] || (pend[src] = new Promise(function (ok, no) {
-    var s = document.createElement('script'); s.src = 'data/' + src + '.js?v=11';
+    var s = document.createElement('script'); s.src = 'data/' + src + '.js?v=12';
     s.onload = ok; s.onerror = function () { delete pend[src]; no(new Error(src)); }; document.head.appendChild(s);
   }));
 }
@@ -195,8 +195,8 @@ function stanzaHTML(s) {
 var dictionaryURL = 'https://lev.tsu.ge/liv/vepxvistxaosani.php';
 var commentaryURL = 'https://dspace.nplg.gov.ge/handle/1234/458578';
 function definitionHTML(g) {
-  var gloss = g.d ? '<p lang="ka">' + esc(g.d[1]) + '</p><cite><a href="' + dictionaryURL +
-    '" target="_blank" rel="noopener">' + esc(t('shanidze')) + ' · „' + esc(g.d[0]) + '“</a></cite>' : '';
+  var gloss = g.d ? '<p lang="ka">' + esc(g.d[1]) + '</p><cite>' + (g.ed ? esc(t('editorial')) : '<a href="' + dictionaryURL +
+    '" target="_blank" rel="noopener">' + esc(t('shanidze')) + ' · „' + esc(g.d[0]) + '“</a>') + '</cite>' : '';
   if (!g.ka) return gloss;
   var modern = '<p class="modern" lang="ka">' + esc(g.modern) + '</p>';
   var source = '<cite><a href="' + commentaryURL + '" target="_blank" rel="noopener">' + esc(t('src')) + g.pg + '</a></cite>';

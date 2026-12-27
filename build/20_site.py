@@ -74,11 +74,14 @@ if selected: raise ValueError(f'Unmatched Bagrationi notes: {list(selected)}')
 # Bagrationi comments on individual passages. Never transfer those comments
 # between stanzas. Only explicitly listed dictionary forms can travel.
 forms={}
-with open('text/shanidze.tsv',encoding='utf-8') as source:
-    for row in csv.DictReader(source,delimiter='\t'):
-        for word in row['forms'].split():
-            if word in forms: raise ValueError('Duplicate Shanidze form: '+word)
-            forms[word]=[row['headword'],row['sense']]
+editorial=set()   # old words Shanidze's dictionary leaves out
+for name in ('shanidze','archaic'):
+    with open(f'text/{name}.tsv',encoding='utf-8') as source:
+        for row in csv.DictReader(source,delimiter='\t'):
+            for word in row['forms'].split():
+                if word in forms: raise ValueError('Duplicate form: '+word)
+                forms[word]=[row['headword'],row['sense']]
+                if name=='archaic': editorial.add(word)
 hits=collections.Counter()
 for n,stanza in S.items():
     singles={tuple(g['p']):g for g in notes.get(n,[]) if g['p'] and g['p'][1]==g['p'][2]}
@@ -92,6 +95,7 @@ for n,stanza in S.items():
                 g=dict(p=list(pos),w=w)
                 notes[n].append(g)
             g['d']=forms[w]
+            if w in editorial: g['ed']=1
             if tokens[i:i+2]==['მართ','ოდენ']:
                 g['d']=['მართ','მართ ოდენ — მხოლოდ']
             hits[w]+=1
@@ -165,7 +169,7 @@ quotes=J('text/guide_quotes.json')
 from stanza_notes import collect
 commentary=collect(C,S)
 from interlinear import attach
-attach(C,notes,PA)
+attach(C,notes)
 if not set(map(int,quotes))<=set(S): raise ValueError('Unknown excerpt stanza')
 meta=[]
 for c in C:

@@ -17,6 +17,13 @@ Rebuild from the repository root.
 
 ## Inline meanings
 
-The view menu switches short Georgian meanings on or off. The full dictionary entry remains available on tap. [interlinear.py](build/interlinear.py) checks selected dictionary forms against the modern paraphrases and a 67,118-token comparison sample. Four or more matches in the sample or eight in the prose generally suppress a label. Older senses of familiar words such as წიგნი can override this. Frequent headwords in the poem are labelled at most once per ten stanzas within each chapter. Frequency is a selection aid, not proof of archaism.
+The view menu switches short Georgian meanings on or off. The full dictionary entry remains available on tap. A word counts as archaic when it passes two checks in [interlinear.py](build/interlinear.py).
 
-[ud_counts.tsv](work/text/ud_counts.tsv) contains form and lemma counts for dictionary terms derived from [UD Georgian GLC, Irina Lobzhanidze](https://github.com/UniversalDependencies/UD_Georgian-GLC/tree/r2.17) and [UD Georgian GNC, Paul Meurer](https://github.com/UniversalDependencies/UD_Georgian-GNC/tree/r2.17), release 2.17, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). To refresh, place the six train, dev and test .conllu files together and run `python3 ../build/12_frequency.py /path/to/files` from work/ before rebuilding.
+1. It is rare today. The form and its headword each occur fewer than 25 times per million words in 24.3 million words of modern Georgian web and news text.
+2. It is a known old word, listed in [shanidze.tsv](work/text/shanidze.tsv) or [archaic.tsv](work/text/archaic.tsv).
+
+Rarity alone is not enough, because old endings make common words look rare (კაცსა, მზესა). Familiar words with an older sense, such as წიგნი, are listed by hand in `SHIFTED`. Words whose sense changes between stanzas, such as ზარი and რული, get no label. Headwords found 30 times or more are labelled at most once per ten stanzas within each chapter.
+
+[archaic.tsv](work/text/archaic.tsv) holds 12 old function words, such as მუნ and თვარა, that have no entry in Shanidze’s dictionary. Their meanings are editorial. Each was compared with the paraphrases of the stanzas that use it.
+
+[modern_counts.tsv](work/text/modern_counts.tsv) is derived from the [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download/Georgian) lists `kat-ge_web_2019_1M` and `kat_newscrawl_2016_1M`, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). After adding words, run `python3 ../build/12_frequency.py /path/to/web-words.txt /path/to/news-words.txt` from work/ and rebuild.
