@@ -24,7 +24,7 @@ var T = {
   link: ['ბმულის კოპირება', 'Copy link'], copied: ['დაკოპირდა', 'Copied'], prev: ['წინა თავი', 'Previous chapter'], next: ['შემდეგი თავი', 'Next chapter'],
   stanza: ['სტროფი', 'Stanza'], src: ['თეიმურაზ ბაგრატიონის მიხედვით, გვ. ', 'After Teimuraz Bagrationi, p. '],
   excerpt: ['დედანი', 'Original Georgian'], shanidze: ['აკაკი შანიძის მიხედვით', 'After Akaki Shanidze'],
-  wn: ['უორდროპის შენიშვნა ', 'Wardrop’s note '], whole: ['შენიშვნა მთელ სტროფზე', 'Note on the whole stanza'],
+  wn: ['უორდროპის შენიშვნა ', 'Wardrop’s note '], whole: ['სტროფის კომენტარი', 'Stanza commentary'],
   find: ['სიტყვა, ფრაზა ან სტროფის ნომერი', 'Word, phrase or stanza number'],
   findhint: ['ეძებეთ ქართულად ან ინგლისურად.', 'Search in Georgian or English.'], loading: ['იტვირთება', 'Loading'],
   none: ['ვერაფერი მოიძებნა.', 'Nothing found.'], found: ['ნაპოვნია: ', 'Found: '], first200: [' (ნაჩვენებია პირველი 200)', ' (first 200 shown)'],
@@ -169,26 +169,28 @@ function commentaryHTML(s) {
     if (key === 'bagrationi') h += item.map(function (i) {return gNote(s,i);}).join('');
     if (key === 'variants') h += item.map(variantHTML).join('');
   });
-  return '<details class="stanza-note"><summary>' + (types.length===1 ? noteTypes[types[0]][L] : (L?'Stanza commentary':'სტროფის კომენტარი')+' · '+types.length) +
-    '</summary><div>' + h + '<div class="note-nav"><a href="' + noteLink(s.n) + '">' + (L?'Permalink':'ბმული') +
-    ' ↗</a><a href="#/notes">' + notebookTitle() + '</a></div></div></details>';
+  return '<div class="stanza-note">' + h + '</div>';
 }
-function chapterNotes(st) {
-  var items=st.filter(function (s) { return s.commentary; });
-  return '<details class="chapter-notes"><summary>' + notebookTitle() + ' · ' + items.length + '</summary><div>' +
-    items.map(function (s) { return '<a href="' + noteLink(s.n) + '">' + s.n + '</a>'; }).join('') +
-    '<a href="#/notes">' + (L?'All chapters':'ყველა თავი') + ' →</a></div></details>';
+function openComment(el) {
+  var s = data(el);
+  placeNote(el, t('whole') + ' · ' + s.n, commentaryHTML(s));
+}
+function commentButton(s) {
+  if (!s.commentary) return '';
+  var label = esc(t('whole') + ' · ' + s.n);
+  return '<button type="button" class="whole" aria-haspopup="dialog" title="' + label + '" aria-label="' + label +
+    '"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H10l-6 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 8h10M7 13h7"/></svg></button>';
 }
 function stanzaHTML(s) {
-  var marks = store.get('marks', {}), whole = (s.g || []).some(function (g) { return !g.p; });
+  var marks = store.get('marks', {});
   return '<section class="st' + (marks[s.n] ? ' marked' : '') + '" id="s' + s.n + '" data-n="' + s.n + '">' +
     '<div class="num"><button type="button" class="n" aria-expanded="false" aria-label="' + esc(t('stanza')) + ' ' + s.n + '">' + s.n + '</button>' +
-    (whole ? '<button type="button" class="whole" title="' + esc(t('whole')) + '" aria-label="' + esc(t('whole')) + '">*</button>' : '') + '</div>' +
+    commentButton(s) + '</div>' +
     '<div class="v">' + s.l.map(function (_, i) { var f = s.t && s.t[i][view.face]; var note = s.commentary;
       var cited = note && ((note.language && note.language.line === i+1) ||
         (note.variants || []).some(function (v) { return v.line === i+1; }));
       return '<p class="l' + (cited ? ' cited' : '') + '"' + (f ? ' style="--ls:' + f[0] + 'em;--fs:' + f[1] + '"' : '') + '>' + lineHTML(s, i) + '</p>'; }).join('') + '</div>' +
-    commentaryHTML(s) + '<div class="side"><aside class="sch" aria-live="polite"></aside>' + (s.p ? '<p class="para" lang="ka"><span class="caption">პერიფრაზი</span>' + esc(s.p) + '</p>' : '') + guideHTML(s.quote) + '</div>' + enHTML(s) + '</section>';
+    '<div class="side"><aside class="sch" aria-live="polite"></aside>' + (s.p ? '<p class="para" lang="ka"><span class="caption">პერიფრაზი</span>' + esc(s.p) + '</p>' : '') + guideHTML(s.quote) + '</div>' + enHTML(s) + '</section>';
 }
 var dictionaryURL = 'https://lev.tsu.ge/liv/vepxvistxaosani.php';
 var commentaryURL = 'https://dspace.nplg.gov.ge/handle/1234/458578';
@@ -205,7 +207,7 @@ function definitionHTML(g) {
 }
 function gNote(s, i) {
   var g = s.g[i];
-  return '<div class="note"><b>' + esc(g.w || t('whole')) + '</b>' + definitionHTML(g) + '</div>';
+  return '<div class="note">' + (g.w ? '<b>' + esc(g.w) + '</b>' : '') + definitionHTML(g) + '</div>';
 }
 var cur = [];                         // stanzas of the open chapter
 function data(el) { var n = +el.closest('.st').dataset.n; return cur.filter(function (s) { return s.n === n; })[0]; }
@@ -226,6 +228,7 @@ function placeNote(el, title, html) {
   $('button', explanation).setAttribute('aria-label', t('close'));
   var box = $('.definition', explanation);
   box.innerHTML = html;
+  explanation.classList.toggle('comment-popup', el.classList.contains('whole'));
   explanation.showModal();
   box.scrollTop = 0;
 }
@@ -236,7 +239,7 @@ function openWord(el) {
 function showAll() {
   $$('.st').forEach(function (st) {
     var s = data(st);
-    $('.sch', st).innerHTML = view.all && s.g ? s.g.map(function (g, i) { return gNote(s, i); }).join('') : '';
+    $('.sch', st).innerHTML = view.all && s.g ? s.g.map(function (g, i) { return g.p ? gNote(s, i) : ''; }).join('') : '';
   });
 }
 main.addEventListener('click', function (e) {
@@ -247,8 +250,7 @@ main.addEventListener('click', function (e) {
     var s = data(el), i = +el.dataset.f;
     placeNote(el, t('wn') + i, '<div class="note"><p lang="en">' + footHTML(s.f[i - 1]) + '</p></div>');
   } else if (el.classList.contains('whole')) {
-    var d = data(el);
-    placeNote(el, t('whole'), d.g.map(function (g, i) { return g.p ? '' : gNote(d, i); }).join(''));
+    openComment(el);
   } else if (el.classList.contains('n')) {
     var a = $('.act', st);
     $$('.act').forEach(function (x) { x.remove(); });
@@ -312,9 +314,9 @@ function figHTML(p, link, cover) {
 function refs(x) { return esc(x).replace(/\[(\d+)(?:([–-])(\d+))?\]/g, function (m, a, d, b) { return '<a class="ref" href="#/' + a + '">' + a + (b ? '–' + b : '') + '</a>'; }); }
 function sourcesHTML(list) {
   if (!list || !list.length) return '';
-  return '<details class="works"><summary>' + esc(t('srcs')) + ' · ' + list.length + '</summary><ul>' + list.map(function (x) {
+  return '<div class="works"><h3>' + esc(t('srcs')) + ' · ' + list.length + '</h3><ul>' + list.map(function (x) {
     return '<li><a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.t) + '</a></li>';
-  }).join('') + '</ul></details>';
+  }).join('') + '</ul></div>';
 }
 function studyHTML(c) {
   var title = {Z:['ზ. ხინთიბიძე (2016)','Z. Khintibidze (2016)'], E:['ე. ხინთიბიძე (2009)','E. Khintibidze (2009)']}[c.source] ||
@@ -358,7 +360,7 @@ pages.read = function (n, openNote) {
       cur = st;
       var P = VT.chapters[c.k - 1], N = VT.chapters[c.k + 1], pic = {};
       VT.pics.forEach(function (p) { (pic[p.n] = pic[p.n] || []).push(p); });
-      setPage(headHTML(c.ka, c.en, c.at[0] ? '<p>' + esc(c.at[0]) + '</p>' : '') + '<div class="reading-tools">' + chapterNotes(st) +
+      setPage(headHTML(c.ka, c.en, c.at[0] ? '<p>' + esc(c.at[0]) + '</p>' : '') + '<div class="reading-tools">' + '<a href="#/notes">' + notebookTitle() + '</a> · ' +
         '<button type="button" class="jump-analysis">' + esc(t('an')) + ' ↓</button></div>' +
         st.map(function (s) { return stanzaHTML(s) + (pic[s.n] || []).map(function (p) { return figHTML(p); }).join(''); }).join('') +
         anHTML(VT.an[c.k]) + '<div class="clouds"></div><div class="turn">' + (P ? '<a href="#/' + P.a + '"><span>' + esc(t('prev')) + '</span><b>' + esc(P.ka) + '</b></a>' : '') +
@@ -367,12 +369,12 @@ pages.read = function (n, openNote) {
       if (view.all) showAll();
       positionMeanings();
     }
-    var note = openNote && $('#s' + n + ' .stanza-note');
+    var note = openNote && $('#s' + n + ' .whole');
+    if (!note && n === c.a) window.scrollTo(0, 0); else $('#s' + n).scrollIntoView();
     if (note) {
-      note.open = true;
-      $('summary', note).focus({preventScroll:true});
-      $('#s' + n).scrollIntoView();
-    } else if (n === c.a) window.scrollTo(0, 0); else $('#s' + n).scrollIntoView();
+      note.focus({preventScroll:true});
+      openComment(note);
+    }
     store.set('at', n);
   });
 };
@@ -593,11 +595,9 @@ function changeSetting(k, value) {
   if (['meanings','face','fit','rh','+','-'].indexOf(k)>=0) positionMeanings();
   if (k === 'ui') {
     if (cur.length) {
-      var opened = $$('.stanza-note[open]').map(function (d) { return d.closest('.st').id; });
       var n = cur[0].n, scroll = window.scrollY;
       cur = [];
       pages.read(n).then(function () {
-        opened.forEach(function (id) { $('#' + id + ' .stanza-note').open = true; });
         window.scrollTo(0, st ? $('#' + st.id).getBoundingClientRect().top - y : scroll);
       });
     } else route();

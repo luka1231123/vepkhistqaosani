@@ -393,24 +393,20 @@ svg .en{font-family:Caslon,serif;font-style:italic;fill:var(--ink-2)}
 
 /* Source notes sit below the verse independently of the prose column. */
 .stanza-note{grid-column:2;min-width:0;margin-top:.45rem;font-size:calc(1rem * var(--size));line-height:1.65;overflow-wrap:anywhere}
-.stanza-note summary,.chapter-notes summary{cursor:pointer;color:var(--red);padding:.45rem 0}
-.stanza-note summary{font-family:Gorda,Algeti,serif}
-.stanza-note[open]>div{padding:.6rem 1rem;border-left:2px solid var(--gold-d);background:color-mix(in srgb,var(--paper-2) 45%,transparent)}
 .stanza-note h4{font:1rem/1.5 Gorda,Algeti,serif;color:var(--ochre);margin:1rem 0 .3rem}
 .stanza-note h4:first-child{margin-top:0}
 .stanza-note p,.stanza-note .study{margin:.3rem 0 .55rem;border:0;padding:0}
 .stanza-note small,.note-row small{color:var(--ink-2);display:block;font-size:.91rem}
 .variant dl{display:grid;grid-template-columns:auto 1fr;margin:.5rem 0;gap:.3rem .8rem}
 .variant dt{color:var(--ochre)}.variant dd{margin:0}
-.variant+.variant,.note-nav{border-top:1px solid var(--gold-d);margin-top:1rem;padding-top:.5rem}
-.note-nav,.note-filter,.chapter-notes>div{display:flex;gap:.4rem 1rem;flex-wrap:wrap;justify-content:center}
+.variant+.variant{border-top:1px solid var(--gold-d);margin-top:1rem;padding-top:.5rem}
+.note-filter{display:flex;gap:.4rem 1rem;flex-wrap:wrap;justify-content:center}
 .note-nav{font-size:.92rem;justify-content:space-between}
-.note-filter a,.chapter-notes a{padding:.35rem}
+.note-filter a{padding:.35rem}
 .note-filter [aria-current]{background:var(--paper-2);text-decoration:none;color:var(--red)}
 .note-row{display:grid;grid-template-columns:3rem 1fr;padding:.75rem 0;border-top:1px solid var(--paper-2);text-decoration:none}
 .note-row small{grid-column:2}.note-row span{color:var(--ink)}.note-row:hover span{text-decoration:underline}
 @media(max-width:560px){.stanza-note{grid-column:1}.variant dl{grid-template-columns:1fr}}
-.st:has(>.stanza-note[open]) .l.cited{box-shadow:-3px 0 var(--gold-d);background:color-mix(in srgb,var(--gold-d) 11%,transparent)}
 .stanza-note .note{border-color:var(--gold-d);padding:.65rem 0}
 .stanza-note .note:first-child,.stanza-note h4+.note{border:0}
 .stanza-note .historical summary{color:var(--ochre);font:inherit}
@@ -421,8 +417,20 @@ svg .en{font-family:Caslon,serif;font-style:italic;fill:var(--ink-2)}
 .meanings .glossed .underword{display:block;position:absolute;bottom:.15rem;left:0;width:max-content;white-space:nowrap;font:clamp(.75rem,.61em,1rem)/1.2 Algeti,serif;color:#65625e;letter-spacing:normal;text-indent:0;text-align:left;text-align-last:left;pointer-events:none;user-select:none}
 .night .glossed .underword{color:#b4b1ad}
 .underword:before{content:attr(data-meaning)}
-.ana .edition,.works summary,.guide small,.stanza-note small{font: .92rem/1.55 Algeti,Caslon,serif;color:var(--ink-2)}
-.works summary{cursor:pointer;color:var(--ochre)}
+.ana .edition,.guide small,.stanza-note small{font: .92rem/1.55 Algeti,Caslon,serif;color:var(--ink-2)}
 .stanza-note small a,.guide small a,.edition a{color:var(--ochre);text-decoration-thickness:1px;text-underline-offset:.18em}
 [id^="source-"]{scroll-margin-top:6rem}
 [id^="source-"]:focus{outline:2px solid var(--gold-d);outline-offset:.25rem}
+
+.num .whole{display:inline-flex;align-items:center;justify-content:center;color:var(--ochre);vertical-align:middle}
+.num .whole:hover,.num .whole.on{color:var(--red);background:var(--paper-2);border-radius:50%}
+.comment-popup .stanza-note .note b{display:block}
+.comment-popup .stanza-note .note{font-size:inherit}
+#explanation.comment-popup::backdrop{background:#10182026}
+@media(min-width:761px){
+ #explanation.comment-popup{margin:auto 1rem auto auto;width:min(29rem,37vw)}
+ #explanation.comment-popup .definition{max-height:75dvh}
+}
+@media(max-width:760px){
+ #explanation.comment-popup{margin:auto 0 0;width:100%;max-width:none;border-radius:14px 14px 0 0}
+}
