@@ -164,6 +164,8 @@ chm=J('chapters.json',[]); chm={c['k']:c for c in chm}
 quotes=J('text/guide_quotes.json')
 from stanza_notes import collect
 commentary=collect(C,S)
+from interlinear import attach
+attach(C,notes,PA)
 if not set(map(int,quotes))<=set(S): raise ValueError('Unknown excerpt stanza')
 meta=[]
 for c in C:
@@ -198,6 +200,7 @@ for n in sorted(notes):
         if not g.get('ka') and key in displayed: continue
         displayed.add(key)
         glx.append(dict(g,w=w,n=n,p=None))
+        glx[-1].pop("inline",None)
 glx.sort(key=lambda g:(geo(g['w']),g['n']))
 pics=[p for p in J('pics.json',[]) if p.get('n') and p.get('confidence')!='low']
 index=[[n,list(commentary[n]),S[n]['l'][0]] for n in sorted(commentary)]

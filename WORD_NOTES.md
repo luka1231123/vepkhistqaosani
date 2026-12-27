@@ -14,3 +14,9 @@ Rebuild from the repository root.
 (cd work && uv run --with fonttools --with brotli python ../build/20_site.py)
 (cd build && python3 30_extra.py)
 ```
+
+## Inline meanings
+
+The view menu switches short Georgian meanings on or off. The full dictionary entry remains available on tap. [interlinear.py](build/interlinear.py) checks selected dictionary forms against the modern paraphrases and a 67,118-token comparison sample. Four or more matches in the sample or eight in the prose generally suppress a label. Older senses of familiar words such as წიგნი can override this. Frequent headwords in the poem are labelled at most once per ten stanzas within each chapter. Frequency is a selection aid, not proof of archaism.
+
+[ud_counts.tsv](work/text/ud_counts.tsv) contains form and lemma counts for dictionary terms derived from [UD Georgian GLC, Irina Lobzhanidze](https://github.com/UniversalDependencies/UD_Georgian-GLC/tree/r2.17) and [UD Georgian GNC, Paul Meurer](https://github.com/UniversalDependencies/UD_Georgian-GNC/tree/r2.17), release 2.17, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). To refresh, place the six train, dev and test .conllu files together and run `python3 ../build/12_frequency.py /path/to/files` from work/ before rebuilding.

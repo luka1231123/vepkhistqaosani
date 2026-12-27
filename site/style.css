@@ -414,3 +414,15 @@ svg .en{font-family:Caslon,serif;font-style:italic;fill:var(--ink-2)}
 .stanza-note .note{border-color:var(--gold-d);padding:.65rem 0}
 .stanza-note .note:first-child,.stanza-note h4+.note{border:0}
 .stanza-note .historical summary{color:var(--ochre);font:inherit}
+
+/* Keep the poem's spacing and baseline. Only a glossed line gets extra depth. */
+.underword{display:none}
+.meanings .glossed{position:relative;display:inline-block;text-indent:0;--gap:max(1.1rem,.95em);padding-bottom:calc(var(--gap) * (1 + var(--tier,0)))}
+.meanings .glossed .underword{display:block;position:absolute;bottom:.15rem;left:0;width:max-content;white-space:nowrap;font:clamp(.75rem,.61em,1rem)/1.2 Algeti,serif;color:#65625e;letter-spacing:normal;text-indent:0;text-align:left;text-align-last:left;pointer-events:none;user-select:none}
+.night .glossed .underword{color:#b4b1ad}
+.underword:before{content:attr(data-meaning)}
+.ana .edition,.works summary,.guide small,.stanza-note small{font: .92rem/1.55 Algeti,Caslon,serif;color:var(--ink-2)}
+.works summary{cursor:pointer;color:var(--ochre)}
+.stanza-note small a,.guide small a,.edition a{color:var(--ochre);text-decoration-thickness:1px;text-underline-offset:.18em}
+[id^="source-"]{scroll-margin-top:6rem}
+[id^="source-"]:focus{outline:2px solid var(--gold-d);outline-offset:.25rem}
