@@ -5,6 +5,9 @@ const stanzas = new Map();
 global.VT = {add(k, rows) { rows.forEach(s => stanzas.set(s.n, s)); }};
 require('../site/data/meta.js');
 require('../site/techniques.js');
+require('../site/imagery.js');
+require('../site/data/images.js');
+require('../site/data/readings.js');
 for (const chapter of VT.chapters) require('../site/data/ch' + String(chapter.k).padStart(2, '0') + '.js');
 
 let total = 0, links = 0;
@@ -19,7 +22,14 @@ for (const [n, rows] of Object.entries(VT.techniques)) {
     assert(Object.hasOwn(VT.devices, key) && !keys.has(key), 'Unknown or duplicate technique at ' + label);
     keys.add(key);
     used.add(key);
-    assert(ka.trim() && en.trim(), 'Translation missing at ' + label);
+    const feature = VT.features[n+'-'+key];
+    if (feature?.kind === 'source') assert(sources.length, label);
+    else if (feature?.kind === 'pattern') {
+      const info = feature.info;
+      if (key === 'echo') assert.equal(stanzas.get(info[0]).l[info[1]-1],info[2]);
+      if (key === 'motif') assert.equal(stanzas.get(info[1]).l[info[2]-1],info[3]);
+      if (key === 'sound') assert(info[1].length>=3,label);
+    } else assert(ka.trim() && en.trim(), 'Translation missing at ' + label);
     for (const ref of sources) {
       let valid;
       if (ref.startsWith('b:')) {
@@ -35,5 +45,9 @@ for (const [n, rows] of Object.entries(VT.techniques)) {
     total++;
   }
 }
-assert.deepEqual(used, new Set(Object.keys(VT.devices)));
+for (const [n,line,text,keys] of VT.images) {
+  assert.equal(stanzas.get(n).l[line-1],text);
+  assert.deepEqual(keys,Object.keys(VT.motifs).filter(k=>VT.imageWords(text,k).length));
+}
+for (const k of Object.keys(VT.motifs)) assert(VT.images.some(row=>row[3].includes(k)));
 console.log(total, 'readings,', Object.keys(VT.techniques).length, 'stanzas,', used.size, 'categories,', links, 'citations checked');

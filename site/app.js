@@ -222,23 +222,119 @@ function annotationsHTML(s) {
     label + ' · ' + s.n + '">' + deviceIcon('sources') + '<span>' + label + '</span></button>');
   return controls.length ? '<div class="annotations">' + controls.join('') + '</div>' : '';
 }
+function imageryTitle() { return L ? 'Recurring imagery' : 'განმეორებადი სახეები'; }
+function sign(key) {
+  return '<svg class="sign" aria-hidden="true" viewBox="0 0 24 24"><path d="' + VT.motifs[key][3] + '"/></svg>';
+}
+function imageryLink() {
+  return '<a class="image-link" href="#/imagery">' + sign('sun') + imageryTitle() + '</a>';
+}
+function locator(n,line) { return n + '.' + line; }
+function lineLink(n,line,key) { return '#/' + n + '/image/' + key + '/' + line; }
+function motifLinks(s,line) {
+  var links = Object.keys(VT.motifs).filter(k => VT.imageWords(s.l[line-1],k).length).map(k =>
+    '<a href="#/imagery/'+k+'/'+locator(s.n,line)+'">'+sign(k)+VT.motifs[k][L]+' →</a>');
+  return links.length ? '<div class="motif-links">'+ links.join('') + '</div>' : '';
+}
+function colourLine(text, keys) {
+  var end=0, html='';
+  var matches = keys.flatMap(k => VT.imageWords(text,k)).sort((a,b)=>a.index-b.index);
+  for(const m of matches) {
+    html+=esc(text.slice(end,m.index))+'<mark>'+esc(m[0])+'</mark>';
+    end=m.index+m[0].length;
+  }
+  return html+esc(text.slice(end));
+}
+function citedWords(el,line,start,length) {
+  var offset=0;
+  return $$('.l:nth-child('+line+') .w',el.closest('.st')).filter(function(word) {
+    var end=offset+word.textContent.length;
+    var match=start>=0 && end>start && offset<start+length;
+    offset=end+1;
+    return match;
+  });
+}
+function openImage(section,s,key,line) {
+  var text=s.l[line-1], found=text && VT.imageWords(text,key);
+  if (!found || !found.length) return;
+  var el=$('.l:nth-child('+line+')',section);
+  el.tabIndex=-1;
+  var words=found.flatMap(m=>citedWords(el,line,m.index,m[0].length));
+  var related=(VT.techniques[s.n]||[]).filter(r=>r[0]===line).map(r=>
+    '<a href="'+noteLink(s.n)+'/'+r[2]+'">'+deviceIcon(r[2])+VT.devices[r[2]][L]+'</a>');
+  var title=VT.motifs[key][L]+' · '+locator(s.n,line);
+  var html='<div class="stanza-note"><blockquote lang="ka">'+colourLine(text,[key])+'</blockquote>'+
+    '<div class="motif-links"><a href="#/imagery/'+key+'/'+locator(s.n,line)+'">'+sign(key)+
+    (L?'Compare passages':'შეადარეთ ტაეპები')+' →</a>'+related.join('')+
+    ($('.whole',section)?'<a href="'+noteLink(s.n)+'">'+(L?'Sources':'წყაროები')+'</a>':'')+'</div></div>';
+  placeNote(el,title,html,'motif',words);
+}
+function patternHTML(s,row,info) {
+  var [line,phrase,key]=row, text=s.l[line-1];
+  function highlighted(value,part) {
+    var i=value.indexOf(part);
+    return esc(value.slice(0,i))+'<mark>'+esc(part)+'</mark>'+esc(value.slice(i+part.length));
+  }
+  function compare(n,j,first,second,lead) {
+    return '<p>'+lead+'</p><div class="parallel"><span>'+locator(s.n,line)+'</span><span lang="ka">'+first+
+      '</span><a href="#/'+n+'">'+locator(n,j)+' ↗</a><span lang="ka">'+second+'</span></div>';
+  }
+  if(key==='echo') {
+    var [n,j,other,part]=info;
+    return compare(n,j,highlighted(text,phrase),highlighted(other,part),
+      L?'The same sequence of words occurs in both lines. Read what comes immediately before and after it.':
+      'სიტყვების ერთი და იგივე წყობა ორ ტაეპში გვხვდება. შეადარეთ, რა უძღვის და რა მოსდევს მას.');
+  }
+  if(key==='motif') {
+    var [pair,n,j,other]=info;
+    var label=pair.map(k=>VT.motifs[k][L]).join(' · ');
+    return compare(n,j,colourLine(text,pair),colourLine(other,pair),'<b>'+label+'</b> — '+
+      (L?'These images share a line twice here. How does the relationship between them change?':'ორივე ტაეპში ორი სახე ერთმანეთის გვერდითაა. როგორ იცვლება მათი კავშირი?'))+
+      '<a class="compare-link" href="#/imagery/'+pair[0]+'/'+locator(s.n,line)+'/'+locator(n,j)+'">'+
+      (L?'Compare in context':'შედარება კონტექსტში')+' →</a>';
+  }
+  if(key==='rhyme') {
+    var [tail,ends]=info;
+    return '<p>'+(L?'All four lines end in the same sequence of '+tail.length+' letters. Listen for the point where each word joins the rhyme.':
+      'ოთხივე ტაეპის ბოლო '+tail.length+' ასო ემთხვევა ერთმანეთს. დააკვირდით, სად იწყება თითოეულ სიტყვაში საერთო ჟღერადობა.')+
+      '</p><div class="endings" lang="ka">'+ends.map(w=>'<span>'+esc(w.slice(0,-tail.length))+'<mark>'+esc(tail)+'</mark></span>').join('')+'</div>';
+  }
+  var [token,at,previous]=info;
+  if(previous) return compare(s.n,line-1,highlighted(text,token),highlighted(previous,token),
+    L?'Two consecutive lines start with the same word. Notice where the second line takes a different turn.':
+      'ზედიზედ ორი ტაეპი ერთი სიტყვით იწყება. სად იცვლის მეორე ტაეპი მიმართულებას?');
+  var i=0, sound=key==='sound';
+  var verse=esc(text).replace(/[ა-ჶ]+/g,function(w){
+    if(!at.includes(i++)) return w;
+    return '<mark>'+token+'</mark>'+w.slice(token.length);
+  });
+  var half=(text.match(/[აეიოუ]/g)||[]).length/2, split=0;
+  for (const m of text.matchAll(/[აეიოუ]/g)) if(--half===0) {split=m.index;break;}
+  var positions=Array.from(text.matchAll(/[ა-ჶ]+/g)).filter((_,j)=>at.includes(j));
+  var side=positions[0].index>split?2:positions.at(-1).index<=split?1:0;
+  var phraseLabel=sound ? (L?'words beginning with':'სიტყვა იწყება ბგერით') : (L?'occurrences of':'გამეორება');
+  var location=L?['across both halves','in the first half','in the second half']:['ორივე ნახევარში','პირველ ნახევარში','მეორე ნახევარში'];
+  return '<div class="sound-line" lang="ka">'+verse+'</div><p>'+at.length+' '+phraseLabel+' „'+token+'“ · '+location[side]+
+    '</p><p>'+(sound?(L?'Read the marked sounds aloud. How close together are the attacks of the consonant?':'წაიკითხეთ ხმამაღლა. რა მანძილითაა დაშორებული ერთმანეთისგან მონიშნული თანხმოვნები?'):
+    (L?'Read only the words after each return. What changes while the repeated word stays in place?':'წაიკითხეთ მხოლოდ ის სიტყვები, რომლებიც გამეორებას მოსდევს. რა იცვლება ყოველ ჯერზე?'))+'</p>';
+}
 function openTechnique(el) {
   var s = data(el), key = el.dataset.device;
   var row = VT.techniques[s.n].find(function (r) { return r[2] === key; });
   var line = row[0], phrase = row[1], text = s.l[line - 1];
-  var start = text.indexOf(phrase), offset = 0;
-  var words = $$('.l:nth-child(' + line + ') .w', el.closest('.st')).filter(function (word) {
-    var end = offset + word.textContent.length;
-    var match = start >= 0 && end > start && offset < start + phrase.length;
-    offset = end + 1;
-    return match;
-  });
+  var words=citedWords(el,line,text.indexOf(phrase),phrase.length);
+  var feature=VT.features[s.n+'-'+key];
+  var kind=feature?.kind;
+  var patterned=kind==='pattern', attributed=kind==='source';
   var title = VT.devices[key][L] + ' · ' + s.n + (L ? ', line ' : ', ტაეპი ') + line;
-  var html = '<div class="stanza-note"><blockquote lang="ka">„' + esc(phrase) + '“</blockquote>' +
-    '<p lang="' + (L ? 'en' : 'ka') + '">' + refs(row[3 + L]) + '</p>' +
-    '<div class="byline"><span>' + (L ? 'Editorial reading' : 'სარედაქციო კომენტარი') + '</span>' +
+  var label=patterned?(L?'Text pattern · automatic':'ავტომატურად გამოვლენილი ფორმა'):
+    attributed?(L?'Source commentary':'წყაროს კომენტარი'):(L?'Editorial reading':'სარედაქციო კომენტარი');
+  var html = '<div class="stanza-note">' + (patterned ? patternHTML(s,row,feature.info) :
+    '<blockquote lang="ka">„' + esc(phrase) + '“</blockquote>' +
+    (attributed ? '' : '<p lang="' + (L ? 'en' : 'ka') + '">' + refs(row[3 + L]) + '</p>')) +
+    '<div class="byline"><span>' + label + '</span>' +
     '<a href="#/techniques/' + key + '">' + (L ? 'More examples' : 'სხვა მაგალითები') + ' →</a></div>' +
-    row.slice(5).map(function (ref) { return sourceHTML(s, ref); }).join('') + '</div>';
+    row.slice(5).map(function (ref) { return sourceHTML(s, ref, attributed); }).join('') + motifLinks(s,line) + '</div>';
   placeNote(el, title, html, key, words);
 }
 function stanzaHTML(s) {
@@ -409,7 +505,7 @@ function headHTML(ka, en, extra) {
   return '<div class="head"><div class="band"></div><h1>' + esc(ka) + '</h1>' + (en ? '<p lang="en">' + esc(en) + '</p>' : '') + (extra || '') + '</div>';
 }
 function tocHTML() {
-  return '<p class="tonums"><a href="#/techniques">' + techniqueTitle() + '</a> · <a href="#/notes">' + notebookTitle() + '</a> · <a href="#/numbers">' + esc(t('nums')) + '</a></p><ol class="toc">' + VT.chapters.map(function (c) {
+  return '<p class="tonums">' + imageryLink() + ' · <a href="#/techniques">' + techniqueTitle() + '</a> · <a href="#/notes">' + notebookTitle() + '</a> · <a href="#/numbers">' + esc(t('nums')) + '</a></p><ol class="toc">' + VT.chapters.map(function (c) {
     return '<li><span>' + c.a + '</span><a href="#/' + c.a + '">' + esc(c.ka) + (c.en ? '<em lang="en">' + esc(c.en) + '</em>' : '') + '</a></li>';
   }).join('') + '</ol>';
 }
@@ -463,7 +559,7 @@ pages.title = function () {
     (pic ? figHTML(pic, true, true) : '') + '</div><div class="head"><div class="band"></div><h2>' + esc(t('contents')) + '</h2></div>' + tocHTML());
 };
 pages.contents = function () { setPage(headHTML('სარჩევი', 'Contents') + tocHTML(), t('contents')); };
-pages.read = function (n, openNote, device) {
+pages.read = function (n, openNote, device, imageLine) {
   var c = chOf(n);
   if (!c) return setPage('<div class="plain"><p>' + esc(t('missing')) + '</p></div>');
   return chapter(c.k).then(function (st) {
@@ -473,7 +569,7 @@ pages.read = function (n, openNote, device) {
       VT.pics.forEach(function (p) { (pic[p.n] = pic[p.n] || []).push(p); });
       setPage(headHTML(c.ka, c.en, c.at[0] ? '<p>' + esc(c.at[0]) + '</p>' : '') + '<div class="reading-tools">' + '<a href="#/notes">' + notebookTitle() + '</a> · ' +
         (st.some(function (s) { return VT.techniques[s.n]; }) ? '<a href="#/techniques">' + techniqueTitle() + '</a> · ' : '') +
-        '<button type="button" class="jump-analysis">' + esc(t('an')) + ' ↓</button></div>' +
+        imageryLink() + ' · <button type="button" class="jump-analysis">' + esc(t('an')) + ' ↓</button></div>' +
         st.map(function (s) { return stanzaHTML(s) + (pic[s.n] || []).map(function (p) { return figHTML(p); }).join(''); }).join('') +
         anHTML(VT.an[c.k]) + '<div class="clouds"></div><div class="turn">' + (P ? '<a href="#/' + P.a + '"><span>' + esc(t('prev')) + '</span><b>' + esc(P.ka) + '</b></a>' : '') +
         (N ? '<a href="#/' + N.a + '"><span>' + esc(t('next')) + '</span><b>' + esc(N.ka) + '</b></a>' : '') + '</div>', c.ka);
@@ -484,7 +580,10 @@ pages.read = function (n, openNote, device) {
     var section = $('#s' + n);
     var note = openNote && ($$('[data-device]', section).find(function (b) { return b.dataset.device === device; }) || $('.whole', section));
     if (!note && n === c.a) window.scrollTo(0, 0); else $('#s' + n).scrollIntoView();
-    if (note) {
+    if (imageLine && Object.hasOwn(VT.motifs,device)) {
+      section.scrollIntoView();
+      openImage(section,st.find(s=>s.n===n),device,imageLine);
+    } else if (note) {
       note.focus({preventScroll:true});
       if (note.dataset.device) openTechnique(note); else openComment(note, device || '');
     }
@@ -545,9 +644,81 @@ pages.words = function (letter) {
     $('.abc').addEventListener('click', function (e) { if (e.target.matches('button')) location.hash = '#/words/' + encodeURIComponent(e.target.textContent); });
   });
 };
+pages.imagery = function (key, a, b) {
+  if (!Object.hasOwn(VT.motifs,key)) key='sun';
+  var path=location.hash;
+  return load('images').then(function(){
+    if (path!==location.hash) return;
+    var entry=VT.motifs[key], rows=VT.images.filter(r=>r[3].includes(key));
+    var id=r=>locator(r[0],r[1]);
+    var first=rows.find(r=>id(r)===a);
+    var second=first && rows.find(r=>id(r)===b && r!==first);
+    var base='#/imagery/'+key;
+    var tabs=Object.keys(VT.motifs).map(k=>'<a href="#/imagery/'+k+'"'+(k===key?' aria-current="page"':'')+'>'+
+      sign(k)+VT.motifs[k][L]+'<small>'+VT.images.filter(r=>r[3].includes(k)).length+'</small></a>').join('');
+    function view(r) {
+      return '<a class="verse-link" href="'+lineLink(r[0],r[1],key)+'">'+id(r)+' ↗</a>';
+    }
+    function card(r) {
+      var c=chOf(r[0]);
+      return '<article><div>'+view(r)+' · '+esc(L?c.en:c.ka)+'</div><p lang="ka">'+colourLine(r[2],[key])+
+        '</p><details><summary>'+(L?'Full stanza':'სრული სტროფი')+'</summary><div id="context-'+r[0]+'-'+r[1]+'"></div></details></article>';
+    }
+    var compare=first?'<div class="compare-box">'+card(first)+(second?card(second):'<p>'+(L?'Choose a second line below.':'ქვემოთ აირჩიეთ მეორე ტაეპი.')+'</p>')+
+      '</div><div class="reset-pair">'+(second?'<a href="'+base+'/'+id(first)+'">'+(L?'Change second line':'მეორე ტაეპის შეცვლა')+'</a> · ':'')+
+      '<a href="'+base+'">'+(L?'Clear selection':'არჩევის გაუქმება')+'</a></div>':'';
+    var chapters=VT.chapters.filter(c=>rows.some(r=>r[0]>=c.a&&r[0]<=c.b));
+    var maximum=Math.max(...VT.chapters.map(c=>rows.filter(r=>r[0]>=c.a&&r[0]<=c.b).length));
+    var bars=VT.chapters.map(c=>{
+      var num=rows.filter(r=>r[0]>=c.a&&r[0]<=c.b).length;
+      var label=esc((L?c.en:c.ka)+' · '+num);
+      return '<button type="button" title="'+label+'" aria-label="'+label+'" data-chapter="'+c.k+'" '+(num?'':'disabled')+
+        ' style="--density:'+(num?Math.max(10,100*num/maximum):2)+'%"></button>';
+    }).join('');
+    var menu='<select aria-label="'+(L?'Chapter':'თავი')+'"><option value="">'+(L?'All chapters':'ყველა თავი')+'</option>'+
+      chapters.map(c=>'<option value="'+c.k+'">'+c.k+' · '+esc(L?c.en:c.ka)+'</option>').join('')+'</select>';
+    setPage(headHTML('განმეორებადი სახეები','Recurring imagery')+'<div class="explorer"><div class="image-tabs">'+tabs+'</div>'+
+      '<h2>'+sign(key)+entry[L]+'</h2><p>'+refs(entry[4+L])+'</p>'+compare+
+      '<div class="distribution">'+bars+'</div><div class="selection">'+menu+'<output aria-live="polite"></output></div>'+
+      '<small>'+(L?'Counts show lines with selected Georgian word forms, including literal uses. Select two lines to compare them.':'დათვლილია ტაეპები შერჩეული სიტყვაფორმებით, პირდაპირი მნიშვნელობის ჩათვლით. შესადარებლად აირჩიეთ ორი ტაეპი.')+
+      '</small><div class="occurrences"></div></div>', imageryTitle());
+    [first,second].filter(Boolean).forEach(r=>{
+      var target=$('#context-'+r[0]+'-'+r[1]);
+      chapter(chOf(r[0]).k).then(st=>{
+        var s=st.find(s=>s.n===r[0]);
+        target.innerHTML='<p lang="ka">'+s.l.map(l=>colourLine(l,[key])).join('<br>')+'</p>'+
+          '<p class="aen" lang="en">'+esc((s.e||'').replace(/⟦\d+⟧|_/g,''))+'</p>'+
+          (VT.techniques[s.n]||[]).map(row=>'<a href="'+noteLink(s.n)+'/'+row[2]+'">'+VT.devices[row[2]][L]+'</a>').join(' · ')+
+          (sourceRefs(s).length?' <a href="'+noteLink(s.n)+'">'+(L?'Sources':'წყაროები')+'</a>':'');
+      },()=>target.textContent=t('fail'));
+    });
+    var select=$('.selection select');
+    function list(){
+      var c=select.value===''?null:VT.chapters[+select.value];
+      var filtered=rows.filter(r=>!c||(r[0]>=c.a&&r[0]<=c.b));
+      $$('.distribution button').forEach(el=>el.setAttribute('aria-pressed',String(select.value===el.dataset.chapter)));
+      $('.selection output').textContent=filtered.length+(L?' lines':' ტაეპი');
+      var prev;
+      $('.occurrences').innerHTML=filtered.map(r=>{
+        var chapter=chOf(r[0]), h=prev!==chapter?'<h3>'+esc(L?chapter.en:chapter.ka)+'</h3>':'';
+        prev=chapter;
+        var url=base+'/'+(first && first!==r?id(first)+'/':'')+id(r);
+        return h+'<div class="occurrence">'+view(r)+'<span lang="ka">'+colourLine(r[2],[key])+'</span>'+
+          (r===first || r===second?'<span>✓</span>':'<a href="'+url+'" aria-label="'+(L?'Compare ':'შედარება ')+id(r)+'">'+(L?'Compare':'შედარება')+' +</a>')+'</div>';
+      }).join('');
+    }
+    select.onchange=list;
+    $('.distribution').onclick=e=>{
+      if(e.target.matches('button')) {select.value=select.value===e.target.dataset.chapter?'':e.target.dataset.chapter; list();}
+    };
+    list();
+    if(first) $('.explorer h2').scrollIntoView(); else window.scrollTo(0,0);
+  });
+};
 pages.techniques = function (type) {
   if (!Object.prototype.hasOwnProperty.call(VT.devices,type)) type = '';
   var filters = [''].concat(Object.keys(VT.devices)).map(function (key) {
+    if (key && !Object.values(VT.techniques).some(rows=>rows.some(row=>row[2]===key))) return '';
     return '<a href="#/techniques' + (key ? '/' + key : '') + '"' + (key === type ? ' aria-current="page"' : '') + '>' +
       (key ? deviceIcon(key) + VT.devices[key][L] : (L ? 'All' : 'ყველა')) + '</a>';
   }).join('');
@@ -564,7 +735,7 @@ pages.techniques = function (type) {
         '<span lang="ka">' + esc(row[1]) + '</span><small>' + deviceIcon(key) + VT.devices[key][L] + '</small></a>';
     });
   });
-  setPage(headHTML('მხატვრული ხერხები','Literary techniques') + '<div class="plain trail"><div class="note-filter">' +
+  setPage(headHTML('მხატვრული ხერხები','Literary techniques') + '<div class="reading-tools">'+imageryLink()+'</div><div class="plain trail"><div class="note-filter">' +
     filters + '</div>' + list + '</div>', techniqueTitle());
   window.scrollTo(0,0);
 };
@@ -576,7 +747,7 @@ pages.notes = function (type) {
       (k ? noteTypes[k][L] : (L?'All':'ყველა')) + '</a>';
   }).join('');
   setPage(headHTML('სტროფების კომენტარები','Stanza commentary') +
-    '<div class="reading-tools"><a href="#/techniques">' + techniqueTitle() + '</a></div>' +
+    '<div class="reading-tools">'+imageryLink()+' · <a href="#/techniques">' + techniqueTitle() + '</a></div>' +
     '<div class="plain"><div class="note-filter">' + nav + '</div><p class="hint">' + rows.length + (L ? ' stanzas' : ' სტროფი') + '</p>' +
     rows.map(function (x) {
       return '<a class="note-row" href="' + noteLink(x[0]) + (type ? '/' + type : '') + '"><b>' + x[0] + '</b><span lang="ka">' + esc(x[2]) +
@@ -632,8 +803,8 @@ function route() {
   $$('nav a').forEach(function (a) { if (a.getAttribute('href') === '#/' + p[0]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (h === 'main') return;
   if (!/^\d+$/.test(p[0])) cur = [];
-  if (!h) r = pages.title(); else if (/^\d+$/.test(p[0])) r = pages.read(+p[0], p[1] === 'note', p[2]);
-  else if (pages[p[0]] && p[0] !== 'read' && p[0] !== 'title') r = pages[p[0]](p[1]); else r = setPage('<div class="plain"><p>' + esc(t('missing')) + '</p></div>');
+  if (!h) r = pages.title(); else if (/^\d+$/.test(p[0])) r = pages.read(+p[0], p[1] === 'note', p[2], p[1]==='image'?+p[3]:0);
+  else if (pages[p[0]] && p[0] !== 'read' && p[0] !== 'title') r = pages[p[0]](p[1],p[2],p[3]); else r = setPage('<div class="plain"><p>' + esc(t('missing')) + '</p></div>');
   if (!/^\d+$/.test(p[0]) && !p[1]) window.scrollTo(0, 0);
   if (r && r.catch) r.catch(function (e) { if (window.console) console.error(e); fail(); });
 }

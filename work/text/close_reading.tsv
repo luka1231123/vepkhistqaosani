@@ -1,0 +1,329 @@
+# @last chapter of each release. Stanza:lemma + category selects a Bagrationi passage. For a whole stanza add the line.
+# Stanza.line + category + Georgian + English + optional source keys. A third field of study selects the attributed study.
+@6
+74:რიდე	custom
+78:ნატერფალნი	hyperbole
+79:სისხლი ისხეს	custom
+79:	wordplay	4
+83:მიწითა დასვრილი	custom
+84.3	simile	მეფის სიხარულს სატრფიალო ლექსის წყვილი გამოხატავს. ბულბულისა და ვარდის ადგილას აქ გამზრდელი და გაზრდილი დგანან.	The familiar lovers of lyric verse, nightingale and rose, here express the affection of a king for his ward.
+85.4	voice	თამაშიდან მზერა წყლის პირზე გადადის. ამავე ადგილას მომდევნო სტროფის პირველი სიტყვა „ნახეს“ უცნობ მოყმეს აღმოგვაჩენინებს.	The hunters’ gaze settles on the water. The next stanza begins with “they saw”, and the stranger comes into focus in that very spot.
+86:ვარდი დაეთრთვილა	metaphor
+86.4	contrast	სახეზე თრთვილია, გულში კი ცრემლი დუღს. გლოვის სიდიდეს ერთ ტაეპში ორი საპირისპირო ტემპერატურით ვგრძნობთ.	Frost on the face, boiling tears in the heart. In a single line grief can both freeze and scald.
+87:გარე-თმა ვეფხის ტყავისა	symbol
+87:ნაჭედი მათრახი	custom
+89:ჰგია	hyperbole
+91.4	simile	ცრემლი გუბდება და შემდეგ გადმოდის. სახეზე ახლა მთელი წყალსატევის მოძრაობა ეტევა.	Tears gather and spill like dammed water. A face takes on the scale of a reservoir.
+92.1	personification	გონება ქარივით სხვაგან ქრის. ბაგრატიონის მიერ შემოთავაზებულ ვარიანტში მოძრაობის ეს განცდა იცვლება.	The mind blows elsewhere like wind. Try the alternative verb proposed by Bagrationi and listen for what happens to that motion.	b:სხვაგან ქრის მისი გონება
+100.3	contrast	მიწაში ჩაძრომა და ცაში აფრენა საპირისპირო ვარაუდებია. ორივე გვიჩვენებს, რა ცოტა იციან თვითმხილველებმა.	The witnesses imagine two opposite exits, down through earth or up into heaven. The distance between the guesses measures their bewilderment.
+103:არცაღა ჰკრა ასპარეზსა	custom
+104:ჩაღანა	custom
+113.3	simile	„ვითა“ ჯერ კიდევ შედარების ადგილს ტოვებს. მოყმის გაქრობის ასახსნელად მეფეს ზღაპრული არსება ახსენდება.	The king reaches for a supernatural explanation. “Like” still leaves a small space between the vanished knight and a demon.
+125.3	metaphor	თინათინის ადგილას ვარდი ჩნდება. ავთანდილის მოლოდინი წინასწარ აფერადებს შეხვედრას.	A rose takes Tinatin’s place in the sentence. Avtandil’s anticipation colours the meeting before it happens.
+140.3	imagery	გულის ფერი ლაჟვარდიდან ლალის სიწითლემდე იცვლება. გმირი თავის პასუხს ფერებითაც გვიყვება.	Avtandil gives his answer in colours. His heart turns from the blue of lapis to the red of a ruby.
+142:ასადაგეს	metaphor
+142:ა, სად აგეს	wordplay
+145.2	simile	ვერხვის რხევა და მოხრა მღელვარებას ხილულს ხდის. ორი ზმნა ხის მოძრაობას სხეულზე გადმოიტანს.	The aspen sways and bends. Those two movements let us watch an emotion pass through the body.
+146.2	simile	მარგალიტი წვიმად იქცევა და ვარდს ეცემა. ამ სურათში ცრემლის სიმძიმეც ჩანს და მისი ბრწყინვალებაც.	Pearls fall like rain on a rose. The image gives each tear both weight and lustre.
+147:ეჯიბი	custom
+151.1	simile	ადრე მთხრობელმა გვითხრა, რომ ავთანდილი მეფეს შვილივით უყვარს [104]. ახლა იმავე შედარებას მოხვევა და კოცნა ასხამს ხორცს.	The narrator described the king’s fatherly feeling in [104]. An embrace and a kiss now give the same comparison a body.
+170.3	simile	წერილში ჩრდილი ერთგულების საზომია. პატრონი მიდის, მისმა „ჩრდილებმა“ კი მის გარეშე უნდა იმოქმედონ.	A shadow measures loyalty in the letter. The master is leaving and his “shadows” must learn to act in his absence.
+173.4	simile	მზე ვარდს უფრთხილდება, ცვილს კი ადნობს. ერთი და იგივე სითბო მმართველის წყალობასაც გვიჩვენებს და სიმკაცრესაც.	The sun spares the rose but melts wax. A single kind of heat supplies the ruler with both gentleness and severity.
+174.1	repetition	ორჯერ თქმული „ვითა“ შერმადინს ორ ადგილს აძლევს ოჯახში. ის ძმასავით ახლობელიცაა და შვილივით გაზრდილიც.	Two uses of ვითა give Shermadin two places in the family. He is close as a brother and brought up like a son.
+178.2	wordplay	ერთ მხარეს „პირ-მზე“ გაქრა, მეორე მხარეს დარჩენილებს „პირი“ გაუფერმკრთალდათ. ერთი სიტყვის დაბრუნება სინათლის დაკარგვას გვაგრძნობინებს.	The sun-face disappears and the faces left behind go pale. The return of პირი makes the loss of light visible.
+182:დიონოსი ბრძენი	allusion
+184:ბარბითსა	custom
+190.2	repetition	„ამად“ ყოველ ახალ განცდას ისევ დარჩენილ ორ თვესთან აბრუნებს. დროის დათვლა სუნთქვის რიტმად იქცევა.	Each ამად (“for this”) points back to the two months left. Counting time becomes the rhythm of a sigh.
+198:საყენია	imagery
+210:ცად ენით	wordplay
+214.4	sound	გაწყვეტილი „წა-“ ტაეპის ბოლოში მარტო რჩება. მხედარი თვალს ეფარება და ბოლო სიტყვის ნაწილიც თითქოს თან მიაქვს.	The detached წა- is left hanging at the line end. The rider slips from sight as though taking part of the final word with him.	language
+219.2	simile	გავაზის სისწრაფეს თოკის ხსენება ამძაფრებს. მხედრის გაქანებას იმით ვზომავთ, რაც ფრინველს შეაკავებდა.	The falcon’s tether makes the rush of flight more vivid. We measure the rider’s speed by imagining what could restrain the bird.	b:ხეზითა
+223:მოსალამენი	wordplay
+232.4	simile	შედარების შუაში ლომი ადგილს იცვლის. ჯერ მას კლავენ, მერე თვითონ კლავს. ამ გადანაცვლებით იზომება მოყმის ძალა.	The lion changes places halfway through. First it is the prey, then the hunter. That reversal measures the knight’s strength.
+@11
+235:ბროლ-ბაკმული	imagery
+237:თითითა ეხვეწებოდა	custom
+238:ისი იანი	wordplay
+248:ვით დავრჩე, ვა	wordplay
+256:გამოვხატე	symbol
+270:შესამალითა	wordplay
+273:გზება ცეცხლისა ნელისა	imagery
+287:შვიდთავე მნათობთა	hyperbole
+290:დათრთვილული, არ დაზრული	metaphor
+309:დაალებული	metaphor
+310:ერთით მზითა	metaphor
+311:თუ მეორე არ წაწყმიდოს	symbol
+313:ღილ-ჩახსნილი	custom
+318:ხალვა	custom
+321:ამირბარობა	custom
+329:შუქთა ნასამალსა	imagery
+330:გულსა ჰმურა	metaphor
+331:ნესტან-დარეჯან	wordplay
+339:იშისა	wordplay
+348:სირინოსა	allusion
+355:მუყრნი	custom
+370:ნებასა	custom
+373:შაბა, შაბა	custom
+384:კუბოსა	custom
+385:დასტენე	metaphor
+236.3	simile	ასმათი მახეში გაბმული კაკაბია. მომდევნო სტროფში მახის ადგილს არწივი იკავებს [237].	Asmat is a partridge in a trap. In [237] the trap gives way to an eagle.
+237.2	simile	კაკაბის კანკალს ახლა მტაცებლის თვალითაც ვხედავთ. ავთანდილის ძალა ასმათის შიშით იზომება.	The eagle now looms over the trembling partridge. We measure Avtandil’s strength through Asmat’s fear.
+240.4	contrast	სიცილს ტირილი უპასუხებს, ვაგლახს კი მღერა. სიხარულისა და მწუხარების ხმები მეორე წყვილში ადგილს იცვლიან.	Laughter meets tears, then lament meets song. The sounds of joy and sorrow trade places in the second pair.
+294.3	simile	ქაჯთან შედარება მოყმის გაქრობას თვითმხილველის თვალით გვიბრუნებს. ახლა ეს ამბავი თვითონ მოყმეს ესმის.	The comparison to a Kaji brings back the bafflement of an eyewitness. This time the vanished knight himself can hear the story.
+311.1	repetition	study
+313.2	simile	სიჩუმეს ღრუბელი ფარავს. მკითხველი მზის გამოჩენასავით ელოდება ტარიელის პირველ სიტყვებს.	A cloud gives silence a visible shape. We wait for Tariel’s first words as we would for the sun to break through.
+315.2	voice	ამბის დასაწყისში მთხრობელი საკუთარ ენას ებრძვის. ჯერ თქმის სიძნელეს ვიგებთ და შემდეგ მის მიზეზს.	At the threshold of his story Tariel struggles with his own tongue. We hear the difficulty of telling before we learn its cause.
+320.4	simile	ერთი დაპირება ორ ნათესაურ როლს იტევს. ძმა თანასწორობას გვაგონებს, მშობელი კი მფარველობას.	The promise holds two kinds of kinship. A brother suggests equality, a parent protection.
+337.1	simile	„ვითა“ შვილივით გაზრდასა და ნამდვილ შვილობას შორის მცირე მანძილს ტოვებს. მემკვიდრეობის საკითხი ამ სხვაობას დიდ მნიშვნელობას შესძენს.	“Like” leaves a small distance between being raised as a son and being one. The succession will make that distance matter.
+354.4	simile	ირგვლივ შემომსხდარი ხალხი ნავში ჩასხდომილებს ჰგავს. ტარიელის მზერაში ოთახი ვიწროვდება.	The people around Tariel look like passengers packed into a boat. The room contracts as he looks about him.
+356.3	simile	პასუხის ნაცვლად შეკრთომას ვხედავთ. ტარიელი საკუთარ თავს გარედან უყურებს და შმაგს ადარებს.	A start of alarm takes the place of an answer. Tariel looks back at himself as if watching a madman.
+@16
+389:ნამუსობდეს	custom
+398:მანა	metaphor
+400:ფარდაგი	custom
+408:მარზაპანია	custom
+410:დროშა	symbol
+417:ნარგისთათ ნაგუბარისა	metaphor
+387.1	custom	წერილს ჯერ თვალებზე იდებს, შემდეგ პასუხობს. სიყვარულს ჟესტით უფრო ადრე გამოხატავს, ვიდრე სიტყვით.	Tariel presses the letter to his eyes before he answers it. The gesture declares love before a word is written.
+387.2	metaphor	ტარიელი მთვარეს ეკითხება, მზე როგორ მოგერეოდაო. ცაზე მნათობთა ჩვეული უპირატესობა სიყვარულის წერილში საეჭვო ხდება.	Tariel asks the moon how the sun could outshine her. A love letter puts the usual order of the heavens in doubt.
+393.2	simile	სხვა მეფისადმი გაგზავნილი წერილი ინდოეთის მეფეს ღმერთს ადარებს. მოლაპარაკება ძალის გამოცხადებით იწყება.	A letter to a foreign ruler opens by comparing the Indian king’s power to God’s. The terms of negotiation are already being set.
+393.3	contrast	ერთგულს დანაყრებას ჰპირდებიან, ურჩს კი მომდევნო ტაეპში ემუქრებიან. შექება ორ შესაძლო პასუხს წინასწარ განაწილებს.	A promise of plenty for the loyal stands beside a threat to rebels in the next line. Praise already anticipates two possible replies.
+397.4	voice	მცველის ჩუმი ცნობა ხსნის კარს, რომელსაც ტარიელის ფიქრი აქამდე დახშულს ტოვებდა. თხრობა საძინებლიდან კართან გადადის.	A private message at the door interrupts Tariel’s thoughts. The scene moves from a sleepless man to the people guarding his room.
+400.3	simile	მზის ელვარებას სიფერმკრთალე ახლავს. ფარდაგის შიგნით მყოფი ქალის დანახვას ეს ორი განსხვავებული შუქი გვაგრძნობინებს.	The flash of sunlight carries a trace of pallor. Tariel’s first glimpse behind the curtain holds both kinds of light.
+406.4	repetition	ორი კითხვა ერთმანეთის მიყოლებით უარყოფს ძალაუფლებას. ჯერ ხელმწიფის ვინაობას კითხულობენ, შემდეგ მის უფლებას მათზე.	Two questions dismiss a claim to power. The first asks who the king is, the second what right he has over them.
+410.4	metaphor	დროშისა და ლაშქრის გვერდით „მზე“ ტარიელის პირად საზრუნავს გვახსენებს. გამგზავრების წინ მას სატრფოს ნახვა სჭირდება.	Beside the banner and the army, “sun” returns us to Tariel’s private concern. He wants to see his beloved before marching.
+411.2	simile	ცხელი ცრემლი დაგუბებული წყალივით გადმოსჩქეფს. შედარება წყლის სიმრავლესთან ერთად შეკავების ძალასაც გვაგრძნობინებს.	Hot tears burst out like pent-up water. The simile measures the force with which they were held back.
+412.3	metaphor	ასმათს სახელის დაწერა არ სჭირდება. „შენი მზე“ საკმარისია, რომ ტარიელმა იცოდეს, ვინ უხმობს.	Asmat need give no name. “Your sun” is enough for Tariel to recognise who is calling.
+417.2	simile	აქ მზე თავად ლაპარაკობს. განშორებით დამჭკნარ ყვავილად სატრფოს წარმოგვიდგენს.	Here the sun speaks in her own voice. Her lover becomes a flower that has wilted in separation.
+421.3	simile	მზე თვალის სინათლეს უერთდება. სატრფო ერთდროულად ისიცაა, ვისაც ხედავენ, და შუქიც, რომელიც ხედვას შესაძლებელს ხდის.	The beloved is both the sight one longs for and the sunlight that makes seeing possible.
+@21
+434:ჯანისა	metaphor
+445:შუბი ვახე	wordplay
+451:მუზარადის	custom
+465:ქვეყანა ჩავსხი	metaphor
+469:სვემცაა	custom
+477:ხატაური	custom
+480:ავაზისა	wordplay
+483:თამაშობისა ორისა	custom
+484:ენიანნი კაბანი	custom
+499:თემთა	custom
+429.2	simile	ღვთის მსგავსება აქ შეწყალებით იზომება. ამ ქებით მომლაპარაკებელი ლაშქრის შეჩერებას ცდილობს.	To act like God here would mean to show mercy. The speaker turns praise into a request to halt the army.
+435.4	simile	„მამა-ძენი“ ნდობას გვპირდება. შემდგომი ღალატი ამ ოჯახურ შედარებას მწარე ირონიას შესძენს.	“Father and sons” promises trust. The ambush to come gives this family image a bitter irony.
+453.1	simile	ბრძოლა ნადირობად იქცევა. ერთ ქორს გნოლების მთელი გუნდი უპირისპირდება.	The battle becomes a hunt. The difference between one hawk and a flock of partridges measures the imbalance of power.
+458.4	contrast	ტყვეებს სხეული უვნებელი აქვთ, ხმა კი ავადმყოფისაა. დამარცხებას კვნესით ვიგებთ.	The captives are unhurt but sound like the sick. Defeat reaches us through their groans.
+474.2	simile	აკვნის ხსენებით გამარჯვებული მეომარი მეფის თვალში ისევ ჩვილად იქცევა.	The cradle turns the victorious soldier back into an infant in the king’s eyes.
+476.1	proverb	study
+485.4	imagery	ჯერ მზერა, შემდეგ შეკრთომა. ტარიელი ღაწვების სინათლეს მის სხეულზე მომხდარი ზემოქმედებით აღწერს.	First a glance, then a start. Tariel describes the brightness of the cheeks through its effect on his body.
+500.3	wordplay	ოთხივე ტაეპს „უშენოსა“ ასრულებს. ბაღის გაშენების შემდეგ იგივე ბგერები სულ სხვა განცდას, უშენოდ ყოფნას, გვახსენებს. შეადარეთ ბაგრატიონის ორი განმარტება.	All four lines end in უშენოსა. The sound that evokes planting a garden also evokes being without the beloved. Compare Bagrationi’s two notes under Sources.
+503.1	voice	ტარიელის მონათხრობს მთხრობელის „აქა“ წყვეტს. წარსული ამბიდან მოულოდნელად მტირალ კაცთან ვბრუნდებით.	“Here” breaks into Tariel’s account. We leave the remembered story and return to the man weeping as he tells it.
+503.2	symbol	სამხრე წარსულს აწმყოსთან აკავშირებს. საჩუქარი, რომელზეც ტარიელი ყვება, ისევ მის მკლავზეა.	The armlet joins two times. The gift in Tariel’s story is still on his arm as he speaks.
+506.2	imagery	ვარდის სიწითლეს ჯერ ზაფრანის ფერი ცვლის, შემდეგ სითეთრე. სახეზე ფერის გაქრობას ეტაპობრივად ვხედავთ.	Rose gives way to saffron and then white. The colour drains from a face in stages.
+509.1	metaphor	„მზეო“ მიმართვაა, მომდევნო ტაეპში კი სხივი გულს ხვდება. თავაზიანი მიმართვა მოქმედებად გადაიქცევა.	“Sun” begins as a greeting. In the next line a ray strikes the heart, and the greeting becomes an event.
+512.3	contrast	სიზმარი შეხვედრას აძლევს, გაღვიძება კი ისევ ართმევს. სიტყვა „აღარა“ ამ ორ მდგომარეობას ერთ წამში ჰყოფს.	Sleep gives him a meeting and waking takes it away. “No longer” marks the instant of loss.
+@26
+521:ჯუბაჩითა	custom
+523:ლაღი და ჯანი სად	wordplay
+546:ძოწეულნი გაგვიფლასდენ	contrast
+580:მადესა	wordplay
+585:დაუშუშნა	imagery
+586:არ აჯებითა	custom
+602:შენ ასეთი ხენი ვით ჰხენ	metaphor
+605:დაგლია	imagery
+609:არ უდიდოდ-ა	allusion
+617:ოტასა	custom
+515.1	voice	„სად მოვნახოთ“ კითხვას ჰგავს, მაგრამ ტარიელი მალე ეჭვობს, რომ პასუხი წინასწარ აქვთ შერჩეული [518].	“Where shall we find him?” sounds open. Three stanzas later Tariel suspects the choice was made before the question [518].
+518.4	hyperbole	მიწად და ნაცრად ქცევას გულის ფრთხიალი მოსდევს. კაცი, რომელსაც სიტყვის თქმა არ შეუძლია, სხეულის ენით გვესაუბრება.	Reduced to earth and ash, Tariel still feels his heart leap about. His body speaks when he cannot.
+525.2	contrast	ტარიელი ნესტანის სახეს წინა შეხვედრის ღიმილით ზომავს. ცვლილებას იმით ვიგებთ, რაც აღარ მეორდება.	An earlier smile becomes Tariel’s measure of Nestan’s face. What fails to happen tells us what has changed.
+541.3	simile	მხეცის გულს ტარიელი უკვე საკუთარ მკერდში გრძნობს. ამ სიტყვებს სხვა წონა აქვს, როცა მის ტყავის სამოსს ვიხსენებთ [87].	The heart of a beast is already beating in Tariel’s account. His words take on weight when we remember what he wears [87].
+548.3	contrast	study
+548.4	proverb	ხმელი ხის გამწვანება სამართლიანობას სიცოცხლის დაბრუნების ძალას აძლევს. ეს ნათქვამი მკვეთრად ჟღერს მკვლელობის ბრძანების შემდეგ.	Justice can make a dry tree green. The promise of restored life jars against the order to kill in the preceding line.
+550.4	simile	ქალაქისა და ტრამალის შედარება მუქარას თვალწინ გვიშლის. დასახლებულ ადგილას ცარიელ სივრცეს წარმოვიდგენთ.	The threat empties a city before our eyes. We are asked to picture an open plain where people live.
+563.3	voice	მთხრობელი კარავში შესვლისას ჩერდება. სიტყვა „ზარ“ მოქმედებასა და მის გახსენებას ერთმანეთისგან გამოყოფს.	At the tent the narrator hesitates. His dread of telling interrupts the rapid account of what he did.
+563.4	contrast	„უსისხლოდ“ და „სისხლთა“ ერთ ტაეპშია. მკვლელობა უკვე მოხდა, მისი მეთოდი კი მხოლოდ შემდეგ სტროფში ირკვევა.	“Bloodlessly” and “blood” share a line. We hear the outcome of the killing before we hear how it was done.
+567.3	simile	ახლა მეფე უბრუნებს ტარიელს მისივე შედარებას [337]. შვილივით გაზრდა საყვედურის საფუძველი ხდება.	The king gives Tariel back his own comparison [337]. Having raised him like a son now becomes grounds for reproach.
+585.3	repetition	„ოდენ“ ორჯერ ავიწროებს პასუხის შესაძლებლობას. სიტყვას ჯერ ამოსუნთქვა ცვლის, მერე კვნესა.	Twice “only” narrows the scope for an answer. A breath and a groan take the place of speech.
+590.4	simile	ჯერ მთელი სხეული ქვავდება, შემდეგ შედარება გულისკენ გადადის. გარინდებას შიგნიდან ვხედავთ.	First the whole body turns to stone. Then the comparison moves to the heart and we feel that stillness from within.
+600.2	simile	ფრიდონის სისწრაფეს ქარი გამოხატავს. მომდევნო ორი ეპითეტი ქარს თითქოს მის მრისხანებასაც გადასცემს.	Wind gives Pridon speed. The two angry epithets that follow seem to lend the wind his temper.
+611.3	simile	ფრიდონი ზღვაში შედის და ტალღის ადგილას მეომარი ეგებება. ზღვისა და ბრძოლის საფრთხე ერთ მოძრაობად იქცევა.	Pridon enters the sea and meets a warrior where a wave should be. The dangers of water and battle arrive in one motion.
+@31
+621:საქულბაგესა	custom
+622:ალვისაც ხენია	wordplay
+624:გავანატენით	metaphor
+627:ვარდთა მკრეფობით	custom
+631:ცა მეშვიდე	allusion
+633:არ ეხეწა	imagery
+639:მოგვიქუხებს	metaphor
+660:ცქაფნი მისნი კვლა მეცქაფნეს	wordplay
+664:ბროლი სრულად დაილეწა	metaphor
+672:არ ირმოს და არცა ითხოს	wordplay
+673:სიტყვა-ბრძენნი, ცნობა-შმაგნი	contrast
+677:სევდამანცა განა მოკლა	wordplay
+691:ფიფქსა – თოვნა	imagery
+691:დრამა	wordplay
+693:ვარდი დამჭნარი ეკალთა შუა	metaphor
+698:ჯავარ-სრული	simile
+699:ალვა მჭევრი	wordplay
+704:ია შეიკონების	imagery
+712:ჭირი შვიდსა მე რვა	hyperbole
+712:დამზრალისა გასათბობლად წყლისა ბერვა	symbol
+714:ვარდსა ქაცვი მოაპოვნებს	custom
+715:ტკბილ-ქართული	wordplay
+715:მისცა მარგალიტნი	symbol
+716:გიშერი ბროლ-ლალსა თანა ახიოს	imagery
+716:ალვა საროსა	symbol
+718:აბინდებს, არ ადილებს	contrast
+719:გული ალმასი	metaphor
+721:მიაწარებს	contrast
+724:ბისონი	allusion
+724:მათ კბილთა შესატყვისონი	simile
+725:დაბდაბ-ნობი	custom
+735:ნიშანი სახარული	custom
+740:მზედცა დაებადა	metaphor
+750:გზა არ წავა თავსა წინა	wordplay
+755:გული კრული	metaphor
+755:გაცვილდეს, არ გატინდეს	contrast
+757:ზოგჯერ თქმა სჯობს არა-თქმასა	proverb
+763:ღადრად	metaphor
+764:საწყინარსა არ დაჰხედნეს	proverb
+766:ალვისა მორჩი	metaphor
+770:წყლიანობად	custom
+775:უძებნოს ცვარი წყლისა	metaphor
+780:შეგიწონო	metaphor
+788:ენაპირე	wordplay
+791:მეფერა	metaphor
+792:შეჯერებად	wordplay
+794:კიტრად ბერად	metaphor
+622.4	metaphor	ფრიდონს სამ სახეში ვხედავთ. ბრძოლაში ლომია, სახით მზე, ტანად კი ხე. მზერა საქციელიდან გარეგნობაზე გადადის.	Pridon is lion in combat, sun in face and tree in stature. Three images turn our attention from what he does to what he looks like.
+631.1	voice	ფრიდონი პასუხამდე საკუთარ მცდარ ვარაუდებს გვიზიარებს. დაფარული ნავი მკითხველის თვალწინაც ნელ-ნელა იძენს ფორმას.	Pridon lets us share his guesses before he tells us what he saw. The covered boat comes into focus slowly for us too.
+636.4	simile	ცრემლი ცხელია, მაგრამ თოვლივით მოდის. მარგალიტი ამ თოვლს ცალკეულ, დასათვლელ მარცვლებად აქცევს.	The tears are hot yet fall like snow. Pearls give that snowfall separate, countable drops.
+654.4	simile	study
+671.2	simile	იადონი და ვარდი აქ მეგობრების განშორებას გამოხატავს. შეადარეთ იგივე წყვილი როსტევანის სიხარულისას [84].	Nightingale and rose express the pain of parting from a friend. Compare the same pair at a moment of delight for Rostevan [84].
+675.3	simile	სწრაფ დაბრუნებას სთხოვს და თვითონ იასავით ჭკნება. დრო ყვავილის ხანმოკლე სიცოცხლით იზომება.	The plea for a quick return comes with a wilting violet. Time is measured by the brief life of a flower.
+691.2	simile	მეფისა და ყმის წოდებებს მამა და შვილი ენაცვლება. სითბო აქ მზერაშია, სანამ რამეს იტყვიან.	The titles king and knight give way to father and son. Affection is in the look they exchange before either speaks.
+710.1	simile	ტაროსის ცვალებადობა ბედის ცვალებადობას გვიხსნის. მომდევნო ტაეპი ამ აზრს მზითა და ქუხილით გვაჩვენებს.	Fortune takes the form of weather. The next line lets us see sunshine and hear thunder in quick succession.
+710.2	personification	ცა მრისხანებს. ქუხილი განწყობას იძენს და წუთისოფლის ცვლილება პირად რისხვად გვესმის.	The sky has a temper. Thunder lets us hear a turn of fortune as a personal outburst.
+740.1	simile	ბადე ჩვეულებრივ სხეულს იჭერს. ამჯერად ერთი შეხედვაც კმარა გულის დასატყვევებლად.	A net usually catches a body. Here a single sight is enough to catch a heart.
+751.4	simile	პატარა ჩიტების ქორებად გადაქცევა შეუძლებლობის საზომია. უარი პატარა იგავივით ჟღერს.	The prospect of little birds turning into hawks measures impossibility. The refusal sounds like a miniature fable.
+776.2	simile	გაჭრას თან სდევს რბოლა. ნადირის თავისუფლებას ავთანდილი მოძრაობით წარმოგვიდგენს.	Flight gives way to running alongside animals. Avtandil imagines freedom as a change of pace and company.
+779.1	rhyme	ოთხივე ტაეპი ოცმარცვლიანია. გრძელი ჩამონათვალის ბოლოს „არომან“ ბოლო ტაეპში ორ სიტყვად, „არო მან“, იშლება.	Each line has twenty syllables. After the long inventory the rhyme heard as არომან breaks across two words, არო მან. 	b:
+794.2	contrast	სიკვდილი და თამაში ერთმანეთის გვერდით ხვდება. მეგობრისთვის გაღებული მსხვერპლი სიხარულის ენით გამოითქმის.	Death stands beside play and song. Avtandil describes sacrifice for a friend in the vocabulary of delight.
+@36
+804:დავლად	wordplay
+809:ჟამისად	wordplay
+816:ნაკად	custom
+824:გაგათრივე	metaphor
+826:მე ლევი	wordplay
+840:მოშორვება გაანათლებს	symbol
+841:მიტირს	wordplay
+845:მზიანისა ღამისად	symbol
+845:ერთარსებისა ერთისა	allusion
+846:ხატად ღმრთისად	allusion
+846:	voice	1
+849:ღამე ალხენდის	symbol
+849:ტბისასა	metaphor
+850:გულ-მარიხიანი	allusion
+850:იანი	custom
+852:ცრემლი სწვთების	contrast
+857:რა გული წავა	personification
+857:ცეცხლნი სწვიდიან	metaphor
+859:შესაძრწენია	hyperbole
+859:სხვა სხვისა ომსა ბრძენია	proverb
+862:გაყრა მზისა და ქედისა	symbol
+863:ზაფრანია	imagery
+863:ჩინს ქვასა ზედა სწერია	custom
+866:წყალობისა მთოველი	metaphor
+870:ერთი ორთა მგონებელი	contrast
+871:ვარდის კონა	symbol
+873:უყივის	simile
+875:სადავე-უკუყრილი	custom
+877:საყელონი გარდეხივნეს	custom
+877:სოფლით გაღმა გაებიჯა	metaphor
+879:თმობასა	metaphor
+880:თვალთა ავლებდა სახელსა	custom
+881:ცხოველსა	contrast
+887:ჩირად	custom
+892:ჰკითხე ასთა	proverb
+893:კავშირნი	wordplay
+894:ლამი, სად	symbol
+898:სარვენ გიშრისა სარითა	metaphor
+900:ლერწმისა სარსა	metaphor
+900:გიშერსა დააკარვებდა	imagery
+903:მუფარახმან	metaphor
+907:სამხრე	custom
+907:ნაჭვრეტი	wordplay
+910:გველსა ხვრელით ამოიყვანს	custom
+911:საუნჯესა დაფარულსა	metaphor
+914:ცვილსა	metaphor
+914:წყალსა არსით ახლავს	contrast
+797.3	allusion	study
+797.4	proverb	„მერმე“ ორპირობის შედეგებს დროში ალაგებს. პირველად სხეული ზიანდება, მერე სული.	“Then” gives deceit a sequence of consequences. Harm passes from the body to the soul.
+798.4	allusion	study
+808.1	personification	სიკვდილი მგზავრს ჰგავს, რომელსაც ვერც ვიწრო გზა აჩერებს და ვერც კლდე. დარჩენა უსაფრთხოებას აღარ ნიშნავს.	Death travels a road that neither a narrow pass nor a cliff can block. Staying home offers no guarantee of safety.
+808.4	proverb	study
+819.2	contrast	ორივე ნახევარი „ზოგჯერ“ იწყება. ერთი და იმავე ხელიდან მომდინარე ტანჯვასა და სიკეთეს ლოცვაში თანაბარი ადგილი ეთმობა.	Both halves begin with “sometimes”. The prayer gives equal space to hardship and kindness from the same hand.
+820.4	metaphor	სიყვარული სხვისი ხელით დათესილი მცენარეა. თხოვნა „ნუ ამოჰფხვრი“ გვაგრძნობინებს, რომ მას უკვე ფესვი აქვს.	Love has been sown by another hand. The plea “do not uproot it” tells us it has already taken root.
+821.1	repetition	წინა სტროფის ორმაგი მოხმობა ბრუნდება [820]. ახალი თხოვნის წინ ხმას ნაცნობი დასაწყისი ამაგრებს.	The doubled invocation returns from [820]. Before a new petition the voice finds its footing in a familiar opening.
+822.3	hyperbole	შერმადინის სისხლი კლდეს ღარავს. ერთი ადამიანის ტკივილი კვალს მთელ გარემოზე ტოვებს.	Shermadin’s blood cuts channels through rock. Private anguish leaves a mark on the landscape.
+832.3	wordplay	„ენები“ ამ ტაეპის კითხვაში ზმნაა, შემდეგის ბოლოს კი ენებს ნიშნავს. მეფის სურვილი სათქმელის უძლურებას ერითმება.	The verb ენები in the king’s question returns as “tongues” at the next line ending. His wish rhymes with the limits of speech.	b:ვისთვის ენები
+837.2	voice	ტირილის შემდეგ მეფის პირველი საზრუნავი შვილის თანამგზავრია. კითხვით ისევ იწყება მოქმედება.	After the weeping, the king wants to know whether his ward travels alone. A practical question starts the action moving again.
+847.1	simile	სანთელი სინათლეს საკუთარი სხეულის დნობით იძლევა. გლოვას აქ ხანგრძლივობაც აქვს და ხილული დანაკარგიც.	A candle gives light by consuming its own body. The comparison gives mourning a duration and a visible cost.
+878.3	simile	წყაროს მსგავსად ცრემლი თვალებიდან უწყვეტად გამოდის. ტირილის ძალა დინებით იზომება.	Tears flow like water from a spring. The image measures the force of grief through the stream that keeps issuing from the eyes.
+895.1	repetition	„ბრძენი“ სამჯერ ისმის. ჯერ ვინაა ბრძენი, მერე კი თვით სიბრძნის აზრი დგება ეჭვქვეშ.	“Wise” sounds three times. The challenge moves from who deserves the name to what wisdom can mean at all.
+910.3	simile	კბილები მარგალიტს ჰგავს, ბაგე კი პირდაპირ ვარდად იქცევა. „ვითა“ მხოლოდ პირველ ნახევარში გვჭირდება.	Teeth are like pearls, lips simply a split rose. The comparison word ვითა disappears in the second half.
+@41
+917:სახედ ვამსგავსე მიჯნურთა	simile
+924:უსწავლელსა გაასწავლებს	proverb
+932:არ-სიდიადე ჯამისა	wordplay
+933:ლხინია	proverb
+936:კვესითა	custom
+945:ვარდთა ნახვა	simile
+951:უგულოდ	wordplay
+952:ალამნეს	metaphor
+960:რას გვაბრუნვებ	personification
+961:შეყრა და-ც-ამდის	wordplay
+965:ორნი დამიყრიან	metaphor
+965:კლდესა არა შესწონს	simile
+967:ზუალო	allusion
+968:მუშთარო	allusion
+969:მარიხო	allusion
+971:ცრემლთა ტბასა	metaphor
+972:ზოგჯერ ვწვლდები	simile
+976:წყლით ქვანიცა გამოსხდიან	imagery
+984:ტანი საროსა და ვისი გული – რკინასა	simile
+984:მისსავე ლხინასა	contrast
+988:ლერწამობს	metaphor
+989:ყოლბსა	custom
+995:წამწამთაგან ბუქი ბუქდა	metaphor
+998:უჩინო იქმს მნათობთა	hyperbole
+1005:ცეცხლი და მურობა	metaphor
+1007:შავი ხლა	custom
+1011:გულითა ბნელითა	metaphor
+1016:მზისა ეტლთა გარდამხმელო	symbol
+1018:გიშრისა ჭერითა	metaphor
+1019:შეჰფრფინვიდიან	simile
+1021:მზახალი მზახალსა	custom
+1028:ქაფითა	custom
+1035:სამს ალებისა	wordplay
+1042:ძელით, სახნისის წვერითა	custom
+1043:არ-საზომისა	hyperbole
+1046:ბადრაგა	custom
+1050:ვითა მჭვრეტელნი ჭვრეტითა	simile
+1069:მას მარგალიტსა	simile
+918.1	contrast	„პირველ“ და „მერმე“ ერთ ტაეპს ორ სცენად ყოფს. თამაშსა და ბრძოლას შორის მხოლოდ მძიმის სიგრძე რჩება.	“First” and “then” divide a line into two scenes. Only a comma separates play from combat.
+920.2	symbol	ტარიელს ვეფხის კოცნა უნდა, რადგან ის ნესტანს ახსენებს. ცხოველის ბრჭყალები ამ დამსგავსებას საზღვარს უდებს.	Tariel wants to kiss the panther for Nestan’s sake. The animal’s claws expose the limit of that identification.
+921.3	voice	ჩხუბის მოგონება მხოლოდ ვეფხის დაღუპვის შემდეგ მოდის. მონათხრობი გვიან გვიჩვენებს, რომელ წარსულ ამბავს იმეორებდა ტარიელი.	Only after the panther is dead does the remembered quarrel surface. The story delays revealing what Tariel has been reliving.
+924.3	contrast	study
+926.2	simile	„სავსება“ და „აღგვავსებ“ ერთი ძირიდანაა. მზის შუქი გვაჩვენებს, როგორ შეიძლება ერთის სისავსე ყველას ეყოს.	Fullness and filling share a root. Sunlight shows how the abundance of one can reach everyone.
+958.3	wordplay	„თვალი“ სხეულის ნაწილიცაა და წყაროს სათავეც. შედარება ამ ორ მნიშვნელობას ერთი დინებით აერთებს.	თვალი can name an eye or the head of a spring. One stream of tears connects the two senses.
+967.3	simile	პლანეტისადმი მიმართვაში მოულოდნელად სახედარი ჩნდება. ციური მწუხარება ზურგზე სატარებელ ტვირთად იქცევა.	A donkey enters an address to a planet. Celestial sorrow acquires the weight of a load on a back.
+970.2	metaphor	ძოწის ბაგე მარგალიტს გარს ერტყმის. კბილების ხსენების გარეშეც ჩანს მათი სითეთრე.	Coral lips form a setting around a pearl. We see the whiteness of teeth without hearing them named.
+971.1	allusion	study
+972.1	personification	მთვარეს თანაგრძნობა შეუძლია, რადგან ისიც ილევა. მიმართვა საერთო გამოცდილებას ეყრდნობა.	The moon can sympathise because it too wastes away. A petition becomes an appeal to shared experience.
+976.3	repetition	ტირილის აღმნიშვნელი ზმნა ჯერ ერთზე ითქმის, შემდეგ მრავალზე. მხეცები ერთ ხმას გუნდად აქცევენ.	The verb for weeping passes from singular to plural. Listening animals turn one voice into a chorus.
+988.3	contrast	განშორება ყინავს, შეხვედრა წვავს. საპირისპირო განცდების წყარო ერთი და იგივე მზეა.	Separation freezes and meeting burns. Both extremes come from the same sun.
+989.1	voice	ნადირობის წესი ამ შეხვედრას ჩარჩოს აძლევს. შეადარეთ როსტევანის ნადირობა [75], სადაც წრის შეკვრასაც ვხედავთ.	The conventions of a hunt frame this meeting. Compare the ring of hunters at Rostevan’s hunt [75].	b:ფრთენი დასჭრნა
+1008.2	simile	ლომი აქ ლეკვს საკვებს უზიდავს. ნადირობის ძალა ზრუნვის საზომად იქცევა.	This lion hunts to feed a cub. Hunting prowess becomes a measure of care.
+1010.1	simile	მთვარესთან მსგავსებას მოძრაობა ქმნის. „დაუდგომლად“ და „არ დადგების“ მოსვენების შეუძლებლობას ორჯერ გვაგრძნობინებს.	Motion makes the likeness to the moon. “Without rest” and “never stops” make us feel the impossibility of stillness twice.
+1033.3	wordplay	„გაიყარნეს გაუყრელნი“ ერთსა და იმავე ძირს იყენებს დაშორების სათქმელად და მის უარსაყოფად.	The same root declares the separation and denies it. The inseparable men part.
+1050.1	symbol	ვეფხის მოძრაობა აბჯრის ჩაცმისას ჩნდება. ავთანდილს ახლა ის ცხოველი ახასიათებს, რომლის ტყავით ტარიელს ვცნობთ.	Avtandil moves like a panther as he puts on armour. He takes on the movement of the animal whose skin identifies Tariel.
+1055.3	proverb	დიდი ხე და პატარა ნაპერწკალი ძალის ქებას საეჭვოდ ხდის. წინადადებაში პატარა ნაპერწკალი ბოლომდე არ ჩანს.	A large tree and a tiny spark put boasting in perspective. The smallest and most powerful thing is saved for the end of the line.
