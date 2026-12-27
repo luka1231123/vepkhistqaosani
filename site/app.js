@@ -21,7 +21,8 @@ var T = {
   begin: ['კითხვის დაწყება', 'Begin reading'],
   resume: ['გაგრძელება, სტროფი ', 'Continue at stanza '], mark: ['ჩანიშვნა', 'Bookmark'], unmark: ['სანიშნის მოხსნა', 'Remove bookmark'],
   link: ['ბმულის კოპირება', 'Copy link'], copied: ['დაკოპირდა', 'Copied'], prev: ['წინა თავი', 'Previous chapter'], next: ['შემდეგი თავი', 'Next chapter'],
-  stanza: ['სტროფი', 'Stanza'], src: ['თეიმურაზ ბაგრატიონი, გვ. ', 'Teimuraz Bagrationi, p. '], shanidze: ['აკაკი შანიძის მიხედვით', 'After Akaki Shanidze'],
+  stanza: ['სტროფი', 'Stanza'], src: ['თეიმურაზ ბაგრატიონის მიხედვით, გვ. ', 'After Teimuraz Bagrationi, p. '],
+  excerpt: ['დედანი', 'Original Georgian'], shanidze: ['აკაკი შანიძის მიხედვით', 'After Akaki Shanidze'],
   wn: ['უორდროპის შენიშვნა ', 'Wardrop’s note '], whole: ['შენიშვნა მთელ სტროფზე', 'Note on the whole stanza'],
   find: ['სიტყვა, ფრაზა ან სტროფის ნომერი', 'Word, phrase or stanza number'],
   findhint: ['ეძებეთ ქართულად ან ინგლისურად.', 'Search in Georgian or English.'], loading: ['იტვირთება', 'Loading'],
@@ -46,7 +47,7 @@ function two(a, sep) { return esc(a[0]) + (a[1] ? (sep || ' ') + '<span lang="en
 var pend = {};
 function load(src) {
   return pend[src] || (pend[src] = new Promise(function (ok, no) {
-    var s = document.createElement('script'); s.src = 'data/' + src + '.js?v=6';
+    var s = document.createElement('script'); s.src = 'data/' + src + '.js?v=7';
     s.onload = ok; s.onerror = function () { delete pend[src]; no(new Error(src)); }; document.head.appendChild(s);
   }));
 }
@@ -105,10 +106,12 @@ function definitionHTML(g) {
   var gloss = g.d ? '<p lang="ka">' + esc(g.d[1]) + '</p><cite><a href="' + dictionaryURL +
     '" target="_blank" rel="noopener">' + esc(t('shanidze')) + ' · „' + esc(g.d[0]) + '“</a></cite>' : '';
   if (!g.ka) return gloss;
-  var author = esc(t('src')) + g.pg;
-  var original = '<p lang="ka">' + esc(g.ka) + '</p>' + (g.en ? '<p lang="en">' + esc(g.en) + '</p>' : '') +
-    '<cite><a href="' + commentaryURL + '" target="_blank" rel="noopener">' + author + '</a></cite>';
-  return gloss ? gloss + '<details class="historical"><summary>' + author + '</summary>' + original + '</details>' : original;
+  var modern = '<p class="modern" lang="ka">' + esc(g.modern) + '</p>';
+  var source = '<cite><a href="' + commentaryURL + '" target="_blank" rel="noopener">' + esc(t('src')) + g.pg + '</a></cite>';
+  var english = g.en ? '<p lang="en">' + esc(g.en) + '</p>' : '';
+  return gloss + modern + (L ? english : '') + source +
+    '<details class="historical"><summary>' + esc(t('excerpt')) + '</summary><p lang="ka">' +
+    esc(g.ka) + '</p>' + (L ? '' : english) + '</details>';
 }
 function gNote(s, i) {
   var g = s.g[i];
@@ -304,7 +307,7 @@ pages.words = function (letter) {
   return load('gloss').then(function () {
     var by = {}; VT.gloss.forEach(function (g) { var c = g.w[0]; (by[c] = by[c] || []).push(g); });
     var abc = Object.keys(by).sort(); letter = letter ? decodeURIComponent(letter) : abc[0];
-    var pre = L ? 'Short meanings follow Akaki Shanidze. Historical notes are credited to Teimuraz Bagrationi. Select a stanza number to read the line.' : 'მოკლე განმარტებები ეყრდნობა აკაკი შანიძის ლექსიკონს. ისტორიული კომენტარები ეკუთვნის თეიმურაზ ბაგრატიონს. ნომერზე დაჭერით სტროფს წაიკითხავთ.';
+    var pre = L ? 'Definitions follow Akaki Shanidze. Selected notes by Teimuraz Bagrationi are summarized in modern Georgian. Expand each note to read the original. Select a number to open the stanza.' : 'სიტყვების განმარტებები აკაკი შანიძის ლექსიკონს ეყრდნობა. თეიმურაზ ბაგრატიონის შერჩეული კომენტარები მოკლედ, თანამედროვე ქართულითაა გადმოცემული. დედანი იხსნება თითოეული კომენტარის ქვემოთ. ნომერზე დაჭერით სტროფს წაიკითხავთ.';
     setPage(headHTML('ლექსიკონი', 'Glossary') + '<div class="plain"><p>' + esc(pre) + '</p><div class="abc">' + abc.map(function (c) { return '<button type="button" aria-pressed="' + (c === letter) + '">' + c + '</button>'; }).join('') + '</div><dl class="gl">' +
       (by[letter] || []).map(function (g) { return '<dt>' + esc(g.w) + ' <small><a href="#/' + g.n + '">' + g.n + '</a></small></dt><dd>' + definitionHTML(g) + '</dd>'; }).join('') + '</dl></div>', t('words'));
     $('.abc').addEventListener('click', function (e) { if (e.target.matches('button')) location.hash = '#/words/' + encodeURIComponent(e.target.textContent); });

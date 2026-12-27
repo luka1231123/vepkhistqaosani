@@ -317,7 +317,10 @@ svg .en{font-family:Caslon,serif;font-style:italic;fill:var(--ink-2)}
   header,footer,.turn,.act{display:none}body{background:none}.page{box-shadow:none;width:auto;margin:0;padding:0;border:none}
   .g,.x{border:0}.st{break-inside:avoid}
 }
-.historical{margin-top:.7rem;font-size:.95em}
+.note cite + .modern,.gl cite + .modern{margin-top:.85rem}
+.historical{margin-top:.45rem;font-size:.95em}
+.historical[open] summary{margin-bottom:.4rem}
+.historical p[lang=ka]{border-inline-start:2px solid var(--gold-d);padding-inline-start:.7rem}
 .historical summary{color:var(--red);cursor:pointer;font:1rem/1.6 Algeti,serif}
 .gl dd p{margin:0 0 .3em}
 .gl cite{font-size:.87rem;color:var(--ochre);font-style:normal}

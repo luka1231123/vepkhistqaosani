@@ -45,11 +45,23 @@ def locate(n,word,line):
             for a,x in enumerate(ws):
                 if len(want[0])>3 and want[0] in x: return li,a,a
     return None
+# One source id can cover several words or lines. Publish only the passages
+# selected for the reader, keeping their transcriptions in notes/out_*.jsonl.
+selected={}
+with open('text/bagrationi.tsv',encoding='utf-8') as source:
+    for row in csv.DictReader(source,delimiter='\t'):
+        ref=(int(row['id']),int(row['stanza']),int(row['line']),row['word'])
+        modern=row['modern'].strip()
+        if not modern or ref in selected:
+            raise ValueError(f'Empty or duplicate Bagrationi note: {ref}')
+        selected[ref]=modern
 for f in sorted(glob.glob('notes/out_*.jsonl')):
     for ln in open(f):
         if not ln.strip(): continue
         x=json.loads(ln)
         if x.get('drop') or not x.get('ka') or x['id'] in (1614,): st['dropped']+=1; continue
+        ref=(x['id'],x['n'],x['line'],x['word'])
+        if ref not in selected: st['omitted']+=1; continue
         if x['n']==1569: x['word']=x['word'].replace('მოველად','მთოველად')
         ka=re.sub(r'\s+',' ',x['ka']).strip(); en=curl(re.sub(r'\s+',' ',x.get('en','')).strip())
         key=(x['n'],x.get('word',''),ka)
@@ -57,7 +69,8 @@ for f in sorted(glob.glob('notes/out_*.jsonl')):
         seen.add(key)
         p=locate(x['n'],x.get('word',''),x.get('line') or 0)
         if x.get('word') and not p: st['word not found']+=1; print('?',x['id'],x['n'],x['word'])
-        notes[x['n']].append(dict(p=list(p) if p else None,w=x.get('word',''),ka=ka,en=en,pg=x['pg'])); st['kept']+=1
+        notes[x['n']].append(dict(p=list(p) if p else None,w=x.get('word',''),modern=selected.pop(ref),ka=ka,en=en,pg=x['pg'])); st['kept']+=1
+if selected: raise ValueError(f'Unmatched Bagrationi notes: {list(selected)}')
 # Bagrationi comments on individual passages. Never transfer those comments
 # between stanzas. Only explicitly listed dictionary forms can travel.
 forms={}
